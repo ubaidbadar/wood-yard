@@ -1,0 +1,312 @@
+package pk.woodyard.ui.components
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.AccountBalanceWallet
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.GridView
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.ReceiptLong
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import java.util.Locale
+import pk.woodyard.ui.theme.YardColors
+import pk.woodyard.ui.theme.YardShapes
+
+@Composable
+internal fun YardCard(
+    modifier: Modifier = Modifier,
+    padding: Dp = 18.dp,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        color = YardColors.Surface,
+        shape = YardShapes.Card,
+        shadowElevation = 1.dp,
+    ) {
+        Column(Modifier.padding(padding), content = content)
+    }
+}
+
+@Composable
+internal fun YardPrimaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+    enabled: Boolean = true,
+) {
+    Button(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier.fillMaxWidth().heightIn(min = 60.dp),
+        shape = YardShapes.Button,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = YardColors.Primary,
+            contentColor = Color.White,
+            disabledContainerColor = YardColors.Primary.copy(alpha = 0.35f),
+            disabledContentColor = Color.White,
+        ),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 18.dp, vertical = 14.dp),
+    ) {
+        if (icon != null) {
+            Icon(icon, contentDescription = null, modifier = Modifier.size(21.dp))
+            Spacer(Modifier.width(10.dp))
+        }
+        Text(text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+internal fun YardSecondaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+) {
+    OutlinedButton(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth().heightIn(min = 58.dp),
+        shape = YardShapes.Button,
+        border = BorderStroke(1.dp, YardColors.Border),
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = YardColors.Ink),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 12.dp),
+    ) {
+        if (icon != null) {
+            Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+        }
+        Text(text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+internal fun YardIconTile(
+    icon: ImageVector,
+    tint: Color,
+    background: Color,
+    modifier: Modifier = Modifier,
+    size: Dp = 72.dp,
+    iconSize: Dp = 30.dp,
+) {
+    Surface(
+        modifier = modifier.size(size),
+        color = background,
+        shape = YardShapes.IconTile,
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(iconSize))
+        }
+    }
+}
+
+@Composable
+internal fun YardPageHeader(
+    title: String,
+    onBack: () -> Unit,
+    trailing: (@Composable () -> Unit)? = null,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
+            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back", tint = YardColors.Ink)
+        }
+        Text(
+            title,
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.headlineMedium,
+            color = YardColors.Ink,
+        )
+        trailing?.invoke()
+    }
+}
+
+@Composable
+internal fun YardReadOnlyField(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+    onClick: (() -> Unit)? = null,
+) {
+    Surface(
+        modifier = modifier.then(
+            if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier,
+        ),
+        shape = YardShapes.Field,
+        color = YardColors.Surface,
+        border = BorderStroke(1.dp, YardColors.Border),
+    ) {
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (icon != null) Icon(icon, contentDescription = null, tint = YardColors.Muted, modifier = Modifier.size(16.dp))
+                Text(label, color = YardColors.Muted, style = MaterialTheme.typography.bodySmall, maxLines = 1)
+            }
+            Spacer(Modifier.size(3.dp))
+            Text(value, color = YardColors.Ink, style = MaterialTheme.typography.titleLarge, maxLines = 1)
+        }
+    }
+}
+
+@Composable
+internal fun YardNumberField(
+    label: String? = null,
+    value: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    textAlign: TextAlign = TextAlign.Center,
+    keyboardType: KeyboardType = KeyboardType.Decimal,
+    minHeight: Dp = 54.dp,
+) {
+    Column(modifier) {
+        if (label != null) {
+            Text(
+                label,
+                color = YardColors.Muted,
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.sp),
+                maxLines = 1,
+            )
+            Spacer(Modifier.size(4.dp))
+        }
+        OutlinedTextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = Modifier.fillMaxWidth().heightIn(min = minHeight),
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+            textStyle = MaterialTheme.typography.titleLarge.copy(
+                color = YardColors.Ink,
+                textAlign = textAlign,
+                fontWeight = FontWeight.Bold,
+            ),
+            shape = YardShapes.Field,
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = YardColors.Primary,
+                unfocusedBorderColor = YardColors.Border,
+                focusedContainerColor = YardColors.Surface,
+                unfocusedContainerColor = YardColors.Surface,
+                cursorColor = YardColors.Primary,
+            ),
+        )
+    }
+}
+
+@Composable
+internal fun YardSectionTitle(title: String, modifier: Modifier = Modifier) {
+    Text(title, modifier = modifier, style = MaterialTheme.typography.titleLarge, color = YardColors.Ink)
+}
+
+internal enum class YardTab(val label: String, val icon: ImageVector) {
+    Home("Home", Icons.Outlined.Home),
+    Sales("Sales", Icons.Outlined.ReceiptLong),
+    Khata("Khata", Icons.Outlined.AccountBalanceWallet),
+    More("More", Icons.Outlined.GridView),
+}
+
+@Composable
+internal fun YardBottomBar(
+    selected: YardTab,
+    onSelect: (YardTab) -> Unit,
+    onAdd: () -> Unit,
+) {
+    Box(
+        modifier = Modifier.fillMaxWidth()
+            .height(82.dp)
+            .background(YardColors.Surface)
+            .border(BorderStroke(1.dp, YardColors.Divider)),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp).align(Alignment.Center),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            YardBottomItem(YardTab.Home, selected, onSelect, Modifier.weight(1f))
+            YardBottomItem(YardTab.Sales, selected, onSelect, Modifier.weight(1f))
+            Spacer(Modifier.weight(1f))
+            YardBottomItem(YardTab.Khata, selected, onSelect, Modifier.weight(1f))
+            YardBottomItem(YardTab.More, selected, onSelect, Modifier.weight(1f))
+        }
+        Surface(
+            modifier = Modifier.align(Alignment.TopCenter).size(72.dp),
+            color = YardColors.Primary,
+            shape = CircleShape,
+            shadowElevation = 8.dp,
+            border = BorderStroke(4.dp, YardColors.Surface),
+        ) {
+            IconButton(onClick = onAdd, modifier = Modifier.size(72.dp)) {
+                Icon(Icons.Outlined.Add, contentDescription = "Add new entry", tint = Color.White, modifier = Modifier.size(38.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun YardBottomItem(
+    tab: YardTab,
+    selected: YardTab,
+    onSelect: (YardTab) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val active = tab == selected
+    Column(
+        modifier = modifier.height(70.dp).clickable { onSelect(tab) }.padding(top = 9.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Icon(
+            tab.icon,
+            contentDescription = null,
+            tint = if (active) YardColors.Primary else YardColors.Muted,
+            modifier = Modifier.size(25.dp),
+        )
+        Spacer(Modifier.size(3.dp))
+        Text(
+            tab.label,
+            color = if (active) YardColors.Primary else YardColors.Muted,
+            style = MaterialTheme.typography.labelMedium,
+        )
+    }
+}
+
+internal fun formatAmount(amount: Long): String = String.format(Locale.US, "%,d", amount)
+internal fun formatRupees(amount: Long): String = "Rs ${formatAmount(amount)}"
