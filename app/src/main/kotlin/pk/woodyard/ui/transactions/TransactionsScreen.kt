@@ -2,6 +2,8 @@ package pk.woodyard.ui.transactions
 
 import pk.woodyard.ui.components.*
 import pk.woodyard.ui.theme.YardColors
+import pk.woodyard.ui.theme.YardShapes
+import pk.woodyard.ui.theme.YardShapes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -12,6 +14,7 @@ import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -55,8 +58,13 @@ internal fun TransactionsScreen(
     YardScreen {
         YardScrollBody {
             Spacer(Modifier.height(8.dp))
-            Text("Sales & activity", color = YardColors.Ink, style = MaterialTheme.typography.headlineLarge)
-            Text("Invoices, purchases, payments and expenses", color = YardColors.Muted, style = MaterialTheme.typography.bodyMedium)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Sales & activity", color = YardColors.Ink, style = MaterialTheme.typography.headlineLarge)
+                    Text("Invoices, purchases, payments and expenses", color = YardColors.Muted, style = MaterialTheme.typography.bodyMedium)
+                }
+                TextButton(onClick = onNewSale) { Text("New sale") }
+            }
             Spacer(Modifier.height(14.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 TransactionSummaryCard("Sales today", "Rs 85,000", YardColors.Mint, YardColors.Primary, Modifier.weight(1f))

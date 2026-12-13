@@ -2,6 +2,7 @@ package pk.woodyard.ui.parties
 
 import pk.woodyard.ui.components.*
 import pk.woodyard.ui.theme.YardColors
+import pk.woodyard.ui.theme.YardShapes
 import pk.woodyard.ui.theme.YardSizes
 import pk.woodyard.ui.theme.YardSpacing
 import androidx.compose.foundation.clickable
