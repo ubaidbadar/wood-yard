@@ -18,6 +18,7 @@ A calm, warm light interface with a forest-green primary, charcoal text, white s
 | Blue soft | `#E5EFF8` | Receive-money actions |
 | Lavender | `#F0EAF8` | Measurement actions |
 | Pink | `#FBE8E6` | Payment / labour actions |
+| Low-stock surface | `#F8EBDD` | Stock below its configured threshold |
 | Border | `#D0D4D0` | Inputs and separators |
 
 ## Shape and spacing
@@ -27,16 +28,29 @@ A calm, warm light interface with a forest-green primary, charcoal text, white s
 - Screen horizontal inset: 18–20dp.
 - Section spacing: 14–18dp.
 - Interactive controls should retain at least 48dp touch targets.
+- Shared dimensions and spacing belong in `YardSizes` and `YardSpacing`, not repeated screen-local constants.
 
 ## Shared components
 
-- `YardCard`: consistent white card surface and internal padding.
-- `YardPrimaryButton` / `YardSecondaryButton`: shared action sizing and shape.
+- `YardCard`: consistent surface, radius and internal padding.
+- `YardPrimaryButton` / `YardSecondaryButton`: shared action sizing, shape and semantic variants.
 - `YardIconTile`: pastel icon badge used by quick actions and activity rows.
 - `YardPageHeader`: consistent back/title row.
-- `YardReadOnlyField` / `YardNumberField`: measurement display and numeric entry.
-- `YardBottomBar`: persistent home navigation and centered add action.
+- `YardReadOnlyField` / `YardInputField` / `YardNumberField`: shared measurement display and controlled entry.
+- `YardSearchField`: controlled search field with internally managed clear affordance.
+- `YardUnitSelector`: controlled unit value with per-instance menu state.
+- `YardInfoBanner` / `YardAmountRow`: consistent explanatory and financial breakdown rows.
+- `YardStickyFooter`: shared pinned action area.
+- `YardModalBottomSheet`: shared modal shape, colors, drag handle and system-inset behavior.
+- `YardWoodArtwork`: one Canvas renderer for the six wood/sawdust appearances; category artwork is not reimplemented in each feature.
+
+## Forms and state ownership
+
+- `YardFormState<T, F>` owns typed form values, field errors, validation, form-level errors, reset and duplicate-submit protection.
+- Feature forms own their typed models and validation rules; screens bind values and callbacks to shared fields.
+- Small transient presentation state (such as a unit menu or measurement sheet visibility) stays inside the component/screen that owns that interaction.
+- No remote query/mutation infrastructure is added until a real repository/API contract exists.
 
 ## Screen composition
 
-Feature screens own their content and workflow state; shared primitives own recurring visual behavior. Do not duplicate card, field or button styling in feature files. The sawn-volume formula is implemented in the pure Kotlin domain function and tested independently of Compose.
+Feature screens own their content and workflow state; shared primitives own recurring visual behavior. Do not duplicate card, field, button, wood texture or overlay styling in feature files. Timber formulas, supplier settlement and stock valuation live in pure Kotlin domain functions and are verified independently of Compose.
