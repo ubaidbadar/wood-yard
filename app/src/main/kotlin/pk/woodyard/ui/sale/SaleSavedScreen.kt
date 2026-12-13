@@ -1,5 +1,8 @@
 package pk.woodyard.ui.sale
 
+import pk.woodyard.ui.components.YardDivider
+import pk.woodyard.ui.components.YardScrollBody
+import pk.woodyard.ui.components.YardScreen
 import pk.woodyard.ui.components.YardAmountRow
 import pk.woodyard.ui.components.YardStickyFooter
 import pk.woodyard.ui.theme.YardSizes
@@ -51,15 +54,8 @@ internal fun SaleSavedScreen(
     val remaining = (totalAmount - paidAmount).coerceAtLeast(0L)
     val totalBalance = remaining + 35_000L
 
-    Column(
-        modifier = Modifier.fillMaxSize().background(YardColors.Background),
-    ) {
-        Column(
-            modifier = Modifier.weight(1f).fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = YardSpacing.Screen),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
+    YardScreen {
+        YardScrollBody(horizontalAlignment = Alignment.CenterHorizontally) {
             Spacer(Modifier.height(24.dp))
             Surface(
                 modifier = Modifier.size(92.dp),
@@ -87,14 +83,14 @@ internal fun SaleSavedScreen(
                 Spacer(Modifier.height(8.dp))
                 Text("Aslam Furniture · 10 Dec 2026", color = YardColors.Muted, style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(12.dp))
-                DashedDivider()
+                YardDivider(dashed = true)
                 Spacer(Modifier.height(12.dp))
                 BillRow("Sheesham 20.67 CFT × 4,000", "82,680")
                 BillRow("Kikar 15 CFT × 1,800", "27,000")
                 BillRow("Loading and transport", "1,500")
                 BillRow("Discount", "–680")
                 Spacer(Modifier.height(10.dp))
-                DashedDivider()
+                YardDivider(dashed = true)
                 Spacer(Modifier.height(10.dp))
                 BillRow("Total", formatRupees(totalAmount), emphasized = true)
                 BillRow("Paid (cash)", formatAmount(paidAmount))
@@ -122,18 +118,5 @@ internal fun SaleSavedScreen(
 @Composable
 private fun BillRow(label: String, amount: String, emphasized: Boolean = false, highlight: Color = YardColors.Ink) {
     YardAmountRow(label, amount, modifier = Modifier.padding(vertical = 5.dp), emphasized = emphasized, color = highlight)
-}
-
-@Composable
-private fun DashedDivider() {
-    Canvas(Modifier.fillMaxWidth().height(1.dp)) {
-        drawLine(
-            color = YardColors.Border,
-            start = Offset.Zero,
-            end = Offset(size.width, 0f),
-            strokeWidth = 1.dp.toPx(),
-            pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 5.dp.toPx())),
-        )
-    }
 }
 
