@@ -228,7 +228,12 @@ internal fun WoodInScreen(
         YardStickyFooter {
             YardPrimaryButton(
                 text = if (form.isSubmitting) "Saving purchase…" else "Save purchase",
-                onClick = { scope.launch { form.submit(onSave) } },
+                onClick = {
+                    scope.launch {
+                        val saved = form.submit(onSave)
+                        if (saved) form.update { WoodInFormValues() }
+                    }
+                },
                 enabled = !form.isSubmitting,
                 icon = Icons.Outlined.Check,
             )

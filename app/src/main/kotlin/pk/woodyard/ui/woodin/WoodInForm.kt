@@ -101,11 +101,19 @@ internal fun validateWoodIn(values: WoodInFormValues): Map<WoodInField, String> 
         if (quantityKg == null || quantityKg.signum() <= 0 || quantityKg > BigDecimal("1000000")) {
             when (values.quantityMode()) {
                 WoodInQuantityMode.Mixed -> {
-                    if (values.munn.toBigDecimalOrNull() == null || values.munn.toBigDecimal().signum() < 0) {
+                    val munn = values.munn.toBigDecimalOrNull()
+                    val extraKg = values.extraKg.toBigDecimalOrNull()
+                    if (munn == null || munn.signum() < 0) {
                         errors[WoodInField.Munn] = "Enter a valid Munn quantity."
                     }
-                    if (values.extraKg.toBigDecimalOrNull() == null || values.extraKg.toBigDecimal().signum() < 0) {
+                    if (extraKg == null || extraKg.signum() < 0) {
                         errors[WoodInField.ExtraKg] = "Enter valid additional kilograms."
+                    }
+                    if (munn != null && extraKg != null && munn.signum() == 0 && extraKg.signum() == 0) {
+                        errors[WoodInField.Munn] = "Enter a quantity greater than zero."
+                    }
+                    if (quantityKg != null && quantityKg > BigDecimal("1000000")) {
+                        errors[WoodInField.Munn] = "Quantity exceeds the supported limit."
                     }
                 }
                 WoodInQuantityMode.Munn -> errors[WoodInField.Munn] = "Enter a valid Munn quantity."

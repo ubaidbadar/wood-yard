@@ -107,7 +107,7 @@ internal fun CuttingScreen(
                     YardInputField(
                         label = "Munn",
                         value = draft.inputMunn,
-                        onValueChange = { form.update { it.copy(inputMunn = it.decimalOnly()) } },
+                        onValueChange = { value -> form.update { it.copy(inputMunn = value.decimalOnly()) } },
                         modifier = Modifier.weight(1f),
                         keyboardType = KeyboardType.Decimal,
                         error = form.fieldErrors[CuttingField.Input],
@@ -115,7 +115,7 @@ internal fun CuttingScreen(
                     YardInputField(
                         label = "Extra kg",
                         value = draft.inputKg,
-                        onValueChange = { form.update { it.copy(inputKg = it.decimalOnly()) } },
+                        onValueChange = { value -> form.update { it.copy(inputKg = value.decimalOnly()) } },
                         modifier = Modifier.weight(1f),
                         keyboardType = KeyboardType.Decimal,
                     )
@@ -135,7 +135,7 @@ internal fun CuttingScreen(
                 YardInputField(
                     label = "Kikar planks · CFT",
                     value = draft.planksCft,
-                    onValueChange = { form.update { it.copy(planksCft = it.decimalOnly()) } },
+                    onValueChange = { value -> form.update { it.copy(planksCft = value.decimalOnly()) } },
                     keyboardType = KeyboardType.Decimal,
                     error = form.fieldErrors[CuttingField.Planks],
                 )
@@ -143,7 +143,7 @@ internal fun CuttingScreen(
                 YardInputField(
                     label = "Kikar beams · CFT",
                     value = draft.beamsCft,
-                    onValueChange = { form.update { it.copy(beamsCft = it.decimalOnly()) } },
+                    onValueChange = { value -> form.update { it.copy(beamsCft = value.decimalOnly()) } },
                     keyboardType = KeyboardType.Decimal,
                     error = form.fieldErrors[CuttingField.Beams],
                 )
@@ -151,7 +151,7 @@ internal fun CuttingScreen(
                 YardInputField(
                     label = "Sawdust / Bura · Munn",
                     value = draft.sawdustMunn,
-                    onValueChange = { form.update { it.copy(sawdustMunn = it.decimalOnly()) } },
+                    onValueChange = { value -> form.update { it.copy(sawdustMunn = value.decimalOnly()) } },
                     keyboardType = KeyboardType.Decimal,
                     error = form.fieldErrors[CuttingField.Sawdust],
                 )
@@ -165,7 +165,7 @@ internal fun CuttingScreen(
                 YardInputField(
                     label = "Labour cost",
                     value = draft.labourCost,
-                    onValueChange = { form.update { it.copy(labourCost = it.digitsOnly()) } },
+                    onValueChange = { value -> form.update { it.copy(labourCost = value.digitsOnly()) } },
                     keyboardType = KeyboardType.Number,
                     error = form.fieldErrors[CuttingField.Labour],
                 )
@@ -174,14 +174,14 @@ internal fun CuttingScreen(
                     YardInputField(
                         label = "Machine / fuel",
                         value = draft.machineCost,
-                        onValueChange = { form.update { it.copy(machineCost = it.digitsOnly()) } },
+                        onValueChange = { value -> form.update { it.copy(machineCost = value.digitsOnly()) } },
                         modifier = Modifier.weight(1f),
                         keyboardType = KeyboardType.Number,
                     )
                     YardInputField(
                         label = "Other",
                         value = draft.otherCost,
-                        onValueChange = { form.update { it.copy(otherCost = it.digitsOnly()) } },
+                        onValueChange = { value -> form.update { it.copy(otherCost = value.digitsOnly()) } },
                         modifier = Modifier.weight(1f),
                         keyboardType = KeyboardType.Number,
                     )
@@ -209,7 +209,12 @@ internal fun CuttingScreen(
         YardStickyFooter {
             YardPrimaryButton(
                 text = if (form.isSubmitting) "Saving batch…" else "Save cutting batch",
-                onClick = { scope.launch { form.submit(onSave) } },
+                onClick = {
+                    scope.launch {
+                        val saved = form.submit(onSave)
+                        if (saved) form.update { CuttingDraft() }
+                    }
+                },
                 enabled = !form.isSubmitting,
                 icon = Icons.Outlined.Check,
             )
