@@ -1,5 +1,6 @@
 package pk.woodyard.ui.calculator
 
+import pk.woodyard.ui.theme.YardType
 import pk.woodyard.ui.components.YardDashedButton
 import pk.woodyard.ui.components.YardStickyFooter
 import pk.woodyard.ui.theme.YardSizes
@@ -159,7 +160,7 @@ internal fun CalculateWoodScreen(
                     Text(
                         if (mode == "Sawn") "${formatCft(totalCft)} CFT" else "—",
                         color = YardColors.Ink,
-                        style = MaterialTheme.typography.displaySmall.copy(fontSize = 36.sp, fontWeight = FontWeight.ExtraBold),
+                        style = YardType.totalAmount(),
                     )
                 }
                 Spacer(Modifier.height(10.dp))
@@ -197,7 +198,7 @@ private fun CalculationModeSelector(
                 Text(
                     item,
                     color = if (selected) YardColors.Ink else YardColors.Muted,
-                    style = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp),
+                    style = YardType.actionLabel(),
                     maxLines = 1,
                 )
             }
