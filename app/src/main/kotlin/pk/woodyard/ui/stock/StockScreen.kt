@@ -1,5 +1,6 @@
 package pk.woodyard.ui.stock
 
+import pk.woodyard.ui.theme.YardType
 import pk.woodyard.ui.theme.YardSizes
 import pk.woodyard.ui.theme.YardSpacing
 import androidx.compose.foundation.background
@@ -125,7 +126,7 @@ private fun StockValueCard(value: Long) {
                 Text(
                     "Rs ${formatAmount(value)}",
                     color = Color.White,
-                    style = MaterialTheme.typography.displaySmall.copy(fontSize = 36.sp, fontWeight = FontWeight.ExtraBold),
+                    style = YardType.totalAmount(),
                     maxLines = 1,
                 )
             }
