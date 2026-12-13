@@ -31,4 +31,4 @@ The split format follows the established Qist Retailer release workflow; its key
 - Main-branch releases are serialized so two runs cannot select the same version code.
 - Debug APKs and check reports are retained for 14 days; signed release artifacts are retained for 14–30 days.
 
-If the Play service-account secret is missing, the release workflow creates signed manual-upload artifacts using `build-woodyard.txt`, then fails the publication gate with a clear message. Update that baseline after a manual Play upload. No signing key or service-account JSON belongs in the repository.
+If the upload-keystore secrets are missing, the main-branch workflow completes with a warning and skips signed builds and publication; this keeps an unconfigured new app from producing a misleading failed deployment. Once the upload key is configured, a missing Play service-account secret still produces signed manual-upload artifacts using `build-woodyard.txt` and fails the publication gate with a clear message. Update that baseline after a manual Play upload. No signing key or service-account JSON belongs in the repository.

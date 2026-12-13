@@ -48,6 +48,7 @@ jobs:
           retention-days: 14
 
       - name: Check upload signing configuration
+        if: github.event_name == 'workflow_dispatch'
         id: signing
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
