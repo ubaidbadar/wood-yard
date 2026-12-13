@@ -27,7 +27,7 @@ import androidx.compose.material.icons.outlined.LocalOffer
 import androidx.compose.material.icons.outlined.LocalShipping
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.NotificationsNone
-import androidx.compose.material.icons.outlined.ReceiptLong
+import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Straighten
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -262,7 +262,7 @@ private data class QuickActionItem(
 @Composable
 private fun QuickActionsCard(onAction: (HomeAction) -> Unit) {
     val actions = listOf(
-        QuickActionItem("New sale", HomeAction.NewSale, Icons.Outlined.ReceiptLong, YardColors.Primary, YardColors.Mint),
+        QuickActionItem("New sale", HomeAction.NewSale, Icons.AutoMirrored.Outlined.ReceiptLong, YardColors.Primary, YardColors.Mint),
         QuickActionItem("Wood in", HomeAction.WoodIn, Icons.Outlined.LocalShipping, YardColors.Brown, YardColors.Peach),
         QuickActionItem("Receive", HomeAction.Receive, Icons.Outlined.ArrowDownward, YardColors.Blue, YardColors.BlueSoft),
         QuickActionItem("Calculate", HomeAction.Calculate, Icons.Outlined.Straighten, YardColors.Purple, YardColors.Lavender),
@@ -372,7 +372,7 @@ private fun RecentActivityCard() {
             title = "Aslam Furniture",
             subtitle = "Sale · Sheesham, Kikar",
             amount = "110,500",
-            icon = Icons.Outlined.ReceiptLong,
+            icon = Icons.AutoMirrored.Outlined.ReceiptLong,
             tint = YardColors.Primary,
             background = YardColors.Mint,
         )

@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Chat
+import androidx.compose.material.icons.automirrored.outlined.Chat
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Print
 import androidx.compose.material3.Icon
@@ -105,7 +105,7 @@ internal fun SaleSavedScreen(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                YardPrimaryButton("Send on WhatsApp", onShare, icon = Icons.Outlined.Chat)
+                YardPrimaryButton("Send on WhatsApp", onShare, icon = Icons.AutoMirrored.Outlined.Chat)
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     YardSecondaryButton("Print", onPrint, Modifier.weight(1f), icon = Icons.Outlined.Print)
                     YardSecondaryButton("Done", onDone, Modifier.weight(1f), icon = Icons.Outlined.Check)

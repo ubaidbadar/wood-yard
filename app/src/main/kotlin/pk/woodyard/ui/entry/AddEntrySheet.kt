@@ -19,7 +19,7 @@ import androidx.compose.material.icons.outlined.ArrowUpward
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.LocalGasStation
 import androidx.compose.material.icons.outlined.LocalShipping
-import androidx.compose.material.icons.outlined.ReceiptLong
+import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Straighten
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -61,7 +61,7 @@ internal fun AddEntrySheet(
     onSelect: (EntryAction) -> Unit,
 ) {
     val options = listOf(
-        EntryOption("New sale", "Wood to customer", EntryAction.NewSale, Icons.Outlined.ReceiptLong, YardColors.Primary, YardColors.Mint),
+        EntryOption("New sale", "Wood to customer", EntryAction.NewSale, Icons.AutoMirrored.Outlined.ReceiptLong, YardColors.Primary, YardColors.Mint),
         EntryOption("Wood in", "From supplier", EntryAction.WoodIn, Icons.Outlined.LocalShipping, YardColors.Brown, YardColors.Peach),
         EntryOption("Receive money", "Customer pays you", EntryAction.ReceiveMoney, Icons.Outlined.ArrowDownward, YardColors.Blue, YardColors.BlueSoft),
         EntryOption("Pay money", "Supplier or labour", EntryAction.PayMoney, Icons.Outlined.ArrowUpward, YardColors.Red, YardColors.Pink),

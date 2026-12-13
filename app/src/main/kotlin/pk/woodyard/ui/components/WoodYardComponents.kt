@@ -34,7 +34,7 @@ import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.ReceiptLong
+import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.BottomSheetDefaults
@@ -504,7 +504,7 @@ internal fun YardSectionTitle(title: String, modifier: Modifier = Modifier) {
 
 internal enum class YardTab(val label: String, val icon: ImageVector) {
     Home("Home", Icons.Outlined.Home),
-    Sales("Sales", Icons.Outlined.ReceiptLong),
+    Sales("Sales", Icons.AutoMirrored.Outlined.ReceiptLong),
     Khata("Khata", Icons.Outlined.AccountBalanceWallet),
     More("More", Icons.Outlined.GridView),
 }
