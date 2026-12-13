@@ -1,5 +1,13 @@
 package pk.woodyard.ui
 
+import pk.woodyard.ui.sale.SaleDraft
+import pk.woodyard.ui.sale.SaleField
+import pk.woodyard.ui.sale.SaleReceipt
+import pk.woodyard.ui.sale.saleFormSaver
+import pk.woodyard.ui.sale.saleReceiptSaver
+import pk.woodyard.ui.sale.receipt
+import pk.woodyard.ui.sale.validateSale
+import pk.woodyard.ui.forms.YardFormState
 import pk.woodyard.ui.model.YardAction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -55,11 +63,14 @@ internal fun WoodYardApp() {
     var categoryReturnScreen by rememberSaveable { mutableStateOf(AppScreen.Categories.name) }
     var selectedCategoryId by rememberSaveable { mutableStateOf("new") }
     var showEntrySheet by rememberSaveable { mutableStateOf(false) }
-    var quantityCft by rememberSaveable { mutableStateOf("20.67") }
-    var paidNow by rememberSaveable { mutableStateOf("60000") }
-    var savedTotal by rememberSaveable { mutableStateOf(110_500L) }
-    var savedPaid by rememberSaveable { mutableStateOf(60_000L) }
     var categories by remember { mutableStateOf(WoodYardPreviewData.categories) }
+    val saleForm = rememberSaveable(saver = saleFormSaver { categories }) {
+        YardFormState<SaleDraft, SaleField>(SaleDraft()) { validateSale(it, categories) }
+    }
+    var savedReceipt by rememberSaveable(stateSaver = saleReceiptSaver) {
+        mutableStateOf(SaleDraft().receipt(categories))
+    }
+    var calculatorTarget by rememberSaveable { mutableStateOf("sheesham") }
 
     val screen = AppScreen.valueOf(screenName)
     val selectedCategory = categories.firstOrNull { it.id == selectedCategoryId }
@@ -106,32 +117,36 @@ internal fun WoodYardApp() {
             )
 
             AppScreen.NewSale -> NewSaleScreen(
-                quantityCft = quantityCft,
-                paidNow = paidNow,
-                onPaidNowChange = { paidNow = it.filter(Char::isDigit).take(12) },
+                categories = categories,
+                form = saleForm,
                 onBack = { screenName = AppScreen.Home.name },
-                onCalculate = {
+                onCalculate = { categoryId ->
+                    calculatorTarget = categoryId
                     calculatorReturnScreen = AppScreen.NewSale.name
                     screenName = AppScreen.Calculator.name
                 },
-                onSaveSale = { total, paid ->
-                    savedTotal = total
-                    savedPaid = paid
-                    screenName = AppScreen.SaleSaved.name
+                onChangeCustomer = { showMessage("Customer selection is not connected in this preview.") },
+                onSaveSale = {
+                    scope.launch {
+                        saleForm.submit { draft ->
+                            savedReceipt = draft.receipt(categories)
+                            screenName = AppScreen.SaleSaved.name
+                            Result.success(Unit)
+                        }
+                    }
                 },
             )
 
             AppScreen.Calculator -> CalculateWoodScreen(
                 onBack = { screenName = calculatorReturnScreen },
                 onUseInBill = { total ->
-                    quantityCft = formatCft(total)
+                    saleForm.update { it.copy(quantities = it.quantities + (calculatorTarget to formatCft(total))) }
                     screenName = AppScreen.NewSale.name
                 },
             )
 
             AppScreen.SaleSaved -> SaleSavedScreen(
-                totalAmount = savedTotal,
-                paidAmount = savedPaid,
+                receipt = savedReceipt,
                 onShare = { showMessage("WhatsApp sharing is not connected in this UI prototype.") },
                 onPrint = { showMessage("Printing is not connected in this UI prototype.") },
                 onDone = { screenName = AppScreen.Home.name },
