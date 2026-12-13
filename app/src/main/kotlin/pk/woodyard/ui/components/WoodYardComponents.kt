@@ -73,6 +73,8 @@ import androidx.compose.ui.unit.sp
 import java.util.Locale
 import pk.woodyard.ui.theme.YardColors
 import pk.woodyard.ui.theme.YardShapes
+import pk.woodyard.ui.theme.YardSizes
+import pk.woodyard.ui.theme.YardSpacing
 
 @Composable
 internal fun YardCard(
@@ -101,7 +103,7 @@ internal fun YardPrimaryButton(
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier.fillMaxWidth().heightIn(min = 60.dp),
+        modifier = modifier.fillMaxWidth().heightIn(min = YardSizes.PrimaryActionHeight),
         shape = YardShapes.Button,
         colors = ButtonDefaults.buttonColors(
             containerColor = YardColors.Primary,
@@ -339,7 +341,7 @@ internal fun YardUnitSelector(
         Spacer(Modifier.size(6.dp))
         Box {
             Surface(
-                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable { expanded = true },
+                modifier = Modifier.fillMaxWidth().heightIn(min = YardSizes.InputHeight).clickable { expanded = true },
                 color = YardColors.Surface,
                 shape = YardShapes.Field,
                 border = BorderStroke(1.dp, YardColors.Border),
