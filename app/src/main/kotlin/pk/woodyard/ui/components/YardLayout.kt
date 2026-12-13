@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -89,5 +90,39 @@ internal fun YardSegmentedControl(options: List<String>, selected: String, onSel
                     style = YardType.actionLabel(), textAlign = TextAlign.Center)
             }
         }
+    }
+}
+
+
+internal enum class YardStatusTone {
+    Positive,
+    Warning,
+    Negative,
+    Info,
+    Neutral,
+}
+
+@Composable
+internal fun YardStatusPill(
+    label: String,
+    tone: YardStatusTone = YardStatusTone.Neutral,
+) {
+    val (background, foreground) = when (tone) {
+        YardStatusTone.Positive -> YardColors.Mint to YardColors.Primary
+        YardStatusTone.Warning -> YardColors.Sand to YardColors.Brown
+        YardStatusTone.Negative -> YardColors.Pink to YardColors.Red
+        YardStatusTone.Info -> YardColors.BlueSoft to YardColors.Blue
+        YardStatusTone.Neutral -> YardColors.GraySoft to YardColors.Muted
+    }
+    Surface(
+        color = background,
+        contentColor = foreground,
+        shape = RoundedCornerShape(50),
+    ) {
+        Text(
+            text = label,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+            style = MaterialTheme.typography.labelMedium,
+        )
     }
 }
