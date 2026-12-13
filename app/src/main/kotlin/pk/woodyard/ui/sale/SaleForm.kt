@@ -16,7 +16,7 @@ internal data class SaleLine(
     val unit: String,
     val rate: Long,
 ) {
-    val amount: Long get() = ((quantity.toDoubleOrNull() ?: 0.0) * rate).roundToLong()
+    val amount: Long get() = ((quantity.toDoubleOrNull()?.takeIf { it.isFinite() && it in 0.0..1_000_000.0 } ?: 0.0) * rate).roundToLong()
 }
 
 internal data class SaleReceipt(
