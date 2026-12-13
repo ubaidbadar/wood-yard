@@ -87,6 +87,10 @@ jobs:
         shell: bash
         run: bash qa/build_signed.sh release
 
+      - name: Verify unsigned build while signing is not configured
+        if: steps.signing.outputs.configured != 'true'
+        run: ./gradlew :app:assembleDebug :app:bundleRelease :app:lintDebug :app:lintRelease :app:test --no-daemon
+
       - name: Upload check reports
         if: always()
         uses: actions/upload-artifact@v7
