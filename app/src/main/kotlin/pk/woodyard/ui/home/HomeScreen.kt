@@ -56,6 +56,8 @@ import pk.woodyard.ui.components.YardIconTile
 import pk.woodyard.ui.components.YardTab
 import pk.woodyard.ui.theme.YardColors
 import pk.woodyard.ui.theme.YardShapes
+import pk.woodyard.ui.theme.YardSizes
+import pk.woodyard.ui.theme.YardType
 
 internal enum class HomeAction {
     NewSale,
@@ -83,17 +85,17 @@ internal fun HomeScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 18.dp),
         ) {
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(8.dp))
             HomeHeader(onNotifications)
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(14.dp))
             CashInHandCard()
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(14.dp))
             QuickActionsCard(onAction)
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(12.dp))
             FinancialSummary()
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(12.dp))
             RecentActivityCard()
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(16.dp))
         }
         YardBottomBar(
             selected = YardTab.Home,
@@ -125,9 +127,9 @@ private fun HomeHeader(onNotifications: () -> Unit) {
             )
         }
         Surface(
-            modifier = Modifier.size(58.dp),
+            modifier = Modifier.size(YardSizes.NotificationButton),
             color = YardColors.Surface,
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(18.dp),
             shadowElevation = 1.dp,
         ) {
             Box(contentAlignment = Alignment.Center) {
@@ -136,12 +138,12 @@ private fun HomeHeader(onNotifications: () -> Unit) {
                         Icons.Outlined.NotificationsNone,
                         contentDescription = "Notifications",
                         tint = YardColors.Ink,
-                        modifier = Modifier.size(29.dp),
+                        modifier = Modifier.size(26.dp),
                     )
                 }
                 Box(
-                    Modifier.align(Alignment.TopEnd).padding(top = 13.dp, end = 13.dp)
-                        .size(9.dp).background(YardColors.Orange, CircleShape),
+                    Modifier.align(Alignment.TopEnd).padding(top = 12.dp, end = 12.dp)
+                        .size(7.dp).background(YardColors.Orange, CircleShape),
                 )
             }
         }
@@ -151,13 +153,13 @@ private fun HomeHeader(onNotifications: () -> Unit) {
 @Composable
 private fun WoodYardLogo() {
     Surface(
-        modifier = Modifier.size(68.dp),
+        modifier = Modifier.size(YardSizes.HomeLogo),
         color = YardColors.Primary,
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(18.dp),
     ) {
         Canvas(Modifier.fillMaxSize().padding(10.dp)) {
             val center = Offset(size.width / 2f, size.height / 2f)
-            val strokeWidth = 2.5.dp.toPx()
+            val strokeWidth = 2.2.dp.toPx()
             listOf(0.18f, 0.34f, 0.50f).forEach { fraction ->
                 drawCircle(
                     color = Color(0xFFE9D8A8),
@@ -181,7 +183,7 @@ private fun CashInHandCard() {
         modifier = Modifier.fillMaxWidth(),
         color = YardColors.Primary,
         shape = YardShapes.LargeCard,
-        shadowElevation = 8.dp,
+        shadowElevation = 3.dp,
     ) {
         Box {
             Canvas(Modifier.matchParentSize()) {
@@ -196,7 +198,7 @@ private fun CashInHandCard() {
                     )
                 }
             }
-            Column(Modifier.fillMaxWidth().padding(22.dp)) {
+            Column(Modifier.fillMaxWidth().padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         Icons.Outlined.AccountBalanceWallet,
@@ -216,12 +218,12 @@ private fun CashInHandCard() {
                     "Rs 74,300",
                     color = Color.White,
                     style = MaterialTheme.typography.displayMedium.copy(
-                        fontSize = 44.sp,
+                        fontSize = 38.sp,
                         fontWeight = FontWeight.ExtraBold,
                     ),
                 )
-                Spacer(Modifier.height(18.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Spacer(Modifier.height(12.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     CashMetric("Sales", "148,500", Modifier.weight(1f))
                     CashMetric("Collected", "98,000", Modifier.weight(1f))
                     CashMetric("Wood in", "120 CFT", Modifier.weight(1f))
@@ -238,13 +240,13 @@ private fun CashMetric(label: String, value: String, modifier: Modifier = Modifi
         color = YardColors.PrimaryDark.copy(alpha = 0.72f),
         shape = RoundedCornerShape(18.dp),
     ) {
-        Column(Modifier.padding(horizontal = 12.dp, vertical = 12.dp)) {
-            Text(label, color = Color.White.copy(alpha = 0.82f), style = MaterialTheme.typography.bodyMedium)
+        Column(Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
+            Text(label, color = Color.White.copy(alpha = 0.82f), style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.height(2.dp))
             Text(
                 value,
                 color = Color.White,
-                style = MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold),
+                style = MaterialTheme.typography.titleLarge.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold),
                 maxLines = 1,
             )
         }
@@ -272,29 +274,29 @@ private fun QuickActionsCard(onAction: (HomeAction) -> Unit) {
         QuickActionItem("Close day", HomeAction.CloseDay, Icons.Outlined.Lock, YardColors.Ink, YardColors.GraySoft),
     )
 
-    YardCard(padding = 12.dp) {
+    YardCard(padding = 10.dp) {
         actions.chunked(4).forEachIndexed { rowIndex, row ->
-            if (rowIndex > 0) Spacer(Modifier.height(10.dp))
+            if (rowIndex > 0) Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 row.forEach { item ->
                     Column(
                         modifier = Modifier.weight(1f).clip(RoundedCornerShape(18.dp))
                             .clickable { onAction(item.action) }
-                            .padding(vertical = 5.dp),
+                            .padding(vertical = 3.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         YardIconTile(
                             icon = item.icon,
                             tint = item.tint,
                             background = item.background,
-                            size = 64.dp,
-                            iconSize = 30.dp,
+                            size = YardSizes.QuickActionTile,
+                            iconSize = 26.dp,
                         )
-                        Spacer(Modifier.height(5.dp))
+                        Spacer(Modifier.height(4.dp))
                         Text(
                             item.label,
                             color = YardColors.Ink,
-                            style = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp),
+                            style = YardType.actionLabel(),
                             textAlign = TextAlign.Center,
                             maxLines = 1,
                         )
@@ -341,14 +343,14 @@ private fun FinancialSummaryCard(
         color = background,
         shape = YardShapes.Card,
     ) {
-        Column(Modifier.padding(14.dp)) {
+        Column(Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(icon, contentDescription = null, tint = foreground, modifier = Modifier.size(20.dp))
-                Spacer(Modifier.size(8.dp))
+                Icon(icon, contentDescription = null, tint = foreground, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.size(6.dp))
                 Text(
                     title,
                     color = foreground,
-                    style = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp),
+                    style = MaterialTheme.typography.titleSmall.copy(fontSize = 12.sp),
                     maxLines = 1,
                 )
             }
@@ -356,7 +358,7 @@ private fun FinancialSummaryCard(
             Text(
                 amount,
                 color = foreground,
-                style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp, fontWeight = FontWeight.ExtraBold),
+                style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp, fontWeight = FontWeight.ExtraBold),
                 maxLines = 1,
             )
         }
@@ -365,9 +367,9 @@ private fun FinancialSummaryCard(
 
 @Composable
 private fun RecentActivityCard() {
-    YardCard(padding = 18.dp) {
+    YardCard(padding = 14.dp) {
         Text("Recent", style = MaterialTheme.typography.titleLarge, color = YardColors.Ink)
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(8.dp))
         RecentActivityRow(
             title = "Aslam Furniture",
             subtitle = "Sale · Sheesham, Kikar",
@@ -405,19 +407,19 @@ private fun RecentActivityRow(
     background: Color,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 7.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        YardIconTile(icon, tint, background, size = 54.dp, iconSize = 26.dp)
+        YardIconTile(icon, tint, background, size = 48.dp, iconSize = 24.dp)
         Column(Modifier.weight(1f)) {
-            Text(title, color = YardColors.Ink, style = MaterialTheme.typography.titleMedium, maxLines = 1)
-            Text(subtitle, color = YardColors.Muted, style = MaterialTheme.typography.bodyMedium, maxLines = 1)
+            Text(title, color = YardColors.Ink, style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp), maxLines = 1)
+            Text(subtitle, color = YardColors.Muted, style = MaterialTheme.typography.bodySmall.copy(fontSize = 14.sp), maxLines = 1)
         }
         Text(
             amount,
             color = YardColors.Ink,
-            style = MaterialTheme.typography.titleLarge.copy(fontSize = 17.sp),
+            style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp),
         )
     }
 }

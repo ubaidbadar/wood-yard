@@ -2,7 +2,6 @@ package pk.woodyard.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,8 +28,8 @@ import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
+import androidx.compose.material.icons.outlined.ChevronLeft
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Home
@@ -60,13 +59,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.drawLine
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
@@ -77,6 +79,7 @@ import pk.woodyard.ui.theme.YardColors
 import pk.woodyard.ui.theme.YardShapes
 import pk.woodyard.ui.theme.YardSizes
 import pk.woodyard.ui.theme.YardSpacing
+import pk.woodyard.ui.theme.YardType
 
 @Composable
 internal fun YardCard(
@@ -88,7 +91,7 @@ internal fun YardCard(
         modifier = modifier.fillMaxWidth(),
         color = YardColors.Surface,
         shape = YardShapes.Card,
-        shadowElevation = 1.dp,
+        shadowElevation = 0.dp,
     ) {
         Column(Modifier.padding(padding), content = content)
     }
@@ -119,7 +122,7 @@ internal fun YardPrimaryButton(
             Icon(icon, contentDescription = null, modifier = Modifier.size(21.dp))
             Spacer(Modifier.width(10.dp))
         }
-        Text(text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+        Text(text, style = YardType.buttonLabel(), textAlign = TextAlign.Center)
     }
 }
 
@@ -175,17 +178,17 @@ internal fun YardPageHeader(
     trailing: (@Composable () -> Unit)? = null,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         IconButton(onClick = onBack, modifier = Modifier.size(YardSizes.TouchTarget)) {
-            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back", tint = YardColors.Ink)
+            Icon(Icons.Outlined.ChevronLeft, contentDescription = "Back", tint = YardColors.Ink, modifier = Modifier.size(28.dp))
         }
         Text(
             title,
             modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.headlineMedium,
+            style = YardType.pageTitle(),
             color = YardColors.Ink,
         )
         trailing?.invoke()
@@ -199,6 +202,7 @@ internal fun YardReadOnlyField(
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
     onClick: (() -> Unit)? = null,
+    compact: Boolean = false,
 ) {
     Surface(
         modifier = modifier.then(
@@ -208,13 +212,28 @@ internal fun YardReadOnlyField(
         color = YardColors.Surface,
         border = BorderStroke(1.dp, YardColors.Border),
     ) {
-        Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+        Column(
+            Modifier.padding(
+                horizontal = if (compact) 10.dp else 12.dp,
+                vertical = if (compact) 8.dp else 10.dp,
+            ),
+        ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (icon != null) Icon(icon, contentDescription = null, tint = YardColors.Muted, modifier = Modifier.size(16.dp))
-                Text(label, color = YardColors.Muted, style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                Text(
+                    label,
+                    color = YardColors.Muted,
+                    style = if (compact) MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp) else MaterialTheme.typography.bodySmall,
+                    maxLines = 1,
+                )
             }
-            Spacer(Modifier.size(3.dp))
-            Text(value, color = YardColors.Ink, style = MaterialTheme.typography.titleLarge, maxLines = 1)
+            Spacer(Modifier.size(if (compact) 2.dp else 3.dp))
+            Text(
+                value,
+                color = YardColors.Ink,
+                style = if (compact) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
+                maxLines = 1,
+            )
         }
     }
 }
@@ -234,6 +253,7 @@ internal fun YardInputField(
     leadingIcon: ImageVector? = null,
     trailingIcon: (@Composable () -> Unit)? = null,
     readOnly: Boolean = false,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
 ) {
     Column(modifier) {
         if (label != null) {
@@ -249,6 +269,7 @@ internal fun YardInputField(
             value = value,
             onValueChange = onValueChange,
             modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = minHeight),
+            visualTransformation = visualTransformation,
             singleLine = true,
             readOnly = readOnly,
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
@@ -289,6 +310,7 @@ internal fun YardNumberField(
     textAlign: TextAlign = TextAlign.Center,
     keyboardType: KeyboardType = KeyboardType.Decimal,
     minHeight: Dp = 54.dp,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
 ) {
     YardInputField(
         label = label,
@@ -299,6 +321,7 @@ internal fun YardNumberField(
         textAlign = textAlign,
         textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
         minHeight = minHeight,
+        visualTransformation = visualTransformation,
     )
 }
 
@@ -406,7 +429,7 @@ internal fun YardStickyFooter(
         Column(
             modifier = Modifier.fillMaxWidth().padding(
                 horizontal = YardSpacing.Screen,
-                vertical = 14.dp,
+                vertical = 10.dp,
             ),
             content = content,
         )
@@ -517,9 +540,16 @@ internal fun YardBottomBar(
 ) {
     Box(
         modifier = Modifier.fillMaxWidth()
-            .height(82.dp)
+            .height(YardSizes.BottomBarHeight)
             .background(YardColors.Surface)
-            .border(BorderStroke(1.dp, YardColors.Divider)),
+            .drawBehind {
+                drawLine(
+                    color = YardColors.Divider,
+                    start = Offset(0f, 0f),
+                    end = Offset(size.width, 0f),
+                    strokeWidth = 1.dp.toPx(),
+                )
+            },
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp).align(Alignment.Center),
@@ -532,14 +562,14 @@ internal fun YardBottomBar(
             YardBottomItem(YardTab.More, selected, onSelect, Modifier.weight(1f))
         }
         Surface(
-            modifier = Modifier.align(Alignment.TopCenter).offset(y = (-18).dp).size(72.dp),
+            modifier = Modifier.align(Alignment.TopCenter).offset(y = (-16).dp).size(YardSizes.BottomAction),
             color = YardColors.Primary,
             shape = CircleShape,
-            shadowElevation = 8.dp,
-            border = BorderStroke(4.dp, YardColors.Surface),
+            shadowElevation = 4.dp,
+            border = BorderStroke(2.dp, YardColors.Surface),
         ) {
-            IconButton(onClick = onAdd, modifier = Modifier.size(72.dp)) {
-                Icon(Icons.Outlined.Add, contentDescription = "Add new entry", tint = Color.White, modifier = Modifier.size(38.dp))
+            IconButton(onClick = onAdd, modifier = Modifier.size(YardSizes.BottomAction)) {
+                Icon(Icons.Outlined.Add, contentDescription = "Add new entry", tint = Color.White, modifier = Modifier.size(34.dp))
             }
         }
     }
@@ -554,7 +584,7 @@ private fun YardBottomItem(
 ) {
     val active = tab == selected
     Column(
-        modifier = modifier.height(70.dp).clickable { onSelect(tab) }.padding(top = 9.dp),
+        modifier = modifier.height(66.dp).clickable { onSelect(tab) }.padding(top = 7.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
@@ -562,13 +592,13 @@ private fun YardBottomItem(
             tab.icon,
             contentDescription = null,
             tint = if (active) YardColors.Primary else YardColors.Muted,
-            modifier = Modifier.size(25.dp),
+            modifier = Modifier.size(23.dp),
         )
         Spacer(Modifier.size(3.dp))
         Text(
             tab.label,
             color = if (active) YardColors.Primary else YardColors.Muted,
-            style = MaterialTheme.typography.labelMedium,
+            style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
         )
     }
 }

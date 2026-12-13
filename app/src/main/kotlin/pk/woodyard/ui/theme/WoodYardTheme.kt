@@ -44,11 +44,11 @@ internal object YardColors {
 }
 
 internal object YardShapes {
-    val Card = RoundedCornerShape(24.dp)
-    val LargeCard = RoundedCornerShape(30.dp)
+    val Card = RoundedCornerShape(20.dp)
+    val LargeCard = RoundedCornerShape(28.dp)
     val Button = RoundedCornerShape(18.dp)
     val Field = RoundedCornerShape(14.dp)
-    val IconTile = RoundedCornerShape(22.dp)
+    val IconTile = RoundedCornerShape(18.dp)
     val Sheet = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)
 }
 
@@ -61,11 +61,16 @@ internal object YardSpacing {
 
 internal object YardSizes {
     val TouchTarget = 48.dp
-    val PrimaryActionHeight = 60.dp
+    val PrimaryActionHeight = 56.dp
     val InputHeight = 56.dp
     val SearchHeight = 64.dp
     val Thumbnail = 64.dp
     val Icon = 24.dp
+    val HomeLogo = 56.dp
+    val NotificationButton = 52.dp
+    val QuickActionTile = 56.dp
+    val BottomBarHeight = 76.dp
+    val BottomAction = 64.dp
 }
 
 private val YardTypography = Typography().run {
@@ -111,5 +116,32 @@ internal fun WoodYardTheme(content: @Composable () -> Unit) {
         colorScheme = YardColorScheme,
         typography = YardTypography,
         content = content,
+    )
+}
+
+
+internal object YardType {
+    @Composable
+    fun pageTitle() = MaterialTheme.typography.headlineMedium.copy(
+        fontSize = 24.sp,
+        fontWeight = FontWeight.Bold,
+    )
+
+    @Composable
+    fun heroAmount() = MaterialTheme.typography.displayMedium.copy(
+        fontSize = 38.sp,
+        fontWeight = FontWeight.ExtraBold,
+    )
+
+    @Composable
+    fun actionLabel() = MaterialTheme.typography.titleSmall.copy(
+        fontSize = 13.sp,
+        fontWeight = FontWeight.SemiBold,
+    )
+
+    @Composable
+    fun buttonLabel() = MaterialTheme.typography.titleLarge.copy(
+        fontSize = 18.sp,
+        fontWeight = FontWeight.Bold,
     )
 }
