@@ -93,23 +93,26 @@ internal fun WoodYardApp() {
         screenName = AppScreen.EditCategory.name
     }
 
+    fun openAction(action: YardAction) {
+        when (action) {
+            YardAction.NewSale -> screenName = AppScreen.NewSale.name
+            YardAction.WoodIn -> screenName = AppScreen.WoodIn.name
+            YardAction.Stock -> screenName = AppScreen.Stock.name
+            YardAction.Rates -> screenName = AppScreen.Categories.name
+            YardAction.Calculate -> {
+                calculatorTarget = "sheesham"
+                calculatorReturnScreen = AppScreen.Home.name
+                screenName = AppScreen.Calculator.name
+            }
+            else -> showMessage(action.message())
+        }
+    }
+
     Box(Modifier.fillMaxSize()) {
         when (screen) {
             AppScreen.Home -> HomeScreen(
                 onAddEntry = { showEntrySheet = true },
-                onAction = { action ->
-                    when (action) {
-                        YardAction.NewSale -> screenName = AppScreen.NewSale.name
-                        YardAction.WoodIn -> screenName = AppScreen.WoodIn.name
-                        YardAction.Stock -> screenName = AppScreen.Stock.name
-                        YardAction.Rates -> screenName = AppScreen.Categories.name
-                        YardAction.Calculate -> {
-                            calculatorReturnScreen = AppScreen.Home.name
-                            screenName = AppScreen.Calculator.name
-                        }
-                        else -> showMessage(action.message())
-                    }
-                },
+                onAction = ::openAction,
                 onTabSelected = { tab ->
                     if (tab != YardTab.Home) showMessage("${tab.label} is not part of this screen set yet.")
                 },
@@ -228,31 +231,10 @@ internal fun WoodYardApp() {
             onDismiss = { showEntrySheet = false },
             onSelect = { action ->
                 showEntrySheet = false
-                when (action) {
-                    YardAction.NewSale -> screenName = AppScreen.NewSale.name
-                    YardAction.WoodIn -> screenName = AppScreen.WoodIn.name
-                    YardAction.Calculate -> {
-                        calculatorReturnScreen = AppScreen.Home.name
-                        screenName = AppScreen.Calculator.name
-                    }
-                    else -> showMessage(action.message())
-                }
+                openAction(action)
             },
         )
     }
 }
 
-private fun YardAction.message(): String = when (this) {
-    YardAction.Receive -> "Receive money screen is not included in this screen set yet."
-    YardAction.Labour -> "Labour screen is not included in this screen set yet."
-    YardAction.CloseDay -> "Close day screen is not included in this screen set yet."
-    YardAction.NewSale, YardAction.WoodIn, YardAction.Calculate,
-    YardAction.Stock, YardAction.Rates -> ""
-}
-
-private fun YardAction.message(): String = when (this) {
-    YardAction.Receive -> "Receive money screen is not included in this screen set yet."
-    YardAction.Pay -> "Pay money screen is not included in this screen set yet."
-    YardAction.Expense -> "Expense screen is not included in this screen set yet."
-    YardAction.NewSale, YardAction.WoodIn, YardAction.Calculate -> ""
-}
+private fun YardAction.message(): String = "$title screen is not included in this screen set yet."
