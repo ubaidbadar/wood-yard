@@ -45,14 +45,13 @@ import pk.woodyard.ui.theme.YardColors
 
 @Composable
 internal fun SaleSavedScreen(
-    totalAmount: Long,
-    paidAmount: Long,
+    receipt: SaleReceipt,
     onShare: () -> Unit,
     onPrint: () -> Unit,
     onDone: () -> Unit,
 ) {
-    val remaining = (totalAmount - paidAmount).coerceAtLeast(0L)
-    val totalBalance = remaining + 35_000L
+    val remaining = receipt.remaining
+    val totalBalance = receipt.balance
 
     YardScreen {
         YardScrollBody(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -85,17 +84,18 @@ internal fun SaleSavedScreen(
                 Spacer(Modifier.height(12.dp))
                 YardDivider(dashed = true)
                 Spacer(Modifier.height(12.dp))
-                BillRow("Sheesham 20.67 CFT × 4,000", "82,680")
-                BillRow("Kikar 15 CFT × 1,800", "27,000")
-                BillRow("Loading and transport", "1,500")
-                BillRow("Discount", "–680")
+                receipt.lines.forEach { line ->
+                    BillRow("${line.name} ${line.quantity} ${line.unit} × ${formatAmount(line.rate)}", formatAmount(line.amount))
+                }
+                BillRow("Loading and transport", formatAmount(receipt.transport))
+                BillRow("Discount", "–${formatAmount(receipt.discount)}")
                 Spacer(Modifier.height(10.dp))
                 YardDivider(dashed = true)
                 Spacer(Modifier.height(10.dp))
-                BillRow("Total", formatRupees(totalAmount), emphasized = true)
-                BillRow("Paid (cash)", formatAmount(paidAmount))
+                BillRow("Total", formatRupees(receipt.total), emphasized = true)
+                BillRow("Paid (cash)", formatAmount(receipt.paid))
                 BillRow("This bill remaining", formatAmount(remaining))
-                BillRow("Old balance", "35,000")
+                BillRow("Old balance", formatAmount(receipt.oldBalance))
                 BillRow("Total balance", formatRupees(totalBalance), emphasized = true, highlight = YardColors.Brown)
             }
             Spacer(Modifier.height(18.dp))
