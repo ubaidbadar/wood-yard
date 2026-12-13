@@ -3,7 +3,6 @@ import java.util.Base64
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.ktlint)
 }
 
 fun resolveEnv(envKey: String, gradlePropName: String? = null): String? =

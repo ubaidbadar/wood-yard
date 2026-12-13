@@ -175,7 +175,7 @@ internal fun YardPageHeader(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
+        IconButton(onClick = onBack, modifier = Modifier.size(YardSizes.TouchTarget)) {
             Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back", tint = YardColors.Ink)
         }
         Text(
@@ -225,7 +225,7 @@ internal fun YardInputField(
     keyboardType: KeyboardType = KeyboardType.Text,
     textAlign: TextAlign = TextAlign.Start,
     textStyle: TextStyle = MaterialTheme.typography.titleMedium,
-    minHeight: Dp = 56.dp,
+    minHeight: Dp = YardSizes.InputHeight,
     error: String? = null,
     leadingIcon: ImageVector? = null,
     trailingIcon: (@Composable () -> Unit)? = null,
@@ -321,7 +321,7 @@ internal fun YardSearchField(
             null
         },
         textStyle = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
-        minHeight = 64.dp,
+        minHeight = YardSizes.SearchHeight,
     )
 }
 
