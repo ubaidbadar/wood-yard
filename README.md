@@ -1,20 +1,31 @@
 # Wood Yard
 
-A clean Android project scaffold for the Wood Yard application.
+An Android UI prototype for a wood-yard sales and stock workflow, built with Kotlin and Jetpack Compose.
 
-This repository intentionally starts without application implementation. It carries the reusable Kotlin/Android engineering skill and the directory layout used as a starting point for organizing app modules, source sets, UI areas, tests, QA, documentation, and release assets.
+## Included screens
 
-## Included
-- The app-agnostic `kotlin-android-excellence` agent skill.
-- Android module and source-set directory structure.
-- Feature-oriented package directories under `pk/woodyard`.
-- Test, instrumentation-test, QA, documentation, Gradle-wrapper, and release-metadata directory structure.
-- Empty `.gitkeep` files only where Git needs a file to retain a directory.
+- Home dashboard with cash summary, quick actions, receivables/payables, recent activity and bottom navigation.
+- Add-entry bottom sheet.
+- New sale screen with customer, wood types, quantity/rate summary and paid-now field.
+- Sawn wood calculator with multiple size rows and live CFT calculation.
+- Sale confirmation screen with bill totals, balance breakdown and print/share actions.
 
-## Intentionally excluded
-- Qist application source code and business logic.
-- Qist branding, package identifiers, Firebase configuration, secrets, and Play Store assets.
-- Qist-specific project plans, privacy policy, and release workflows.
-- Build scripts and dependency configuration that would carry over product-specific choices.
+## Shared design system
 
-The scaffold is structural only; it is not yet a buildable Android application.
+The app uses a small shared design system under `app/src/main/kotlin/pk/woodyard/ui`:
+
+- `theme/WoodYardTheme.kt`: palette, typography, shapes and spacing tokens.
+- `components/WoodYardComponents.kt`: cards, buttons, fields, icon tiles, page header and bottom navigation.
+- Feature screens compose these shared primitives rather than restyling every screen independently.
+
+## Run
+
+Open the project in Android Studio or run:
+
+```bash
+./gradlew :app:assembleDebug
+./gradlew :app:testDebugUnitTest
+./gradlew :app:lintDebug
+```
+
+The current screens use sample data to reproduce the supplied references. No backend, database, real sale persistence, WhatsApp integration or print service is connected yet. The save action navigates to the confirmation preview only.

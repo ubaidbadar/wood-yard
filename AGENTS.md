@@ -1,22 +1,25 @@
 # Wood Yard project instructions
 
-These instructions apply to the entire repository, including fresh checkouts and future work.
+Read the complete `.agent/skills/kotlin-android-excellence/SKILL.md` before Android planning, implementation, review or QA. Follow its requirements and inspect affected code before changing it.
 
-## Read before working
+## Project shape
 
-Before planning, implementing, reviewing, or testing Android work, read the complete `.agent/skills/kotlin-android-excellence/SKILL.md` and follow it. Inspect the current repository, module boundaries, dependencies, existing conventions, and any local instructions before proposing or changing architecture.
+- This is a single-module Kotlin/Jetpack Compose Android app in `:app`.
+- The application namespace and package are `pk.woodyard`.
+- Shared visual tokens live in `ui/theme`; reusable controls and layout primitives live in `ui/components`.
+- Feature-specific screens live under `ui/home`, `ui/entry`, `ui/sale` and `ui/calculator`.
+- Keep business calculations pure Kotlin in `domain` where practical.
 
-The scaffold intentionally contains no application implementation or build configuration. Do not assume that the original project's product behavior, backend, authentication, package identifiers, or dependencies apply to Wood Yard. Establish Wood Yard requirements first and add only the pieces needed.
+## Product boundaries
+
+- Do not copy Qist authentication, device-locker behavior, backend URLs, Firebase configuration, credentials or product logic into Wood Yard.
+- Sample figures in the current UI are visual reference data only. Do not describe them as saved or synchronized business records.
+- Do not claim a sale is persisted until a real repository and backend/local data source are implemented.
+- Keep print and WhatsApp actions explicitly disconnected until their requirements and integration are implemented.
 
 ## Engineering expectations
 
-- Prefer simple, idiomatic Kotlin and Android architecture.
-- Reuse centralized state, form, API, UI, and feedback infrastructure when it exists; avoid duplicate implementations and unnecessary abstractions.
-- Keep UI components reusable and consistent with the project's chosen design system.
-- Make loading, success, empty, and error states explicit.
-- Keep secrets, signing material, credentials, and real customer data out of source control.
-- Avoid deprecated APIs and unnecessary dependency upgrades.
-
-## Verification and handoff
-
-Use the actual toolchain selected for this project. Run relevant formatting, unit, instrumentation, lint, and build checks as they become available. Clearly distinguish checks that passed, failed, or were not run; do not claim device or visual verification without performing it.
+- Reuse theme tokens and shared components instead of creating screen-specific duplicates.
+- Keep one clear owner for mutable state; render screens from explicit values and callbacks.
+- Avoid deprecated APIs, speculative dependencies and unnecessary abstractions.
+- Verify calculations with unit tests and report build, lint and device checks accurately.
