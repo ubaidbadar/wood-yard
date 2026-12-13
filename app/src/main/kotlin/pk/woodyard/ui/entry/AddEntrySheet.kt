@@ -1,5 +1,6 @@
 package pk.woodyard.ui.entry
 
+import pk.woodyard.ui.model.YardAction
 import pk.woodyard.ui.components.YardIconTile
 import androidx.compose.foundation.layout.heightIn
 import pk.woodyard.ui.theme.YardSizes
@@ -41,37 +42,12 @@ import pk.woodyard.ui.components.YardModalBottomSheet
 import pk.woodyard.ui.theme.YardColors
 import pk.woodyard.ui.theme.YardShapes
 
-internal enum class EntryAction {
-    NewSale,
-    WoodIn,
-    ReceiveMoney,
-    PayMoney,
-    Expense,
-    CalculateWood,
-}
-
-private data class EntryOption(
-    val title: String,
-    val subtitle: String,
-    val action: EntryAction,
-    val icon: ImageVector,
-    val tint: Color,
-    val background: Color,
-)
-
 @Composable
 internal fun AddEntrySheet(
     onDismiss: () -> Unit,
-    onSelect: (EntryAction) -> Unit,
+    onSelect: (YardAction) -> Unit,
 ) {
-    val options = listOf(
-        EntryOption("New sale", "Wood to customer", EntryAction.NewSale, Icons.Outlined.ReceiptLong, YardColors.Primary, YardColors.Mint),
-        EntryOption("Wood in", "From supplier", EntryAction.WoodIn, Icons.Outlined.LocalShipping, YardColors.Brown, YardColors.Peach),
-        EntryOption("Receive money", "Customer pays you", EntryAction.ReceiveMoney, Icons.Outlined.ArrowDownward, YardColors.Blue, YardColors.BlueSoft),
-        EntryOption("Pay money", "Supplier or labour", EntryAction.PayMoney, Icons.Outlined.ArrowUpward, YardColors.Red, YardColors.Pink),
-        EntryOption("Expense", "Diesel, blade, bills", EntryAction.Expense, Icons.Outlined.LocalGasStation, YardColors.Brown, YardColors.Sand),
-        EntryOption("Calculate wood", "Without a bill", EntryAction.CalculateWood, Icons.Outlined.Straighten, YardColors.Purple, YardColors.Lavender),
-    )
+    val options = YardAction.entries
 
     YardModalBottomSheet(onDismiss = onDismiss) {
         Column(
@@ -89,7 +65,7 @@ internal fun AddEntrySheet(
                 if (rowIndex > 0) Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     row.forEach { option ->
-                        EntryOptionCard(option, Modifier.weight(1f)) { onSelect(option.action) }
+                        EntryOptionCard(option, Modifier.weight(1f)) { onSelect(option) }
                     }
                 }
             }
@@ -110,7 +86,7 @@ internal fun AddEntrySheet(
 
 @Composable
 private fun EntryOptionCard(
-    option: EntryOption,
+    option: YardAction,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
