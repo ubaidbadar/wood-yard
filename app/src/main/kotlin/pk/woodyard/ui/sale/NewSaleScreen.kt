@@ -1,6 +1,5 @@
 package pk.woodyard.ui.sale
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -19,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
@@ -40,35 +38,30 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToLong
 import pk.woodyard.ui.components.YardCard
+import pk.woodyard.ui.components.YardWoodArtwork
+import pk.woodyard.ui.components.YardWoodType
 import pk.woodyard.ui.components.YardNumberField
 import pk.woodyard.ui.components.YardPageHeader
 import pk.woodyard.ui.components.YardPrimaryButton
 import pk.woodyard.ui.components.YardReadOnlyField
+import pk.woodyard.ui.components.YardStickyFooter
 import pk.woodyard.ui.components.formatAmount
 import pk.woodyard.ui.components.formatRupees
 import pk.woodyard.ui.theme.YardColors
 import pk.woodyard.ui.theme.YardShapes
 
-private data class WoodType(
-    val name: String,
-    val tone: Color,
-)
-
 private val woodTypes = listOf(
-    WoodType("Sheesham", Color(0xFF9B5737)),
-    WoodType("Kikar", Color(0xFFB77736)),
-    WoodType("Deodar", Color(0xFFD4A65D)),
-    WoodType("Poplar", Color(0xFFE9D8AF)),
+    YardWoodType.Sheesham,
+    YardWoodType.Kikar,
+    YardWoodType.Deodar,
+    YardWoodType.Poplar,
 )
 
 @Composable
@@ -109,10 +102,10 @@ internal fun NewSaleScreen(
                 woodTypes.forEach { wood ->
                     WoodTypeCard(
                         wood = wood,
-                        selected = wood.name in selected,
+                        selected = wood.label in selected,
                         onClick = {
                             val next = selected.toMutableSet()
-                            if (wood.name in next) next.remove(wood.name) else next.add(wood.name)
+                            if (wood.label in next) next.remove(wood.label) else next.add(wood.label)
                             selectedWoods = next.joinToString(",")
                         },
                     )
@@ -183,7 +176,7 @@ private fun CustomerCard() {
 
 @Composable
 private fun WoodTypeCard(
-    wood: WoodType,
+    wood: YardWoodType,
     selected: Boolean,
     onClick: () -> Unit,
 ) {
@@ -199,33 +192,13 @@ private fun WoodTypeCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            WoodGrain(wood.tone, Modifier.fillMaxWidth().height(70.dp))
+            YardWoodArtwork(wood, Modifier.fillMaxWidth().height(70.dp))
             Text(
-                wood.name,
+                wood.label,
                 color = YardColors.Ink,
                 style = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp),
                 maxLines = 1,
             )
-        }
-    }
-}
-
-@Composable
-private fun WoodGrain(tone: Color, modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier.clip(RoundedCornerShape(14.dp)).background(tone),
-    ) {
-        Canvas(Modifier.fillMaxSize().padding(5.dp)) {
-            val center = Offset(size.width / 2f, size.height / 2f)
-            val line = Stroke(2.5.dp.toPx())
-            for (index in 1..4) {
-                drawCircle(
-                    color = Color.Black.copy(alpha = 0.18f),
-                    radius = size.minDimension * (index * 0.13f),
-                    center = center,
-                    style = line,
-                )
-            }
         }
     }
 }
