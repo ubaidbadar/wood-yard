@@ -15,6 +15,7 @@ internal fun sawnVolumeCft(input: SawnSizeInput): Double {
     val thickness = input.thicknessInches.toDoubleOrNull() ?: return 0.0
     val pieces = input.pieces.toDoubleOrNull() ?: return 0.0
 
+    if (!length.isFinite() || !width.isFinite() || !thickness.isFinite() || !pieces.isFinite()) return 0.0
     if (length <= 0.0 || width <= 0.0 || thickness <= 0.0 || pieces <= 0.0) return 0.0
     return length * width * thickness * pieces / 144.0
 }

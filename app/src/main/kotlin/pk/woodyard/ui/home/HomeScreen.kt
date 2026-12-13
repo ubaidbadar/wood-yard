@@ -37,6 +37,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,6 +49,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import pk.woodyard.ui.components.YardBottomBar
 import pk.woodyard.ui.components.YardCard
 import pk.woodyard.ui.components.YardIconTile
@@ -103,6 +107,7 @@ internal fun HomeScreen(
 
 @Composable
 private fun HomeHeader(onNotifications: () -> Unit) {
+    val today = remember { SimpleDateFormat("EEEE, d MMMM", Locale.getDefault()).format(Date()) }
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -116,7 +121,7 @@ private fun HomeHeader(onNotifications: () -> Unit) {
                 color = YardColors.Ink,
             )
             Text(
-                "Thursday, 10 December",
+                today,
                 style = MaterialTheme.typography.bodyLarge,
                 color = YardColors.Muted,
             )
