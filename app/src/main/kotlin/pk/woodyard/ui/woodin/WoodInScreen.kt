@@ -51,6 +51,8 @@ import pk.woodyard.ui.components.YardWoodType
 import pk.woodyard.ui.components.formatAmount
 import pk.woodyard.ui.components.formatRupees
 import pk.woodyard.ui.forms.YardFormState
+import pk.woodyard.ui.forms.onlyDigits
+import pk.woodyard.ui.forms.onlyDecimal
 import pk.woodyard.ui.theme.YardColors
 import pk.woodyard.ui.theme.YardShapes
 import pk.woodyard.ui.theme.YardSpacing
@@ -107,7 +109,7 @@ internal fun WoodInScreen(
                 YardInputField(
                     label = "Buying rate per CFT",
                     value = values.buyingRate,
-                    onValueChange = { form.update { current -> current.copy(buyingRate = it.digitsOnly()) } },
+                    onValueChange = { form.update { current -> current.copy(buyingRate = it.onlyDigits()) } },
                     modifier = Modifier.weight(1f),
                     keyboardType = KeyboardType.Number,
                     textStyle = MaterialTheme.typography.headlineSmall.copy(fontSize = 22.sp, fontWeight = FontWeight.Bold),
@@ -290,7 +292,7 @@ private fun MeasurementSheet(
                 YardInputField(
                     label = "Length (ft)",
                     value = values.lengthFeet,
-                    onValueChange = { onChange { current -> current.copy(lengthFeet = it.decimalOnly()) } },
+                    onValueChange = { onChange { current -> current.copy(lengthFeet = it.onlyDecimal()) } },
                     modifier = Modifier.weight(1f),
                     keyboardType = KeyboardType.Decimal,
                     error = errors[WoodInField.LengthFeet],
@@ -309,11 +311,4 @@ private fun MeasurementSheet(
             Spacer(Modifier.height(16.dp))
         }
     }
-}
-
-private fun String.digitsOnly(): String = filter(Char::isDigit)
-private fun String.decimalOnly(): String {
-    val filtered = filter { it.isDigit() || it == '.' }
-    val firstDot = filtered.indexOf('.')
-    return if (firstDot < 0) filtered else filtered.take(firstDot + 1) + filtered.drop(firstDot + 1).replace(".", "")
 }

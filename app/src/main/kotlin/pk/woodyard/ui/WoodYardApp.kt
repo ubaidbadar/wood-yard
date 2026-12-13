@@ -28,6 +28,7 @@ import pk.woodyard.ui.entry.EntryAction
 import pk.woodyard.ui.home.HomeAction
 import pk.woodyard.ui.home.HomeScreen
 import pk.woodyard.ui.model.CategoryFormValues
+import pk.woodyard.ui.forms.onlyDigits
 import pk.woodyard.ui.model.WoodCategoryUi
 import pk.woodyard.ui.model.WoodUnit
 import pk.woodyard.ui.model.WoodYardPreviewData
@@ -110,7 +111,7 @@ internal fun WoodYardApp() {
             AppScreen.NewSale -> NewSaleScreen(
                 quantityCft = quantityCft,
                 paidNow = paidNow,
-                onPaidNowChange = { paidNow = it.filter(Char::isDigit).take(12) },
+                onPaidNowChange = { paidNow = it.onlyDigits().take(12) },
                 onBack = { screenName = AppScreen.Home.name },
                 onCalculate = {
                     calculatorReturnScreen = AppScreen.NewSale.name
