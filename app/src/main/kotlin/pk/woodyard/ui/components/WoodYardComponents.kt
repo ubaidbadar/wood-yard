@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -267,7 +268,7 @@ internal fun YardBottomBar(
             YardBottomItem(YardTab.More, selected, onSelect, Modifier.weight(1f))
         }
         Surface(
-            modifier = Modifier.align(Alignment.TopCenter).size(72.dp),
+            modifier = Modifier.align(Alignment.TopCenter).offset(y = (-18).dp).size(72.dp),
             color = YardColors.Primary,
             shape = CircleShape,
             shadowElevation = 8.dp,
