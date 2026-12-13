@@ -75,7 +75,7 @@ internal fun <T : Any, F : Enum<F>> yardFormSaver(
     saveValues: (T) -> List<String>,
     restoreValues: (List<String>) -> T,
     validator: (T) -> Map<F, String>,
-): Saver<YardFormState<T, F>, List<String>> = listSaver(
+): Saver<YardFormState<T, F>, Any> = listSaver(
     save = { form -> saveValues(form.values) },
     restore = { savedValues -> YardFormState(restoreValues(savedValues), validator) },
 )
