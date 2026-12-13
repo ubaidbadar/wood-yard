@@ -1,5 +1,10 @@
 package pk.woodyard.ui.woodin
 
+import pk.woodyard.ui.components.YardDivider
+import pk.woodyard.ui.components.YardIconTile
+import pk.woodyard.ui.components.YardPartyCard
+import pk.woodyard.ui.components.YardScrollBody
+import pk.woodyard.ui.components.YardScreen
 import pk.woodyard.domain.formatCft
 import pk.woodyard.ui.theme.YardSizes
 import androidx.compose.foundation.background
@@ -79,13 +84,8 @@ internal fun WoodInScreen(
         paidNow = values.paidNow.toLongOrNull() ?: 0L,
     )
 
-    Column(
-        modifier = Modifier.fillMaxSize().background(YardColors.Background),
-    ) {
-        Column(
-            modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
-                .padding(horizontal = YardSpacing.Screen),
-        ) {
+    YardScreen {
+        YardScrollBody {
             Spacer(Modifier.height(6.dp))
             YardPageHeader(
                 title = "Wood in",
@@ -168,7 +168,7 @@ internal fun WoodInScreen(
                     )
                 }
                 Spacer(Modifier.height(12.dp))
-                Box(Modifier.fillMaxWidth().height(1.dp).background(YardColors.Divider))
+                YardDivider()
                 Spacer(Modifier.height(12.dp))
                 YardAmountRow(
                     label = "You still owe",
@@ -209,27 +209,13 @@ internal fun WoodInScreen(
 
 @Composable
 private fun SupplierCard(advance: String) {
-    YardCard() {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Surface(
-                modifier = Modifier.size(68.dp),
-                color = YardColors.Peach,
-                shape = YardShapes.IconTile,
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(Icons.Outlined.Store, contentDescription = null, tint = YardColors.Brown, modifier = Modifier.size(31.dp))
-                }
-            }
-            Column(Modifier.weight(1f)) {
-                Text("Rashid Timber", color = YardColors.Ink, style = MaterialTheme.typography.titleLarge)
-                Text(
-                    "Supplier · you gave ${formatRupees(advance.toLongOrNull() ?: 0L)} advance",
-                    color = YardColors.Muted,
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-            }
-        }
-    }
+    YardPartyCard(
+        title = "Rashid Timber",
+        subtitle = "Supplier · you gave ${formatRupees(advance.toLongOrNull() ?: 0L)} advance",
+        leading = {
+            YardIconTile(Icons.Outlined.Store, YardColors.Brown, YardColors.Peach, size = 48.dp, iconSize = YardSizes.Icon)
+        },
+    )
 }
 
 @Composable
