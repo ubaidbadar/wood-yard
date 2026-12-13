@@ -1,0 +1,103 @@
+name: Wood Yard Google Play CD
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wood-yard-google-play
+  queue: max
+
+jobs:
+  publish:
+    name: Check, build and publish to Google Play
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Select internal-testing version code
+        id: release
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${PLAY_SERVICE_ACCOUNT_JSON:-}" ]]; then
+            echo "::warning::PLAY_SERVICE_ACCOUNT_JSON is missing. Building a signed manual-upload artifact only."
+            echo "version_code=$(( $(cat build-woodyard.txt) + 1 ))" >> "$GITHUB_OUTPUT"
+            echo "manual=true" >> "$GITHUB_OUTPUT"
+          else
+            python3 qa/next_play_version.py
+            echo "manual=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check app and build signed release outputs
+        env:
+          VERSION_CODE: ${{ steps.release.outputs.version_code }}
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_B64_1: ${{ secrets.ANDROID_KEYSTORE_B64_1 }}
+          KEYSTORE_B64_2: ${{ secrets.ANDROID_KEYSTORE_B64_2 }}
+          KEYSTORE_B64_3: ${{ secrets.ANDROID_KEYSTORE_B64_3 }}
+          KEYSTORE_B64_4A: ${{ secrets.ANDROID_KEYSTORE_B64_4A }}
+          KEYSTORE_B64_4B: ${{ secrets.ANDROID_KEYSTORE_B64_4B }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
+        run: bash qa/build_signed.sh release
+
+      - name: Upload check reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: wood-yard-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            app/build/reports/
+            app/build/test-results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Upload signed APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: wood-yard-signed-apk-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            app/build/outputs/apk/release/app-release.apk
+            app/build/outputs/apk/release/app-release.apk.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload signed bundle
+        uses: actions/upload-artifact@v7
+        with:
+          name: wood-yard-internal-${{ steps.release.outputs.version_code }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Require Google Play credentials for publication
+        if: steps.release.outputs.manual == 'true'
+        run: |
+          echo "::error::Set PLAY_SERVICE_ACCOUNT_JSON in Wood Yard Actions secrets to publish automatically. See docs/PLAY_STORE_RELEASE.md."
+          exit 1
+
+      - name: Publish release
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: pk.woodyard
+          releaseFiles: app/build/outputs/bundle/release/app-release.aab
+          tracks: internal
+          status: completed
+          releaseName: ${{ github.ref_name }}-${{ steps.release.outputs.version_code }}
