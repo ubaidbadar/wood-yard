@@ -1,5 +1,6 @@
 package pk.woodyard.ui.components
 
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -79,14 +80,14 @@ import pk.woodyard.ui.theme.YardSpacing
 @Composable
 internal fun YardCard(
     modifier: Modifier = Modifier,
-    padding: Dp = 18.dp,
+    padding: Dp = YardSpacing.Card,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
         color = YardColors.Surface,
         shape = YardShapes.Card,
-        shadowElevation = 1.dp,
+        shadowElevation = 0.dp,
     ) {
         Column(Modifier.padding(padding), content = content)
     }
@@ -114,7 +115,7 @@ internal fun YardPrimaryButton(
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 18.dp, vertical = 14.dp),
     ) {
         if (icon != null) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(21.dp))
+            Icon(icon, contentDescription = null, modifier = Modifier.size(YardSizes.Icon))
             Spacer(Modifier.width(10.dp))
         }
         Text(text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
@@ -132,14 +133,14 @@ internal fun YardSecondaryButton(
 ) {
     OutlinedButton(
         onClick = onClick,
-        modifier = modifier.fillMaxWidth().heightIn(min = 58.dp),
+        modifier = modifier.fillMaxWidth().heightIn(min = YardSizes.PrimaryActionHeight),
         shape = YardShapes.Button,
         border = BorderStroke(1.dp, borderColor),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = contentColor),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 12.dp),
     ) {
         if (icon != null) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
+            Icon(icon, contentDescription = null, modifier = Modifier.size(YardSizes.Icon))
             Spacer(Modifier.width(8.dp))
         }
         Text(text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
@@ -239,7 +240,7 @@ internal fun YardInputField(
                 label,
                 color = YardColors.Muted,
                 style = MaterialTheme.typography.titleSmall,
-                maxLines = 1,
+                maxLines = 2,
             )
             Spacer(Modifier.size(6.dp))
         }
@@ -404,7 +405,7 @@ internal fun YardStickyFooter(
         Column(
             modifier = Modifier.fillMaxWidth().padding(
                 horizontal = YardSpacing.Screen,
-                vertical = 14.dp,
+                vertical = YardSpacing.Footer,
             ),
             content = content,
         )
@@ -418,12 +419,14 @@ internal fun YardAmountRow(
     modifier: Modifier = Modifier,
     emphasized: Boolean = false,
     color: Color = YardColors.Ink,
+    icon: ImageVector? = null,
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        if (icon != null) Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(YardSizes.Icon))
         Text(
             label,
             modifier = Modifier.weight(1f),
@@ -444,6 +447,7 @@ internal fun YardDashedPhotoPicker(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    icon: ImageVector = Icons.Outlined.PhotoCamera,
 ) {
     val shape = RoundedCornerShape(20.dp)
     Box(
@@ -466,7 +470,7 @@ internal fun YardDashedPhotoPicker(
         contentAlignment = Alignment.Center,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(Icons.Outlined.PhotoCamera, contentDescription = null, tint = YardColors.Primary, modifier = Modifier.size(YardSizes.Icon))
+            Icon(icon, contentDescription = null, tint = YardColors.Primary, modifier = Modifier.size(YardSizes.Icon))
             Text(label, color = YardColors.Primary, style = MaterialTheme.typography.titleMedium)
         }
     }
