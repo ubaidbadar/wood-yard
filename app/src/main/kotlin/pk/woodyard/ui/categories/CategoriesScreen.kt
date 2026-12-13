@@ -38,6 +38,7 @@ import pk.woodyard.ui.components.formatAmount
 import pk.woodyard.ui.components.formatRupees
 import pk.woodyard.ui.model.WoodCategoryUi
 import pk.woodyard.ui.theme.YardColors
+import pk.woodyard.ui.theme.YardSizes
 
 @Composable
 internal fun CategoriesScreen(
@@ -113,7 +114,7 @@ private fun CategoryRateRow(
         ) {
             YardWoodArtwork(
                 type = category.appearance,
-                modifier = Modifier.size(64.dp),
+                modifier = Modifier.size(YardSizes.Thumbnail),
                 cornerRadius = 14.dp,
             )
             Column(Modifier.weight(1f)) {

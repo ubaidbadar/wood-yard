@@ -466,7 +466,7 @@ internal fun YardDashedPhotoPicker(
         contentAlignment = Alignment.Center,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(Icons.Outlined.PhotoCamera, contentDescription = null, tint = YardColors.Primary, modifier = Modifier.size(24.dp))
+            Icon(Icons.Outlined.PhotoCamera, contentDescription = null, tint = YardColors.Primary, modifier = Modifier.size(YardSizes.Icon))
             Text(label, color = YardColors.Primary, style = MaterialTheme.typography.titleMedium)
         }
     }
