@@ -1,5 +1,7 @@
 package pk.woodyard.ui.stock
 
+import pk.woodyard.ui.components.YardStickyFooter
+import pk.woodyard.ui.components.YardScreen
 import pk.woodyard.ui.theme.YardType
 import pk.woodyard.ui.theme.YardSizes
 import pk.woodyard.ui.theme.YardSpacing
@@ -53,9 +55,10 @@ internal fun StockScreen(
 ) {
     val stockValue = stockValueAtBuyingRate(categories.map(WoodCategoryUi::valuationLine))
 
+    YardScreen {
     LazyColumn(
-        modifier = Modifier.fillMaxSize().background(YardColors.Background),
-        contentPadding = PaddingValues(horizontal = 18.dp, vertical = 10.dp),
+        modifier = Modifier.weight(1f),
+        contentPadding = PaddingValues(horizontal = YardSpacing.Screen, vertical = YardSpacing.Item),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item(key = "stock-header") {
@@ -82,7 +85,8 @@ internal fun StockScreen(
                 if (row.size == 1) Spacer(Modifier.weight(1f))
             }
         }
-        item(key = "stock-actions") {
+    }
+        YardStickyFooter {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 YardSecondaryButton(
                     text = "Record cutting",
@@ -100,10 +104,8 @@ internal fun StockScreen(
                 )
             }
         }
-        item(key = "stock-bottom-space") { Spacer(Modifier.height(18.dp)) }
     }
 }
-
 @Composable
 private fun StockValueCard(value: Long) {
     Surface(
@@ -183,7 +185,7 @@ private fun StockCategoryCard(
                 }
             }
             Text(
-                "${formatAmount(category.stockQuantity.roundToLong())} ${category.unit.suffix}",
+                "${pk.woodyard.domain.formatCft(category.stockQuantity).removeSuffix(".00")} ${category.unit.suffix}",
                 color = YardColors.Ink,
                 style = MaterialTheme.typography.headlineSmall.copy(fontSize = 22.sp),
                 maxLines = 1,
