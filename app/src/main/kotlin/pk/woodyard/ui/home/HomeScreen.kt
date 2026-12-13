@@ -1,5 +1,7 @@
 package pk.woodyard.ui.home
 
+import pk.woodyard.ui.components.YardScrollBody
+import pk.woodyard.ui.components.YardScreen
 import pk.woodyard.ui.theme.YardType
 import pk.woodyard.ui.theme.YardSizes
 import pk.woodyard.ui.theme.YardSpacing
@@ -78,14 +80,8 @@ internal fun HomeScreen(
     onTabSelected: (YardTab) -> Unit,
     onNotifications: () -> Unit,
 ) {
-    Column(
-        modifier = Modifier.fillMaxSize().background(YardColors.Background),
-    ) {
-        Column(
-            modifier = Modifier.weight(1f).fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = YardSpacing.Screen),
-        ) {
+    YardScreen {
+        YardScrollBody {
             Spacer(Modifier.height(12.dp))
             HomeHeader(onNotifications)
             Spacer(Modifier.height(18.dp))
