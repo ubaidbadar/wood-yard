@@ -1,5 +1,7 @@
 package pk.woodyard.ui.sale
 
+import pk.woodyard.ui.forms.digitsOnly
+import pk.woodyard.ui.forms.decimalOnly
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -85,7 +87,7 @@ internal fun NewSaleScreen(
                             label = "Quantity (${category.unit.suffix})",
                             value = quantity,
                             onValueChange = { value ->
-                                val normalized = value.filter { it.isDigit() || it == '.' }.take(10)
+                                val normalized = value.decimalOnly().take(10)
                                 if (normalized.count { it == '.' } <= 1) {
                                     form.update { it.copy(quantities = it.quantities + (category.id to normalized)) }
                                 }
@@ -117,7 +119,7 @@ internal fun NewSaleScreen(
                 Spacer(Modifier.height(YardSpacing.Item))
                 YardInputField(
                     label = "Paid now (cash)", value = draft.paid,
-                    onValueChange = { input -> form.update { it.copy(paid = input.filter(Char::isDigit).take(12)) } },
+                    onValueChange = { input -> form.update { it.copy(paid = input.digitsOnly().take(12)) } },
                     keyboardType = KeyboardType.Number, error = form.fieldErrors[SaleField.Paid],
                 )
                 Spacer(Modifier.height(YardSpacing.Item))
