@@ -12,15 +12,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 internal object YardColors {
-    val Background = Color(0xFFF5F4F1)
+    val Background = Color(0xFFF1F2EF)
     val Surface = Color(0xFFFFFFFF)
     val Ink = Color(0xFF18211D)
     val Muted = Color(0xFF68716C)
-    val Primary = Color(0xFF155A43)
+    val Primary = Color(0xFF15543F)
     val PrimaryDark = Color(0xFF104A37)
     val PrimarySoft = Color(0xFFE4F0E9)
     val Border = Color(0xFFD0D4D0)
     val Divider = Color(0xFFE6E8E4)
+    val SegmentedTrack = Color(0xFFE2E7E2)
 
     val Mint = Color(0xFFE5F1EB)
     val MintStrong = Color(0xFFDCEDE5)
@@ -44,24 +45,29 @@ internal object YardColors {
 }
 
 internal object YardShapes {
-    val Card = RoundedCornerShape(24.dp)
-    val LargeCard = RoundedCornerShape(30.dp)
+    val Card = RoundedCornerShape(18.dp)
+    val LargeCard = RoundedCornerShape(24.dp)
     val Button = RoundedCornerShape(18.dp)
     val Field = RoundedCornerShape(14.dp)
-    val IconTile = RoundedCornerShape(22.dp)
+    val IconTile = RoundedCornerShape(18.dp)
     val Sheet = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)
 }
 
 internal object YardSpacing {
-    val Screen = 20.dp
+    val Screen = 16.dp
     val Section = 16.dp
-    val Card = 18.dp
+    val Card = 14.dp
     val Item = 12.dp
+    val Footer = 12.dp
+    val Compact = 8.dp
+    val Large = 20.dp
 }
 
 internal object YardSizes {
     val TouchTarget = 48.dp
-    val PrimaryActionHeight = 60.dp
+    val PrimaryActionHeight = 56.dp
+    val CircularAction = 64.dp
+    val ActionIcon = 28.dp
     val InputHeight = 56.dp
     val SearchHeight = 64.dp
     val Thumbnail = 64.dp
