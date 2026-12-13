@@ -542,6 +542,7 @@ internal fun YardBottomBar(
             .height(YardSizes.BottomBarHeight)
             .background(YardColors.Surface)
             .drawBehind {
+                // DrawScope provides drawLine as a receiver member.
                 drawLine(
                     color = YardColors.Divider,
                     start = Offset(0f, 0f),
