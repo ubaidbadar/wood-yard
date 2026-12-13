@@ -1,5 +1,8 @@
 package pk.woodyard.ui.sale
 
+import pk.woodyard.ui.components.YardAmountRow
+import pk.woodyard.ui.theme.YardSizes
+import pk.woodyard.ui.theme.YardSpacing
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -88,7 +91,7 @@ internal fun NewSaleScreen(
     ) {
         Column(
             modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
-                .padding(horizontal = 18.dp),
+                .padding(horizontal = YardSpacing.Screen),
         ) {
             Spacer(Modifier.height(6.dp))
             YardPageHeader("New sale", onBack)
@@ -96,13 +99,14 @@ internal fun NewSaleScreen(
             CustomerCard()
             Spacer(Modifier.height(14.dp))
             Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(YardSpacing.Compact),
             ) {
                 woodTypes.forEach { wood ->
                     WoodTypeCard(
                         wood = wood,
                         selected = wood.label in selected,
+                        modifier = Modifier.weight(1f),
                         onClick = {
                             val next = selected.toMutableSet()
                             if (wood.label in next) next.remove(wood.label) else next.add(wood.label)
@@ -128,11 +132,8 @@ internal fun NewSaleScreen(
             )
             Spacer(Modifier.height(18.dp))
         }
-        Surface(
-            color = YardColors.Surface,
-            shadowElevation = 4.dp,
-        ) {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 14.dp)) {
+        YardStickyFooter {
+            Column {
                 YardPrimaryButton(
                     text = "Save sale · ${formatRupees(total)}",
                     onClick = { onSaveSale(total, paid) },
@@ -149,7 +150,7 @@ private fun CustomerCard() {
         modifier = Modifier.fillMaxWidth(),
         color = YardColors.Surface,
         shape = YardShapes.Card,
-        shadowElevation = 1.dp,
+        shadowElevation = 0.dp,
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
@@ -178,10 +179,11 @@ private fun CustomerCard() {
 private fun WoodTypeCard(
     wood: YardWoodType,
     selected: Boolean,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     Surface(
-        modifier = Modifier.width(100.dp).height(118.dp).clickable(onClick = onClick),
+        modifier = modifier.height(94.dp).clickable(onClick = onClick),
         color = YardColors.Surface,
         shape = YardShapes.Card,
         border = if (selected) BorderStroke(2.dp, YardColors.Primary) else null,
@@ -192,7 +194,7 @@ private fun WoodTypeCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            YardWoodArtwork(wood, Modifier.fillMaxWidth().height(70.dp))
+            YardWoodArtwork(wood, Modifier.fillMaxWidth().height(48.dp))
             Text(
                 wood.label,
                 color = YardColors.Ink,
@@ -209,7 +211,7 @@ private fun SheeshamSaleCard(
     amount: Long,
     onCalculate: () -> Unit,
 ) {
-    YardCard(padding = 16.dp) {
+    YardCard() {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Sheesham planks", color = YardColors.Ink, style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.weight(1f))
@@ -241,7 +243,7 @@ private fun SheeshamSaleCard(
 
 @Composable
 private fun KikarSaleCard() {
-    YardCard(padding = 16.dp) {
+    YardCard() {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("Kikar", color = YardColors.Ink, style = MaterialTheme.typography.titleLarge)
@@ -259,12 +261,12 @@ private fun SaleSummaryCard(
     onPaidNowChange: (String) -> Unit,
     goesToKhata: Long,
 ) {
-    YardCard(padding = 16.dp) {
-        SummaryAmountRow("Wood", formatRupees(woodSubtotal), emphasized = true)
+    YardCard() {
+        YardAmountRow("Wood", formatRupees(woodSubtotal), emphasized = true)
         Spacer(Modifier.height(10.dp))
-        SummaryAmountRow("Loading and transport", "+ Rs 1,500", icon = Icons.Outlined.LocalShipping)
+        YardAmountRow("Loading and transport", "+ Rs 1,500", icon = Icons.Outlined.LocalShipping)
         Spacer(Modifier.height(8.dp))
-        SummaryAmountRow("Discount", "– Rs 680", icon = Icons.Outlined.LocalOffer)
+        YardAmountRow("Discount", "– Rs 680", icon = Icons.Outlined.LocalOffer)
         Spacer(Modifier.height(12.dp))
         Box(Modifier.fillMaxWidth().height(1.dp).background(YardColors.Divider))
         Spacer(Modifier.height(12.dp))
@@ -305,28 +307,3 @@ private fun SaleSummaryCard(
     }
 }
 
-@Composable
-private fun SummaryAmountRow(
-    label: String,
-    amount: String,
-    icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
-    emphasized: Boolean = false,
-) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        if (icon != null) {
-            Icon(icon, contentDescription = null, tint = YardColors.Ink, modifier = Modifier.size(21.dp))
-            Spacer(Modifier.width(8.dp))
-        }
-        Text(
-            label,
-            modifier = Modifier.weight(1f),
-            color = YardColors.Ink,
-            style = if (emphasized) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyLarge,
-        )
-        Text(
-            amount,
-            color = YardColors.Ink,
-            style = if (emphasized) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
-        )
-    }
-}
