@@ -1,5 +1,7 @@
 package pk.woodyard.ui.woodin
 
+import pk.woodyard.ui.forms.digitsOnly
+import pk.woodyard.ui.forms.decimalOnly
 import pk.woodyard.ui.components.YardDivider
 import pk.woodyard.ui.components.YardIconTile
 import pk.woodyard.ui.components.YardPartyCard
@@ -299,9 +301,3 @@ private fun MeasurementSheet(
     }
 }
 
-private fun String.digitsOnly(): String = filter(Char::isDigit)
-private fun String.decimalOnly(): String {
-    val filtered = filter { it.isDigit() || it == '.' }
-    val firstDot = filtered.indexOf('.')
-    return if (firstDot < 0) filtered else filtered.take(firstDot + 1) + filtered.drop(firstDot + 1).replace(".", "")
-}
