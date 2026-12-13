@@ -30,7 +30,7 @@ internal enum class YardWoodType(
 
     companion object {
         fun fromName(name: String): YardWoodType =
-            entries.firstOrNull { it.label.equals(name, ignoreCase = true) || it.name.equals(name, ignoreCase = true) }
+            entries.firstOrNull { name.contains(it.label, ignoreCase = true) || it.label.equals(name, ignoreCase = true) }
                 ?: Kikar
     }
 }

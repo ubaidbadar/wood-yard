@@ -20,14 +20,13 @@ import pk.woodyard.domain.formatCft
 import pk.woodyard.ui.calculator.CalculateWoodScreen
 import pk.woodyard.ui.categories.CategoriesScreen
 import pk.woodyard.ui.categories.EditCategoryScreen
-import pk.woodyard.ui.categories.CategoryFormValues
-import pk.woodyard.ui.categories.validateCategory
 import pk.woodyard.ui.components.YardTab
 import pk.woodyard.ui.components.YardWoodType
 import pk.woodyard.ui.entry.AddEntrySheet
 import pk.woodyard.ui.entry.EntryAction
 import pk.woodyard.ui.home.HomeAction
 import pk.woodyard.ui.home.HomeScreen
+import pk.woodyard.ui.model.CategoryFormValues
 import pk.woodyard.ui.model.WoodCategoryUi
 import pk.woodyard.ui.model.WoodUnit
 import pk.woodyard.ui.model.WoodYardPreviewData
@@ -233,7 +232,7 @@ private fun HomeAction.message(): String = when (this) {
     HomeAction.Receive -> "Receive money screen is not included in this screen set yet."
     HomeAction.Labour -> "Labour screen is not included in this screen set yet."
     HomeAction.CloseDay -> "Close day screen is not included in this screen set yet."
-    HomeAction.NewSale, HomeAction.WoodIn, HomeAction.Receive, HomeAction.Calculate,
+    HomeAction.NewSale, HomeAction.WoodIn, HomeAction.Calculate,
     HomeAction.Stock, HomeAction.Rates -> ""
 }
 
