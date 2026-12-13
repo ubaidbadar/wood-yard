@@ -26,9 +26,9 @@ The split format follows the established Qist Retailer release workflow; its key
 
 ## CI and validation
 
-- Pushes to `dev` and `feat/**`, pull requests targeting `dev`, `stage` or `main`, and manual runs execute build, lint and unit tests.
+- Pushes to `dev`, pull requests targeting `dev`, `stage` or `main`, reusable workflow calls and manual runs execute build, lint and unit tests.
 - A manual CI run also builds a signed validation APK without publishing it.
-- Main-branch releases are serialized so two runs cannot select the same version code.
+- Main-branch releases are serialized so two runs cannot select the same version code. The signed build reuses Gradle's dependency and configuration caches. Play CD only runs for app, Gradle, release-script or version-baseline changes; documentation-only commits do not create a new Play release.
 - Debug APKs and check reports are retained for 14 days; signed release artifacts are retained for 14–30 days.
 
 If the upload-keystore secrets are missing, the main-branch workflow completes with a warning and skips signed builds and publication; this keeps an unconfigured new app from producing a misleading failed deployment. Once the upload key is configured, a missing Play service-account secret still produces signed manual-upload artifacts using `build-woodyard.txt` and fails the publication gate with a clear message. Update that baseline after a manual Play upload. No signing key or service-account JSON belongs in the repository.
