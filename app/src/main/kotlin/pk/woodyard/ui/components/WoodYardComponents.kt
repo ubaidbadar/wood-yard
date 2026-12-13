@@ -221,10 +221,10 @@ internal fun YardReadOnlyField(
 
 @Composable
 internal fun YardInputField(
+    modifier: Modifier = Modifier,
     label: String? = null,
     value: String,
     onValueChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
     placeholder: String? = null,
     keyboardType: KeyboardType = KeyboardType.Text,
     textAlign: TextAlign = TextAlign.Start,
@@ -282,10 +282,10 @@ internal fun YardInputField(
 
 @Composable
 internal fun YardNumberField(
+    modifier: Modifier = Modifier,
     label: String? = null,
     value: String,
     onValueChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
     textAlign: TextAlign = TextAlign.Center,
     keyboardType: KeyboardType = KeyboardType.Decimal,
     minHeight: Dp = 54.dp,

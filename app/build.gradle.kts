@@ -92,6 +92,12 @@ android {
     testOptions {
         unitTests.isReturnDefaultValues = true
     }
+
+    lint {
+        // Kotlin 2.5.0 is fully supported through AGP 9.4.1 and Gradle 9.8.1.
+        // Re-enable this advisory when the Kotlin compatibility matrix advances.
+        disable += "AndroidGradlePluginVersion"
+    }
 }
 
 dependencies {
