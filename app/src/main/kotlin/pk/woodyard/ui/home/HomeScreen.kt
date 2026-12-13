@@ -1,5 +1,6 @@
 package pk.woodyard.ui.home
 
+import pk.woodyard.ui.model.YardAction
 import pk.woodyard.ui.components.YardScrollBody
 import pk.woodyard.ui.components.YardScreen
 import pk.woodyard.ui.theme.YardType
@@ -62,21 +63,12 @@ import pk.woodyard.ui.components.YardTab
 import pk.woodyard.ui.theme.YardColors
 import pk.woodyard.ui.theme.YardShapes
 
-internal enum class HomeAction {
-    NewSale,
-    WoodIn,
-    Receive,
-    Calculate,
-    Stock,
-    Rates,
-    Labour,
-    CloseDay,
-}
+
 
 @Composable
 internal fun HomeScreen(
     onAddEntry: () -> Unit,
-    onAction: (HomeAction) -> Unit,
+    onAction: (YardAction) -> Unit,
     onTabSelected: (YardTab) -> Unit,
     onNotifications: () -> Unit,
 ) {
@@ -247,26 +239,9 @@ private fun CashMetric(label: String, value: String, modifier: Modifier = Modifi
     }
 }
 
-private data class QuickActionItem(
-    val label: String,
-    val action: HomeAction,
-    val icon: ImageVector,
-    val tint: Color,
-    val background: Color,
-)
-
 @Composable
-private fun QuickActionsCard(onAction: (HomeAction) -> Unit) {
-    val actions = listOf(
-        QuickActionItem("New sale", HomeAction.NewSale, Icons.Outlined.ReceiptLong, YardColors.Primary, YardColors.Mint),
-        QuickActionItem("Wood in", HomeAction.WoodIn, Icons.Outlined.LocalShipping, YardColors.Brown, YardColors.Peach),
-        QuickActionItem("Receive", HomeAction.Receive, Icons.Outlined.ArrowDownward, YardColors.Blue, YardColors.BlueSoft),
-        QuickActionItem("Calculate", HomeAction.Calculate, Icons.Outlined.Straighten, YardColors.Purple, YardColors.Lavender),
-        QuickActionItem("Stock", HomeAction.Stock, Icons.Outlined.Layers, YardColors.Teal, YardColors.TealSoft),
-        QuickActionItem("Rates", HomeAction.Rates, Icons.Outlined.LocalOffer, YardColors.Brown, YardColors.Sand),
-        QuickActionItem("Labour", HomeAction.Labour, Icons.Outlined.Groups, YardColors.Red, YardColors.Pink),
-        QuickActionItem("Close day", HomeAction.CloseDay, Icons.Outlined.Lock, YardColors.Ink, YardColors.GraySoft),
-    )
+private fun QuickActionsCard(onAction: (YardAction) -> Unit) {
+    val actions = YardAction.home
 
     YardCard(padding = 12.dp) {
         actions.chunked(4).forEachIndexed { rowIndex, row ->
@@ -275,7 +250,7 @@ private fun QuickActionsCard(onAction: (HomeAction) -> Unit) {
                 row.forEach { item ->
                     Column(
                         modifier = Modifier.weight(1f).clip(RoundedCornerShape(18.dp))
-                            .clickable { onAction(item.action) }
+                            .clickable { onAction(item) }
                             .padding(vertical = 5.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
@@ -288,7 +263,7 @@ private fun QuickActionsCard(onAction: (HomeAction) -> Unit) {
                         )
                         Spacer(Modifier.height(5.dp))
                         Text(
-                            item.label,
+                            item.shortLabel,
                             color = YardColors.Ink,
                             style = YardType.actionLabel(),
                             textAlign = TextAlign.Center,
