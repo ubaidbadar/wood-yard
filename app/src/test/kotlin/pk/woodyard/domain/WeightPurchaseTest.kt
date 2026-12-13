@@ -45,6 +45,20 @@ class WeightPurchaseTest {
     }
 
     @Test
+    fun landedRateUsesUnroundedMunnEquivalent() {
+        val totals = calculateWeightPurchaseTotals(
+            quantityKg = BigDecimal("1"),
+            buyingRate = 100,
+            rateBasis = WeightRateBasis.PerKg,
+            transportAndLoading = 0,
+            supplierAdvance = 0,
+            paidNow = 0,
+        )
+
+        assertEquals(4_000L, totals.landedRatePerMunn)
+    }
+
+    @Test
     fun excessSupplierAdvanceRemainsAsPartyCredit() {
         val totals = calculateWeightPurchaseTotals(
             quantityKg = BigDecimal("40"),

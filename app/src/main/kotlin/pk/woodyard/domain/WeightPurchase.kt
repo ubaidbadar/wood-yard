@@ -64,10 +64,11 @@ internal fun calculateWeightPurchaseTotals(
     val payableAfterAdvance = woodAmount - advanceApplied
     val supplierBalance = (payableAfterAdvance - paidNow.coerceAtLeast(0L)).coerceAtLeast(0L)
     val landedCost = woodAmount + transportAndLoading.coerceAtLeast(0L)
-    val munn = kilogramsToMunn(safeKg)
-    val landedRatePerMunn = if (munn.signum() > 0) {
+    val exactMunn = safeKg.divide(kilogramsPerMunn, 10, RoundingMode.HALF_UP)
+    val munn = exactMunn.setScale(2, RoundingMode.HALF_UP)
+    val landedRatePerMunn = if (exactMunn.signum() > 0) {
         BigDecimal.valueOf(landedCost)
-            .divide(munn, 0, RoundingMode.HALF_UP)
+            .divide(exactMunn, 0, RoundingMode.HALF_UP)
             .longValueExact()
     } else {
         0L
