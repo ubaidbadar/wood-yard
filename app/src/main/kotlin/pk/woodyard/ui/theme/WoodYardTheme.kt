@@ -119,3 +119,10 @@ internal fun WoodYardTheme(content: @Composable () -> Unit) {
         content = content,
     )
 }
+
+internal object YardType {
+    @Composable fun heroAmount() = MaterialTheme.typography.displayMedium.copy(fontSize = 36.sp, fontWeight = FontWeight.ExtraBold)
+    @Composable fun totalAmount() = MaterialTheme.typography.displaySmall.copy(fontSize = 36.sp, fontWeight = FontWeight.ExtraBold)
+    @Composable fun actionLabel() = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp)
+    @Composable fun metricValue() = MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp)
+}
