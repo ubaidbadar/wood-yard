@@ -1,5 +1,6 @@
 package pk.woodyard.ui
 
+import pk.woodyard.ui.model.YardAction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -23,8 +24,6 @@ import pk.woodyard.ui.categories.EditCategoryScreen
 import pk.woodyard.ui.components.YardTab
 import pk.woodyard.ui.components.YardWoodType
 import pk.woodyard.ui.entry.AddEntrySheet
-import pk.woodyard.ui.entry.EntryAction
-import pk.woodyard.ui.home.HomeAction
 import pk.woodyard.ui.home.HomeScreen
 import pk.woodyard.ui.model.CategoryFormValues
 import pk.woodyard.ui.model.WoodCategoryUi
@@ -89,11 +88,11 @@ internal fun WoodYardApp() {
                 onAddEntry = { showEntrySheet = true },
                 onAction = { action ->
                     when (action) {
-                        HomeAction.NewSale -> screenName = AppScreen.NewSale.name
-                        HomeAction.WoodIn -> screenName = AppScreen.WoodIn.name
-                        HomeAction.Stock -> screenName = AppScreen.Stock.name
-                        HomeAction.Rates -> screenName = AppScreen.Categories.name
-                        HomeAction.Calculate -> {
+                        YardAction.NewSale -> screenName = AppScreen.NewSale.name
+                        YardAction.WoodIn -> screenName = AppScreen.WoodIn.name
+                        YardAction.Stock -> screenName = AppScreen.Stock.name
+                        YardAction.Rates -> screenName = AppScreen.Categories.name
+                        YardAction.Calculate -> {
                             calculatorReturnScreen = AppScreen.Home.name
                             screenName = AppScreen.Calculator.name
                         }
@@ -215,9 +214,9 @@ internal fun WoodYardApp() {
             onSelect = { action ->
                 showEntrySheet = false
                 when (action) {
-                    EntryAction.NewSale -> screenName = AppScreen.NewSale.name
-                    EntryAction.WoodIn -> screenName = AppScreen.WoodIn.name
-                    EntryAction.CalculateWood -> {
+                    YardAction.NewSale -> screenName = AppScreen.NewSale.name
+                    YardAction.WoodIn -> screenName = AppScreen.WoodIn.name
+                    YardAction.Calculate -> {
                         calculatorReturnScreen = AppScreen.Home.name
                         screenName = AppScreen.Calculator.name
                     }
@@ -228,17 +227,17 @@ internal fun WoodYardApp() {
     }
 }
 
-private fun HomeAction.message(): String = when (this) {
-    HomeAction.Receive -> "Receive money screen is not included in this screen set yet."
-    HomeAction.Labour -> "Labour screen is not included in this screen set yet."
-    HomeAction.CloseDay -> "Close day screen is not included in this screen set yet."
-    HomeAction.NewSale, HomeAction.WoodIn, HomeAction.Calculate,
-    HomeAction.Stock, HomeAction.Rates -> ""
+private fun YardAction.message(): String = when (this) {
+    YardAction.Receive -> "Receive money screen is not included in this screen set yet."
+    YardAction.Labour -> "Labour screen is not included in this screen set yet."
+    YardAction.CloseDay -> "Close day screen is not included in this screen set yet."
+    YardAction.NewSale, YardAction.WoodIn, YardAction.Calculate,
+    YardAction.Stock, YardAction.Rates -> ""
 }
 
-private fun EntryAction.message(): String = when (this) {
-    EntryAction.ReceiveMoney -> "Receive money screen is not included in this screen set yet."
-    EntryAction.PayMoney -> "Pay money screen is not included in this screen set yet."
-    EntryAction.Expense -> "Expense screen is not included in this screen set yet."
-    EntryAction.NewSale, EntryAction.WoodIn, EntryAction.CalculateWood -> ""
+private fun YardAction.message(): String = when (this) {
+    YardAction.Receive -> "Receive money screen is not included in this screen set yet."
+    YardAction.Pay -> "Pay money screen is not included in this screen set yet."
+    YardAction.Expense -> "Expense screen is not included in this screen set yet."
+    YardAction.NewSale, YardAction.WoodIn, YardAction.Calculate -> ""
 }
