@@ -118,7 +118,7 @@ internal fun WoodInScreen(
                 YardInputField(
                     label = "Transport and loading",
                     value = values.transportAndLoading,
-                    onValueChange = { form.update { current -> current.copy(transportAndLoading = it.digitsOnly()) } },
+                    onValueChange = { form.update { current -> current.copy(transportAndLoading = it.onlyDigits()) } },
                     modifier = Modifier.weight(1f),
                     keyboardType = KeyboardType.Number,
                     textStyle = MaterialTheme.typography.headlineSmall.copy(fontSize = 22.sp, fontWeight = FontWeight.Bold),
@@ -158,7 +158,7 @@ internal fun WoodInScreen(
                     )
                     YardInputField(
                         value = values.paidNow,
-                        onValueChange = { form.update { current -> current.copy(paidNow = it.digitsOnly()) } },
+                        onValueChange = { form.update { current -> current.copy(paidNow = it.onlyDigits()) } },
                         modifier = Modifier.width(154.dp),
                         keyboardType = KeyboardType.Number,
                         textAlign = TextAlign.End,
@@ -284,7 +284,7 @@ private fun MeasurementSheet(
                 YardInputField(
                     label = "Number of logs",
                     value = values.logCount,
-                    onValueChange = { onChange { current -> current.copy(logCount = it.digitsOnly()) } },
+                    onValueChange = { onChange { current -> current.copy(logCount = it.onlyDigits()) } },
                     modifier = Modifier.weight(1f),
                     keyboardType = KeyboardType.Number,
                     error = errors[WoodInField.LogCount],
@@ -300,7 +300,7 @@ private fun MeasurementSheet(
                 YardInputField(
                     label = "Girth (in)",
                     value = values.girthInches,
-                    onValueChange = { onChange { current -> current.copy(girthInches = it.decimalOnly()) } },
+                    onValueChange = { onChange { current -> current.copy(girthInches = it.onlyDecimal()) } },
                     modifier = Modifier.weight(1f),
                     keyboardType = KeyboardType.Decimal,
                     error = errors[WoodInField.GirthInches],

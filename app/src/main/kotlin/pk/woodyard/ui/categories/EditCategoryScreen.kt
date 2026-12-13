@@ -126,7 +126,7 @@ internal fun EditCategoryScreen(
                 YardInputField(
                     label = "Selling rate",
                     value = values.sellingRate,
-                    onValueChange = { form.update { current -> current.copy(sellingRate = it.digitsOnly()) } },
+                    onValueChange = { form.update { current -> current.copy(sellingRate = it.onlyDigits()) } },
                     modifier = Modifier.weight(1f),
                     keyboardType = KeyboardType.Number,
                     textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
@@ -139,7 +139,7 @@ internal fun EditCategoryScreen(
                 YardInputField(
                     label = "Wholesale rate",
                     value = values.wholesaleRate,
-                    onValueChange = { form.update { current -> current.copy(wholesaleRate = it.digitsOnly()) } },
+                    onValueChange = { form.update { current -> current.copy(wholesaleRate = it.onlyDigits()) } },
                     modifier = Modifier.weight(1f),
                     keyboardType = KeyboardType.Number,
                     textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
@@ -149,7 +149,7 @@ internal fun EditCategoryScreen(
                 YardInputField(
                     label = "Lowest allowed",
                     value = values.lowestAllowedRate,
-                    onValueChange = { form.update { current -> current.copy(lowestAllowedRate = it.digitsOnly()) } },
+                    onValueChange = { form.update { current -> current.copy(lowestAllowedRate = it.onlyDigits()) } },
                     modifier = Modifier.weight(1f),
                     keyboardType = KeyboardType.Number,
                     textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
