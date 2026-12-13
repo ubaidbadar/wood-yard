@@ -1,6 +1,5 @@
 package pk.woodyard.ui.entry
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -26,6 +24,7 @@ import androidx.compose.material.icons.outlined.Straighten
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -34,9 +33,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import pk.woodyard.ui.components.YardModalBottomSheet
 import pk.woodyard.ui.theme.YardColors
 import pk.woodyard.ui.theme.YardShapes
-import pk.woodyard.ui.components.YardModalBottomSheet
 
 internal enum class EntryAction {
     NewSale,
@@ -56,7 +55,6 @@ private data class EntryOption(
     val background: Color,
 )
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun AddEntrySheet(
     onDismiss: () -> Unit,
@@ -72,7 +70,11 @@ internal fun AddEntrySheet(
     )
 
     YardModalBottomSheet(onDismiss = onDismiss) {
-
+        Column(
+            modifier = Modifier.fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 22.dp),
+        ) {
             Text(
                 "Add new entry",
                 style = MaterialTheme.typography.headlineLarge,
