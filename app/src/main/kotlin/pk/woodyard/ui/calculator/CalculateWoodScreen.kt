@@ -1,5 +1,9 @@
 package pk.woodyard.ui.calculator
 
+import pk.woodyard.ui.components.YardDashedPhotoPicker
+import pk.woodyard.ui.components.YardStickyFooter
+import pk.woodyard.ui.theme.YardSizes
+import pk.woodyard.ui.theme.YardSpacing
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -82,7 +86,7 @@ internal fun CalculateWoodScreen(
     ) {
         Column(
             modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
-                .padding(horizontal = 18.dp),
+                .padding(horizontal = YardSpacing.Screen),
         ) {
             Spacer(Modifier.height(6.dp))
             YardPageHeader(
@@ -113,32 +117,12 @@ internal fun CalculateWoodScreen(
                     )
                     Spacer(Modifier.height(12.dp))
                 }
-                Surface(
-                    modifier = Modifier.fillMaxWidth()
-                        .border(
-                            BorderStroke(1.5.dp, YardColors.Primary.copy(alpha = 0.55f)),
-                            RoundedCornerShape(20.dp),
-                        )
-                        .clickable {
-                            sizes = sizes + SawnSizeInput("", "", "", "")
-                        },
-                    color = YardColors.Background,
-                    shape = RoundedCornerShape(20.dp),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 17.dp),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(Icons.Outlined.Add, contentDescription = null, tint = YardColors.Primary)
-                        Spacer(Modifier.size(8.dp))
-                        Text(
-                            "Add another size",
-                            color = YardColors.Primary,
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                    }
-                }
+                YardDashedPhotoPicker(
+                    label = "Add another size",
+                    onClick = { sizes = sizes + SawnSizeInput("", "", "", "") },
+                    modifier = Modifier.fillMaxWidth(),
+                    icon = Icons.Outlined.Add,
+                )
                 Spacer(Modifier.height(10.dp))
                 Text(
                     "Length × width × thickness × pieces ÷ 144",
@@ -146,7 +130,7 @@ internal fun CalculateWoodScreen(
                     style = MaterialTheme.typography.bodyMedium,
                 )
             } else {
-                YardCard(padding = 20.dp) {
+                YardCard() {
                     Text(
                         "$mode calculator",
                         color = YardColors.Ink,
@@ -163,8 +147,8 @@ internal fun CalculateWoodScreen(
             Spacer(Modifier.height(18.dp))
         }
 
-        Surface(color = YardColors.Surface, shadowElevation = 4.dp) {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 14.dp)) {
+        YardStickyFooter {
+            Column {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         if (mode == "Sawn") "$pieces pieces" else mode,
@@ -198,7 +182,7 @@ private fun CalculationModeSelector(
     val modes = listOf("Sawn", "Round log", "Weight", "Pieces")
     Row(
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp))
-            .background(Color(0xFFE2E7E2)).padding(4.dp),
+            .background(YardColors.SegmentedTrack).padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         modes.forEach { item ->
@@ -228,7 +212,7 @@ private fun SawnSizeCard(
     onChange: (SawnSizeInput) -> Unit,
 ) {
     val volume = pk.woodyard.domain.sawnVolumeCft(input)
-    YardCard(padding = 14.dp) {
+    YardCard() {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Outlined.Inventory2, contentDescription = null, tint = YardColors.Ink, modifier = Modifier.size(23.dp))
             Spacer(Modifier.size(8.dp))
