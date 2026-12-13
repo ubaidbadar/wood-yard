@@ -8,6 +8,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -58,8 +59,8 @@ internal fun WoodYardApp() {
     var showEntrySheet by rememberSaveable { mutableStateOf(false) }
     var quantityCft by rememberSaveable { mutableStateOf("20.67") }
     var paidNow by rememberSaveable { mutableStateOf("60000") }
-    var savedTotal by rememberSaveable { mutableStateOf(110_500L) }
-    var savedPaid by rememberSaveable { mutableStateOf(60_000L) }
+    var savedTotal by rememberSaveable { mutableLongStateOf(110_500L) }
+    var savedPaid by rememberSaveable { mutableLongStateOf(60_000L) }
     var categories by remember { mutableStateOf(WoodYardPreviewData.categories) }
 
     val screen = AppScreen.valueOf(screenName)
