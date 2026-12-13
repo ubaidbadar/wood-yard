@@ -443,7 +443,7 @@ internal fun YardAmountRow(
 }
 
 @Composable
-internal fun YardDashedPhotoPicker(
+internal fun YardDashedButton(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -474,6 +474,11 @@ internal fun YardDashedPhotoPicker(
             Text(label, color = YardColors.Primary, style = MaterialTheme.typography.titleMedium)
         }
     }
+}
+
+@Composable
+internal fun YardDashedPhotoPicker(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    YardDashedButton(label, onClick, modifier)
 }
 
 @Composable
@@ -534,13 +539,13 @@ internal fun YardBottomBar(
             YardBottomItem(YardTab.More, selected, onSelect, Modifier.weight(1f))
         }
         Surface(
-            modifier = Modifier.align(Alignment.TopCenter).offset(y = (-18).dp).size(72.dp),
+            modifier = Modifier.align(Alignment.TopCenter).offset(y = (-18).dp).size(YardSizes.CircularAction),
             color = YardColors.Primary,
             shape = CircleShape,
             shadowElevation = 8.dp,
             border = BorderStroke(4.dp, YardColors.Surface),
         ) {
-            IconButton(onClick = onAdd, modifier = Modifier.size(72.dp)) {
+            IconButton(onClick = onAdd, modifier = Modifier.size(YardSizes.CircularAction)) {
                 Icon(Icons.Outlined.Add, contentDescription = "Add new entry", tint = Color.White, modifier = Modifier.size(38.dp))
             }
         }
