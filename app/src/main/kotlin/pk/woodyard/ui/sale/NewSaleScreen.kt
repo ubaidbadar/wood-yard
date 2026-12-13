@@ -2,7 +2,6 @@ package pk.woodyard.ui.sale
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,6 +22,7 @@ import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.LocalShipping
 import androidx.compose.material.icons.outlined.LocalOffer
+import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Straighten
 import androidx.compose.material3.Icon
@@ -38,7 +38,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -51,7 +50,6 @@ import pk.woodyard.ui.components.YardPageHeader
 import pk.woodyard.ui.components.YardPrimaryButton
 import pk.woodyard.ui.components.YardReadOnlyField
 import pk.woodyard.ui.components.YardStickyFooter
-import pk.woodyard.ui.components.formatAmount
 import pk.woodyard.ui.components.formatRupees
 import pk.woodyard.ui.theme.YardColors
 import pk.woodyard.ui.theme.YardShapes
@@ -94,7 +92,7 @@ internal fun NewSaleScreen(
             YardPageHeader("New sale", onBack)
             Spacer(Modifier.height(10.dp))
             CustomerCard()
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(10.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -279,13 +277,13 @@ private fun SaleSummaryCard(
             YardNumberField(
                 value = paidNow,
                 onValueChange = onPaidNowChange,
-                modifier = Modifier.width(132.dp),
+                modifier = Modifier.width(132.dp).height(48.dp),
                 textAlign = TextAlign.End,
                 minHeight = 48.dp,
                 visualTransformation = YardThousandsSeparatorTransformation,
             )
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 Icons.Outlined.MenuBook,
@@ -314,8 +312,8 @@ private fun SummaryAmountRow(
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         if (icon != null) {
-            Icon(icon, contentDescription = null, tint = YardColors.Ink, modifier = Modifier.size(21.dp))
-            Spacer(Modifier.width(8.dp))
+            Icon(icon, contentDescription = null, tint = YardColors.Ink, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(6.dp))
         }
         Text(
             label,

@@ -66,8 +66,8 @@ internal object YardSizes {
     val SearchHeight = 64.dp
     val Thumbnail = 64.dp
     val Icon = 24.dp
-    val HomeLogo = 56.dp
-    val NotificationButton = 52.dp
+    val HomeLogo = 48.dp
+    val NotificationButton = 46.dp
     val QuickActionTile = 56.dp
     val BottomBarHeight = 76.dp
     val BottomAction = 64.dp
