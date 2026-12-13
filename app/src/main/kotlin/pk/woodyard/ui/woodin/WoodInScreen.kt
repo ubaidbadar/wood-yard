@@ -1,5 +1,7 @@
 package pk.woodyard.ui.woodin
 
+import pk.woodyard.domain.formatCft
+import pk.woodyard.ui.theme.YardSizes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -110,7 +112,7 @@ internal fun WoodInScreen(
                     onValueChange = { form.update { current -> current.copy(buyingRate = it.digitsOnly()) } },
                     modifier = Modifier.weight(1f),
                     keyboardType = KeyboardType.Number,
-                    textStyle = MaterialTheme.typography.headlineSmall.copy(fontSize = 22.sp, fontWeight = FontWeight.Bold),
+                    textStyle = MaterialTheme.typography.titleLarge,
                     error = form.fieldErrors[WoodInField.BuyingRate],
                 )
                 YardInputField(
@@ -119,7 +121,7 @@ internal fun WoodInScreen(
                     onValueChange = { form.update { current -> current.copy(transportAndLoading = it.digitsOnly()) } },
                     modifier = Modifier.weight(1f),
                     keyboardType = KeyboardType.Number,
-                    textStyle = MaterialTheme.typography.headlineSmall.copy(fontSize = 22.sp, fontWeight = FontWeight.Bold),
+                    textStyle = MaterialTheme.typography.titleLarge,
                     error = form.fieldErrors[WoodInField.TransportAndLoading],
                 )
             }
@@ -130,7 +132,7 @@ internal fun WoodInScreen(
                     value = values.vehicleNumber,
                     onValueChange = { form.update { current -> current.copy(vehicleNumber = it.uppercase().take(16)) } },
                     modifier = Modifier.weight(1f),
-                    textStyle = MaterialTheme.typography.headlineSmall.copy(fontSize = 21.sp, fontWeight = FontWeight.Bold),
+                    textStyle = MaterialTheme.typography.titleLarge,
                 )
                 YardDashedPhotoPicker(
                     label = "Photo of load",
@@ -139,9 +141,9 @@ internal fun WoodInScreen(
                 )
             }
             Spacer(Modifier.height(14.dp))
-            YardCard(padding = 18.dp) {
+            YardCard() {
                 YardAmountRow(
-                    "Wood · ${formatAmount(volume.toLong())} × ${formatAmount(values.buyingRate.toLongOrNull() ?: 0L)}",
+                    "Wood · ${formatCft(volume)} × ${formatAmount(values.buyingRate.toLongOrNull() ?: 0L)}",
                     formatRupees(totals.woodAmount),
                 )
                 Spacer(Modifier.height(10.dp))
@@ -207,7 +209,7 @@ internal fun WoodInScreen(
 
 @Composable
 private fun SupplierCard(advance: String) {
-    YardCard(padding = 14.dp) {
+    YardCard() {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Surface(
                 modifier = Modifier.size(68.dp),
@@ -236,7 +238,7 @@ private fun LogMeasurementCard(
     volumeCft: Double,
     onMeasure: () -> Unit,
 ) {
-    YardCard(padding = 14.dp) {
+    YardCard() {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             YardWoodArtwork(
                 YardWoodType.Kikar,
@@ -253,7 +255,7 @@ private fun LogMeasurementCard(
             }
             Column(horizontalAlignment = Alignment.End) {
                 Text(
-                    "${formatAmount(volumeCft.toLong())} CFT",
+                    "${formatCft(volumeCft)} CFT",
                     color = YardColors.Ink,
                     style = MaterialTheme.typography.headlineSmall,
                 )
