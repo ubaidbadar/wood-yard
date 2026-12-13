@@ -1,292 +1,135 @@
 package pk.woodyard.ui.sale
 
-import pk.woodyard.ui.components.YardDivider
-import pk.woodyard.ui.components.YardPartyCard
-import pk.woodyard.ui.components.YardScrollBody
-import pk.woodyard.ui.components.YardScreen
-import pk.woodyard.ui.components.YardAmountRow
-import pk.woodyard.ui.theme.YardSizes
-import pk.woodyard.ui.theme.YardSpacing
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AccountBalanceWallet
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.LocalShipping
-import androidx.compose.material.icons.outlined.LocalOffer
-import androidx.compose.material.icons.outlined.ReceiptLong
-import androidx.compose.material.icons.outlined.Straighten
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import kotlin.math.roundToLong
-import pk.woodyard.ui.components.YardCard
-import pk.woodyard.ui.components.YardWoodArtwork
-import pk.woodyard.ui.components.YardWoodType
-import pk.woodyard.ui.components.YardNumberField
-import pk.woodyard.ui.components.YardPageHeader
-import pk.woodyard.ui.components.YardPrimaryButton
-import pk.woodyard.ui.components.YardReadOnlyField
-import pk.woodyard.ui.components.YardStickyFooter
-import pk.woodyard.ui.components.formatAmount
-import pk.woodyard.ui.components.formatRupees
-import pk.woodyard.ui.theme.YardColors
-import pk.woodyard.ui.theme.YardShapes
-
-private val woodTypes = listOf(
-    YardWoodType.Sheesham,
-    YardWoodType.Kikar,
-    YardWoodType.Deodar,
-    YardWoodType.Poplar,
-)
+import pk.woodyard.ui.components.*
+import pk.woodyard.ui.forms.YardFormState
+import pk.woodyard.ui.model.WoodCategoryUi
+import pk.woodyard.ui.model.WoodUnit
+import pk.woodyard.ui.theme.*
 
 @Composable
 internal fun NewSaleScreen(
-    quantityCft: String,
-    paidNow: String,
-    onPaidNowChange: (String) -> Unit,
+    categories: List<WoodCategoryUi>,
+    form: YardFormState<SaleDraft, SaleField>,
     onBack: () -> Unit,
-    onCalculate: () -> Unit,
-    onSaveSale: (total: Long, paid: Long) -> Unit,
+    onCalculate: (String) -> Unit,
+    onChangeCustomer: () -> Unit,
+    onSaveSale: () -> Unit,
 ) {
-    var selectedWoods by rememberSaveable { mutableStateOf("Sheesham,Kikar") }
-    val selected = remember(selectedWoods) { selectedWoods.split(",").toSet() }
-    val quantity = quantityCft.toDoubleOrNull()?.coerceAtLeast(0.0) ?: 20.67
-    val sheeshamAmount = (quantity * 4_000).roundToLong()
-    val kikarAmount = 27_000L
-    val woodSubtotal = sheeshamAmount + kikarAmount
-    val total = woodSubtotal + 1_500L - 680L
-    val paid = paidNow.toLongOrNull()?.coerceAtLeast(0L) ?: 0L
-    val goesToKhata = (total - paid).coerceAtLeast(0L)
-
+    val draft = form.values
+    val receipt = draft.receipt(categories)
     YardScreen {
         YardScrollBody {
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(YardSpacing.Compact))
             YardPageHeader("New sale", onBack)
-            Spacer(Modifier.height(14.dp))
-            CustomerCard()
-            Spacer(Modifier.height(14.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(YardSpacing.Compact),
-            ) {
-                woodTypes.forEach { wood ->
-                    WoodTypeCard(
-                        wood = wood,
-                        selected = wood.label in selected,
-                        modifier = Modifier.weight(1f),
-                        onClick = {
-                            val next = selected.toMutableSet()
-                            if (wood.label in next) next.remove(wood.label) else next.add(wood.label)
-                            selectedWoods = next.joinToString(",")
-                        },
-                    )
+            Spacer(Modifier.height(YardSpacing.Section))
+            YardPartyCard(
+                title = "Aslam Furniture",
+                subtitle = "Wholesale · old balance ${formatRupees(receipt.oldBalance)}",
+                leading = {
+                    Surface(modifier = Modifier.size(YardSizes.TouchTarget), color = YardColors.Mint, shape = CircleShape) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Text("AF", color = YardColors.Primary, style = MaterialTheme.typography.titleLarge)
+                        }
+                    }
+                },
+                trailing = { TextButton(onClick = onChangeCustomer) { Text("Change") } },
+            )
+            Spacer(Modifier.height(YardSpacing.Item))
+            categories.chunked(3).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.Compact)) {
+                    row.forEach { category ->
+                        val selected = category.id in draft.quantities
+                        Surface(
+                            modifier = Modifier.weight(1f).clickable {
+                                form.update { current ->
+                                    current.copy(quantities = if (selected) current.quantities - category.id
+                                        else current.quantities + (category.id to "1"))
+                                }
+                            },
+                            color = if (category.isLowStock) YardColors.LowStockSurface else YardColors.Surface,
+                            shape = YardShapes.Card,
+                            border = if (selected) BorderStroke(2.dp, YardColors.Primary) else null,
+                        ) {
+                            Column(Modifier.padding(YardSpacing.Compact), horizontalAlignment = Alignment.CenterHorizontally) {
+                                YardWoodArtwork(category.appearance, Modifier.fillMaxWidth().height(48.dp))
+                                Text(category.name, style = YardType.actionLabel(), textAlign = TextAlign.Center)
+                                if (category.isLowStock) Text("Low stock", color = YardColors.LowStockText, style = MaterialTheme.typography.labelSmall)
+                            }
+                        }
+                    }
+                    repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
                 }
+                Spacer(Modifier.height(YardSpacing.Compact))
             }
-            Spacer(Modifier.height(14.dp))
-            SheeshamSaleCard(
-                quantityCft = quantityCft,
-                amount = sheeshamAmount,
-                onCalculate = onCalculate,
-            )
-            Spacer(Modifier.height(12.dp))
-            KikarSaleCard()
-            Spacer(Modifier.height(12.dp))
-            SaleSummaryCard(
-                woodSubtotal = woodSubtotal,
-                paidNow = paidNow,
-                onPaidNowChange = onPaidNowChange,
-                goesToKhata = goesToKhata,
-            )
-            Spacer(Modifier.height(18.dp))
+            categories.filter { it.id in draft.quantities }.forEach { category ->
+                val quantity = draft.quantities.getValue(category.id)
+                val line = SaleLine(category.name, quantity, category.unit.suffix, category.wholesaleRate)
+                YardCard {
+                    YardAmountRow(category.name, formatRupees(line.amount), emphasized = true)
+                    Spacer(Modifier.height(YardSpacing.Item))
+                    Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.Compact)) {
+                        YardInputField(
+                            label = "Quantity (${category.unit.suffix})",
+                            value = quantity,
+                            onValueChange = { value ->
+                                val normalized = value.filter { it.isDigit() || it == '.' }.take(10)
+                                if (normalized.count { it == '.' } <= 1) {
+                                    form.update { it.copy(quantities = it.quantities + (category.id to normalized)) }
+                                }
+                            },
+                            modifier = Modifier.weight(1f),
+                            keyboardType = KeyboardType.Decimal,
+                        )
+                        YardReadOnlyField("Rate per ${category.unit.suffix}", formatAmount(line.rate), Modifier.weight(1f))
+                    }
+                    if (category.unit == WoodUnit.Cft) {
+                        TextButton(onClick = { onCalculate(category.id) }) {
+                            Icon(Icons.Outlined.Straighten, contentDescription = null)
+                            Spacer(Modifier.width(YardSpacing.Compact))
+                            Text("Measure")
+                        }
+                    }
+                    Text("Normal rate: ${formatRupees(category.sellingRate)}", color = YardColors.Muted, style = MaterialTheme.typography.bodyMedium)
+                }
+                Spacer(Modifier.height(YardSpacing.Item))
+            }
+            YardCard {
+                YardAmountRow("Wood", formatRupees(receipt.subtotal))
+                Spacer(Modifier.height(YardSpacing.Compact))
+                YardAmountRow("Loading and transport", "+ ${formatRupees(receipt.transport)}", icon = Icons.Outlined.LocalShipping)
+                Spacer(Modifier.height(YardSpacing.Compact))
+                YardAmountRow("Discount", "– ${formatRupees(receipt.discount)}", icon = Icons.Outlined.LocalOffer)
+                Spacer(Modifier.height(YardSpacing.Item))
+                YardDivider()
+                Spacer(Modifier.height(YardSpacing.Item))
+                YardInputField(
+                    label = "Paid now (cash)", value = draft.paid,
+                    onValueChange = { input -> form.update { it.copy(paid = input.filter(Char::isDigit).take(12)) } },
+                    keyboardType = KeyboardType.Number, error = form.fieldErrors[SaleField.Paid],
+                )
+                Spacer(Modifier.height(YardSpacing.Item))
+                YardAmountRow("Goes to khata", formatRupees(receipt.remaining.coerceAtLeast(0)), emphasized = true, color = YardColors.Brown)
+                form.fieldErrors[SaleField.Quantity]?.let { Text(it, color = YardColors.Red, style = MaterialTheme.typography.bodyMedium) }
+                form.formError?.let { Text(it, color = YardColors.Red, style = MaterialTheme.typography.bodyMedium) }
+            }
+            Spacer(Modifier.height(YardSpacing.Section))
         }
         YardStickyFooter {
-            Column {
-                YardPrimaryButton(
-                    text = "Save sale · ${formatRupees(total)}",
-                    onClick = { onSaveSale(total, paid) },
-                    icon = Icons.Outlined.Check,
-                )
-            }
+            YardPrimaryButton("Save sale · ${formatRupees(receipt.total)}", onSaveSale, icon = Icons.Outlined.Check,
+                enabled = !form.isSubmitting && draft.quantities.isNotEmpty())
         }
     }
 }
-
-@Composable
-private fun CustomerCard() {
-    YardPartyCard(
-        title = "Aslam Furniture",
-        subtitle = "Wholesale · old balance Rs 35,000",
-        leading = {
-            Surface(modifier = Modifier.size(48.dp), color = YardColors.Mint, shape = CircleShape) {
-                Box(contentAlignment = Alignment.Center) {
-                    Text("AF", color = YardColors.Primary, style = MaterialTheme.typography.titleLarge)
-                }
-            }
-        },
-    )
-}
-
-@Composable
-private fun WoodTypeCard(
-    wood: YardWoodType,
-    selected: Boolean,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit,
-) {
-    Surface(
-        modifier = modifier.height(94.dp).clickable(onClick = onClick),
-        color = YardColors.Surface,
-        shape = YardShapes.Card,
-        border = if (selected) BorderStroke(2.dp, YardColors.Primary) else null,
-        shadowElevation = if (selected) 1.dp else 0.dp,
-    ) {
-        Column(
-            modifier = Modifier.padding(7.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween,
-        ) {
-            YardWoodArtwork(wood, Modifier.fillMaxWidth().height(48.dp))
-            Text(
-                wood.label,
-                color = YardColors.Ink,
-                style = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp),
-                maxLines = 1,
-            )
-        }
-    }
-}
-
-@Composable
-private fun SheeshamSaleCard(
-    quantityCft: String,
-    amount: Long,
-    onCalculate: () -> Unit,
-) {
-    YardCard() {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Sheesham planks", color = YardColors.Ink, style = MaterialTheme.typography.titleLarge)
-            Spacer(Modifier.weight(1f))
-            Text(formatRupees(amount), color = YardColors.Ink, style = MaterialTheme.typography.titleLarge)
-        }
-        Spacer(Modifier.height(12.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            YardReadOnlyField(
-                label = "Quantity (measure)",
-                value = "$quantityCft CFT",
-                icon = Icons.Outlined.Straighten,
-                modifier = Modifier.weight(1f),
-                onClick = onCalculate,
-            )
-            YardReadOnlyField(
-                label = "Rate per CFT",
-                value = "4,000",
-                modifier = Modifier.weight(1f),
-            )
-        }
-        Spacer(Modifier.height(10.dp))
-        Text(
-            "Last rate to him: Rs 4,000 · normal Rs 4,200",
-            color = YardColors.Muted,
-            style = MaterialTheme.typography.bodyMedium,
-        )
-    }
-}
-
-@Composable
-private fun KikarSaleCard() {
-    YardCard() {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text("Kikar", color = YardColors.Ink, style = MaterialTheme.typography.titleLarge)
-                Text("15 CFT × Rs 1,800", color = YardColors.Muted, style = MaterialTheme.typography.bodyLarge)
-            }
-            Text("Rs 27,000", color = YardColors.Ink, style = MaterialTheme.typography.titleLarge)
-        }
-    }
-}
-
-@Composable
-private fun SaleSummaryCard(
-    woodSubtotal: Long,
-    paidNow: String,
-    onPaidNowChange: (String) -> Unit,
-    goesToKhata: Long,
-) {
-    YardCard() {
-        YardAmountRow("Wood", formatRupees(woodSubtotal), emphasized = true)
-        Spacer(Modifier.height(10.dp))
-        YardAmountRow("Loading and transport", "+ Rs 1,500", icon = Icons.Outlined.LocalShipping)
-        Spacer(Modifier.height(8.dp))
-        YardAmountRow("Discount", "– Rs 680", icon = Icons.Outlined.LocalOffer)
-        Spacer(Modifier.height(12.dp))
-        YardDivider()
-        Spacer(Modifier.height(12.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.AccountBalanceWallet, contentDescription = null, tint = YardColors.Ink, modifier = Modifier.size(22.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(
-                "Paid now (cash)",
-                modifier = Modifier.weight(1f),
-                color = YardColors.Ink,
-                style = MaterialTheme.typography.titleMedium,
-            )
-            YardNumberField(
-                value = paidNow,
-                onValueChange = onPaidNowChange,
-                modifier = Modifier.width(132.dp),
-                textAlign = TextAlign.End,
-                minHeight = 48.dp,
-            )
-        }
-        Spacer(Modifier.height(12.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                Icons.Outlined.AccountBalanceWallet,
-                contentDescription = null,
-                tint = YardColors.Brown,
-                modifier = Modifier.size(22.dp),
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                "Goes to khata",
-                modifier = Modifier.weight(1f),
-                color = YardColors.Brown,
-                style = MaterialTheme.typography.titleMedium,
-            )
-            Text(formatRupees(goesToKhata), color = YardColors.Brown, style = MaterialTheme.typography.titleLarge)
-        }
-    }
-}
-
