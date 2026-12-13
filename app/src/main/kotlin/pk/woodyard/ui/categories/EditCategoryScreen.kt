@@ -1,5 +1,8 @@
 package pk.woodyard.ui.categories
 
+import pk.woodyard.ui.theme.YardSizes
+import pk.woodyard.ui.components.YardScrollBody
+import pk.woodyard.ui.components.YardScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -58,13 +61,8 @@ internal fun EditCategoryScreen(
     val scope = rememberCoroutineScope()
     val values = form.values
 
-    Column(
-        modifier = Modifier.fillMaxSize().background(YardColors.Background),
-    ) {
-        Column(
-            modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
-                .padding(horizontal = YardSpacing.Screen),
-        ) {
+    YardScreen {
+        YardScrollBody {
             Spacer(Modifier.height(6.dp))
             YardPageHeader(title = "Edit category", onBack = onBack)
             Spacer(Modifier.height(12.dp))
@@ -86,7 +84,7 @@ internal fun EditCategoryScreen(
                 value = values.name,
                 onValueChange = { form.update { current -> current.copy(name = it) } },
                 textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                minHeight = 60.dp,
+                minHeight = YardSizes.InputHeight,
                 error = form.fieldErrors[CategoryField.Name],
             )
             Spacer(Modifier.height(12.dp))
@@ -105,7 +103,7 @@ internal fun EditCategoryScreen(
                     modifier = Modifier.weight(1f),
                     keyboardType = KeyboardType.Decimal,
                     textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    minHeight = 56.dp,
+                    minHeight = YardSizes.InputHeight,
                     error = form.fieldErrors[CategoryField.LowStockThreshold],
                 )
             }
@@ -118,7 +116,7 @@ internal fun EditCategoryScreen(
                     modifier = Modifier.weight(1f),
                     keyboardType = KeyboardType.Number,
                     textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    minHeight = 60.dp,
+                    minHeight = YardSizes.InputHeight,
                     error = form.fieldErrors[CategoryField.BuyingRate],
                 )
                 YardInputField(
@@ -128,7 +126,7 @@ internal fun EditCategoryScreen(
                     modifier = Modifier.weight(1f),
                     keyboardType = KeyboardType.Number,
                     textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    minHeight = 60.dp,
+                    minHeight = YardSizes.InputHeight,
                     error = form.fieldErrors[CategoryField.SellingRate],
                 )
             }
@@ -141,7 +139,7 @@ internal fun EditCategoryScreen(
                     modifier = Modifier.weight(1f),
                     keyboardType = KeyboardType.Number,
                     textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    minHeight = 60.dp,
+                    minHeight = YardSizes.InputHeight,
                     error = form.fieldErrors[CategoryField.WholesaleRate],
                 )
                 YardInputField(
@@ -151,7 +149,7 @@ internal fun EditCategoryScreen(
                     modifier = Modifier.weight(1f),
                     keyboardType = KeyboardType.Number,
                     textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    minHeight = 60.dp,
+                    minHeight = YardSizes.InputHeight,
                     error = form.fieldErrors[CategoryField.LowestAllowedRate],
                 )
             }
