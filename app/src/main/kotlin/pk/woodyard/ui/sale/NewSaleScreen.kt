@@ -1,5 +1,9 @@
 package pk.woodyard.ui.sale
 
+import pk.woodyard.ui.components.YardDivider
+import pk.woodyard.ui.components.YardPartyCard
+import pk.woodyard.ui.components.YardScrollBody
+import pk.woodyard.ui.components.YardScreen
 import pk.woodyard.ui.components.YardAmountRow
 import pk.woodyard.ui.theme.YardSizes
 import pk.woodyard.ui.theme.YardSpacing
@@ -86,13 +90,8 @@ internal fun NewSaleScreen(
     val paid = paidNow.toLongOrNull()?.coerceAtLeast(0L) ?: 0L
     val goesToKhata = (total - paid).coerceAtLeast(0L)
 
-    Column(
-        modifier = Modifier.fillMaxSize().background(YardColors.Background),
-    ) {
-        Column(
-            modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
-                .padding(horizontal = YardSpacing.Screen),
-        ) {
+    YardScreen {
+        YardScrollBody {
             Spacer(Modifier.height(6.dp))
             YardPageHeader("New sale", onBack)
             Spacer(Modifier.height(14.dp))
@@ -146,33 +145,17 @@ internal fun NewSaleScreen(
 
 @Composable
 private fun CustomerCard() {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = YardColors.Surface,
-        shape = YardShapes.Card,
-        shadowElevation = 0.dp,
-    ) {
-        Row(
-            modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Surface(
-                modifier = Modifier.size(58.dp),
-                color = YardColors.Mint,
-                shape = CircleShape,
-            ) {
+    YardPartyCard(
+        title = "Aslam Furniture",
+        subtitle = "Wholesale · old balance Rs 35,000",
+        leading = {
+            Surface(modifier = Modifier.size(48.dp), color = YardColors.Mint, shape = CircleShape) {
                 Box(contentAlignment = Alignment.Center) {
                     Text("AF", color = YardColors.Primary, style = MaterialTheme.typography.titleLarge)
                 }
             }
-            Column(Modifier.weight(1f)) {
-                Text("Aslam Furniture", color = YardColors.Ink, style = MaterialTheme.typography.titleLarge)
-                Text("Wholesale · old balance Rs 35,000", color = YardColors.Muted, style = MaterialTheme.typography.bodyMedium)
-            }
-            Text("Change", color = YardColors.Primary, style = MaterialTheme.typography.titleMedium)
-        }
-    }
+        },
+    )
 }
 
 @Composable
@@ -268,7 +251,7 @@ private fun SaleSummaryCard(
         Spacer(Modifier.height(8.dp))
         YardAmountRow("Discount", "– Rs 680", icon = Icons.Outlined.LocalOffer)
         Spacer(Modifier.height(12.dp))
-        Box(Modifier.fillMaxWidth().height(1.dp).background(YardColors.Divider))
+        YardDivider()
         Spacer(Modifier.height(12.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Outlined.AccountBalanceWallet, contentDescription = null, tint = YardColors.Ink, modifier = Modifier.size(22.dp))
