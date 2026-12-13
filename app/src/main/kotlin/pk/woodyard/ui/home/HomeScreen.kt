@@ -1,5 +1,6 @@
 package pk.woodyard.ui.home
 
+import pk.woodyard.ui.theme.YardType
 import pk.woodyard.ui.theme.YardSizes
 import pk.woodyard.ui.theme.YardSpacing
 import androidx.compose.foundation.Canvas
@@ -217,10 +218,7 @@ private fun CashInHandCard() {
                 Text(
                     "Rs 74,300",
                     color = Color.White,
-                    style = MaterialTheme.typography.displayMedium.copy(
-                        fontSize = 44.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                    ),
+                    style = YardType.heroAmount(),
                 )
                 Spacer(Modifier.height(18.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -246,7 +244,7 @@ private fun CashMetric(label: String, value: String, modifier: Modifier = Modifi
             Text(
                 value,
                 color = Color.White,
-                style = MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold),
+                style = YardType.metricValue(),
                 maxLines = 1,
             )
         }
@@ -296,7 +294,7 @@ private fun QuickActionsCard(onAction: (HomeAction) -> Unit) {
                         Text(
                             item.label,
                             color = YardColors.Ink,
-                            style = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp),
+                            style = YardType.actionLabel(),
                             textAlign = TextAlign.Center,
                             maxLines = 1,
                         )
@@ -350,7 +348,7 @@ private fun FinancialSummaryCard(
                 Text(
                     title,
                     color = foreground,
-                    style = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp),
+                    style = YardType.actionLabel(),
                     maxLines = 1,
                 )
             }
