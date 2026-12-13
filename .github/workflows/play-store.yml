@@ -26,6 +26,35 @@ jobs:
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v6
 
+      - name: Check upload signing configuration
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_B64_1: ${{ secrets.ANDROID_KEYSTORE_B64_1 }}
+          KEYSTORE_B64_2: ${{ secrets.ANDROID_KEYSTORE_B64_2 }}
+          KEYSTORE_B64_3: ${{ secrets.ANDROID_KEYSTORE_B64_3 }}
+          KEYSTORE_B64_4A: ${{ secrets.ANDROID_KEYSTORE_B64_4A }}
+          KEYSTORE_B64_4B: ${{ secrets.ANDROID_KEYSTORE_B64_4B }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          single_key=false
+          split_key=false
+          if [[ -n "${KEYSTORE_BASE64:-}" && -n "${ANDROID_KEY_PASSWORD:-}" ]]; then
+            single_key=true
+          fi
+          if [[ -n "${KEYSTORE_B64_1:-}" && -n "${KEYSTORE_B64_2:-}" && -n "${KEYSTORE_B64_3:-}" && -n "${KEYSTORE_B64_4A:-}" && -n "${KEYSTORE_B64_4B:-}" ]]; then
+            split_key=true
+          fi
+          if [[ -n "${ANDROID_KEYSTORE_PASSWORD:-}" && -n "${ANDROID_KEY_ALIAS:-}" && ( "$single_key" == true || "$split_key" == true ) ]]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Upload signing secrets are not configured; signed release and Play publication will be skipped."
+          fi
       - name: Select internal-testing version code
         id: release
         env:
@@ -43,6 +72,7 @@ jobs:
           fi
 
       - name: Check app and build signed release outputs
+        if: steps.signing.outputs.configured == 'true'
         env:
           VERSION_CODE: ${{ steps.release.outputs.version_code }}
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -69,6 +99,7 @@ jobs:
           retention-days: 14
 
       - name: Upload signed APK
+        if: steps.signing.outputs.configured == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: wood-yard-signed-apk-${{ github.run_id }}-${{ github.run_attempt }}
@@ -79,6 +110,7 @@ jobs:
           retention-days: 14
 
       - name: Upload signed bundle
+        if: steps.signing.outputs.configured == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: wood-yard-internal-${{ steps.release.outputs.version_code }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -87,12 +119,13 @@ jobs:
           retention-days: 30
 
       - name: Require Google Play credentials for publication
-        if: steps.release.outputs.manual == 'true'
+        if: steps.signing.outputs.configured == 'true' && steps.release.outputs.manual == 'true'
         run: |
           echo "::error::Set PLAY_SERVICE_ACCOUNT_JSON in Wood Yard Actions secrets to publish automatically. See docs/PLAY_STORE_RELEASE.md."
           exit 1
 
       - name: Publish release
+        if: steps.signing.outputs.configured == 'true' && steps.release.outputs.manual == 'false'
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
@@ -101,3 +134,7 @@ jobs:
           tracks: internal
           status: completed
           releaseName: ${{ github.ref_name }}-${{ steps.release.outputs.version_code }}
+
+      - name: Skip release until signing is configured
+        if: steps.signing.outputs.configured != 'true'
+        run: echo "Configure the upload keystore secrets to enable signed builds and automatic Play publication."
