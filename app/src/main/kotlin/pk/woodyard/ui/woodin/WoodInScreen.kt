@@ -1,34 +1,22 @@
 package pk.woodyard.ui.woodin
 
+import java.math.BigDecimal
+import pk.woodyard.domain.WeightRateBasis
+import pk.woodyard.domain.calculateWoodInTotals
+import pk.woodyard.domain.formatCft
+import pk.woodyard.domain.kilogramsToMunn
 import pk.woodyard.ui.forms.digitsOnly
 import pk.woodyard.ui.forms.decimalOnly
-import pk.woodyard.ui.components.YardDivider
-import pk.woodyard.ui.components.YardIconTile
-import pk.woodyard.ui.components.YardPartyCard
-import pk.woodyard.ui.components.YardScrollBody
-import pk.woodyard.ui.components.YardScreen
-import pk.woodyard.domain.formatCft
+import pk.woodyard.ui.components.*
+import pk.woodyard.ui.forms.YardFormState
+import pk.woodyard.ui.theme.YardColors
 import pk.woodyard.ui.theme.YardSizes
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import pk.woodyard.ui.theme.YardSpacing
+import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Store
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -43,32 +31,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
-import pk.woodyard.domain.calculateWoodInTotals
-import pk.woodyard.ui.components.YardAmountRow
-import pk.woodyard.ui.components.YardCard
-import pk.woodyard.ui.components.YardDashedPhotoPicker
-import pk.woodyard.ui.components.YardInfoBanner
-import pk.woodyard.ui.components.YardInputField
-import pk.woodyard.ui.components.YardModalBottomSheet
-import pk.woodyard.ui.components.YardPageHeader
-import pk.woodyard.ui.components.YardPrimaryButton
-import pk.woodyard.ui.components.YardStickyFooter
-import pk.woodyard.ui.components.YardWoodArtwork
-import pk.woodyard.ui.components.YardWoodType
-import pk.woodyard.ui.components.formatAmount
-import pk.woodyard.ui.components.formatRupees
-import pk.woodyard.ui.forms.YardFormState
-import pk.woodyard.ui.theme.YardColors
-import pk.woodyard.ui.theme.YardShapes
-import pk.woodyard.ui.theme.YardSpacing
 
 @Composable
 internal fun WoodInScreen(
     onBack: () -> Unit,
     onHistory: () -> Unit,
     onPhoto: () -> Unit,
+    onChangeSupplier: () -> Unit,
     onSave: suspend (WoodInFormValues) -> Result<Unit>,
 ) {
     val form = rememberSaveable(saver = woodInFormSaver()) {
@@ -77,20 +47,35 @@ internal fun WoodInScreen(
     val scope = rememberCoroutineScope()
     var showMeasureSheet by rememberSaveable { mutableStateOf(false) }
     val values = form.values
-    val volume = woodInVolume(values)
-    val totals = calculateWoodInTotals(
-        volumeCft = volume,
+    val purchaseMode = runCatching { WoodInPurchaseMode.valueOf(values.purchaseMode) }
+        .getOrDefault(WoodInPurchaseMode.Weight)
+    val quantityMode = runCatching { WoodInQuantityMode.valueOf(values.quantityMode) }
+        .getOrDefault(WoodInQuantityMode.Mixed)
+    val rateBasis = runCatching { WeightRateBasis.valueOf(values.rateBasis) }
+        .getOrDefault(WeightRateBasis.PerMunn)
+    val weightTotals = woodInWeightTotals(values)
+    val logTotals = calculateWoodInTotals(
+        volumeCft = woodInVolume(values),
         buyingRatePerCft = values.buyingRate.toLongOrNull() ?: 0L,
         transportAndLoading = values.transportAndLoading.toLongOrNull() ?: 0L,
         supplierAdvance = values.supplierAdvance.toLongOrNull() ?: 0L,
         paidNow = values.paidNow.toLongOrNull() ?: 0L,
     )
+    val woodAmount = if (purchaseMode == WoodInPurchaseMode.Weight) weightTotals?.woodAmount ?: 0L else logTotals.woodAmount
+    val advanceApplied = if (purchaseMode == WoodInPurchaseMode.Weight) weightTotals?.advanceApplied ?: 0L else logTotals.advanceAdjusted
+    val supplierBalance = if (purchaseMode == WoodInPurchaseMode.Weight) weightTotals?.supplierBalance ?: 0L else logTotals.supplierBalance
+    val quantitySummary = if (purchaseMode == WoodInPurchaseMode.Weight) {
+        val kg = weightTotals?.quantityKg ?: BigDecimal.ZERO
+        "${kg.stripTrailingZeros().toPlainString()} kg · ${weightTotals?.quantityMunn?.stripTrailingZeros()?.toPlainString() ?: "0"} Munn"
+    } else {
+        "${formatCft(woodInVolume(values))} CFT"
+    }
 
     YardScreen {
         YardScrollBody {
             Spacer(Modifier.height(6.dp))
             YardPageHeader(
-                title = "Wood in",
+                title = "Wood purchase",
                 onBack = onBack,
                 trailing = {
                     TextButton(onClick = onHistory) {
@@ -98,20 +83,55 @@ internal fun WoodInScreen(
                     }
                 },
             )
-            Spacer(Modifier.height(14.dp))
-            SupplierCard(advance = values.supplierAdvance)
             Spacer(Modifier.height(12.dp))
-            LogMeasurementCard(
-                values = values,
-                volumeCft = volume,
-                onMeasure = { showMeasureSheet = true },
+            SupplierCard(
+                advance = values.supplierAdvance,
+                onChangeSupplier = onChangeSupplier,
             )
+            Spacer(Modifier.height(14.dp))
+            Text("How are you measuring this purchase?", color = YardColors.Muted, style = MaterialTheme.typography.titleSmall)
+            Spacer(Modifier.height(7.dp))
+            YardSegmentedControl(
+                options = WoodInPurchaseMode.entries.map { it.label },
+                selected = purchaseMode.label,
+                onSelect = { selected ->
+                    val mode = WoodInPurchaseMode.entries.first { it.label == selected }
+                    form.update { it.copy(purchaseMode = mode.name) }
+                },
+            )
+            Spacer(Modifier.height(14.dp))
+
+            if (purchaseMode == WoodInPurchaseMode.Weight) {
+                WeightQuantityCard(
+                    values = values,
+                    quantityMode = quantityMode,
+                    onChange = form::update,
+                    errors = form.fieldErrors,
+                )
+                Spacer(Modifier.height(12.dp))
+                YardUnitSelector(
+                    label = "Rate basis",
+                    value = rateBasis.label,
+                    options = WeightRateBasis.entries.map { it.label },
+                    onValueChange = { label ->
+                        val basis = WeightRateBasis.entries.first { it.label == label }
+                        form.update { it.copy(rateBasis = basis.name) }
+                    },
+                )
+            } else {
+                LogMeasurementCard(
+                    values = values,
+                    volumeCft = woodInVolume(values),
+                    onMeasure = { showMeasureSheet = true },
+                )
+            }
+
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 YardInputField(
-                    label = "Buying rate per CFT",
+                    label = if (purchaseMode == WoodInPurchaseMode.Weight) "Buying rate · ${rateBasis.label}" else "Buying rate per CFT",
                     value = values.buyingRate,
-                    onValueChange = { form.update { current -> current.copy(buyingRate = it.digitsOnly()) } },
+                    onValueChange = { form.update { current -> current.copy(buyingRate = it.digitsOnly().take(10)) } },
                     modifier = Modifier.weight(1f),
                     keyboardType = KeyboardType.Number,
                     textStyle = MaterialTheme.typography.titleLarge,
@@ -120,7 +140,7 @@ internal fun WoodInScreen(
                 YardInputField(
                     label = "Transport and loading",
                     value = values.transportAndLoading,
-                    onValueChange = { form.update { current -> current.copy(transportAndLoading = it.digitsOnly()) } },
+                    onValueChange = { form.update { current -> current.copy(transportAndLoading = it.digitsOnly().take(12)) } },
                     modifier = Modifier.weight(1f),
                     keyboardType = KeyboardType.Number,
                     textStyle = MaterialTheme.typography.titleLarge,
@@ -143,45 +163,54 @@ internal fun WoodInScreen(
                 )
             }
             Spacer(Modifier.height(14.dp))
-            YardCard() {
+            YardCard {
+                Text("Supplier settlement", color = YardColors.Ink, style = MaterialTheme.typography.titleLarge)
+                Spacer(Modifier.height(10.dp))
                 YardAmountRow(
-                    "Wood · ${formatCft(volume)} × ${formatAmount(values.buyingRate.toLongOrNull() ?: 0L)}",
-                    formatRupees(totals.woodAmount),
+                    label = "Wood · $quantitySummary",
+                    amount = formatRupees(woodAmount),
                 )
                 Spacer(Modifier.height(10.dp))
-                YardAmountRow("Advance adjusted", "– ${formatRupees(totals.advanceAdjusted)}")
-                Spacer(Modifier.height(10.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        "Paid now to supplier",
-                        modifier = Modifier.weight(1f),
-                        color = YardColors.Ink,
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                    YardInputField(
-                        value = values.paidNow,
-                        onValueChange = { form.update { current -> current.copy(paidNow = it.digitsOnly()) } },
-                        modifier = Modifier.width(154.dp),
-                        keyboardType = KeyboardType.Number,
-                        textAlign = TextAlign.End,
-                        textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                        minHeight = 50.dp,
-                        error = form.fieldErrors[WoodInField.PaidNow],
-                    )
+                YardInputField(
+                    label = "Supplier advance available",
+                    value = values.supplierAdvance,
+                    onValueChange = { form.update { current -> current.copy(supplierAdvance = it.digitsOnly().take(12)) } },
+                    keyboardType = KeyboardType.Number,
+                    error = form.fieldErrors[WoodInField.SupplierAdvance],
+                )
+                Spacer(Modifier.height(8.dp))
+                YardAmountRow("Advance applied", "– ${formatRupees(advanceApplied)}")
+                if ((weightTotals?.advanceRemaining ?: 0L) > 0L) {
+                    Spacer(Modifier.height(6.dp))
+                    YardAmountRow("Advance remaining", formatRupees(weightTotals?.advanceRemaining ?: 0L), color = YardColors.Primary)
                 }
+                Spacer(Modifier.height(10.dp))
+                YardInputField(
+                    label = "Paid now to supplier",
+                    value = values.paidNow,
+                    onValueChange = { form.update { current -> current.copy(paidNow = it.digitsOnly().take(12)) } },
+                    keyboardType = KeyboardType.Number,
+                    textAlign = TextAlign.End,
+                    textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                    error = form.fieldErrors[WoodInField.PaidNow],
+                )
                 Spacer(Modifier.height(12.dp))
                 YardDivider()
                 Spacer(Modifier.height(12.dp))
                 YardAmountRow(
-                    label = "You still owe",
-                    amount = formatRupees(totals.supplierBalance),
+                    label = "Outstanding supplier balance",
+                    amount = formatRupees(supplierBalance),
                     emphasized = true,
                     color = YardColors.Brown,
                 )
             }
             Spacer(Modifier.height(12.dp))
             YardInfoBanner(
-                text = "Real cost with transport: ${formatRupees(totals.landedCostPerCft)} per CFT",
+                text = if (purchaseMode == WoodInPurchaseMode.Weight) {
+                    "Landed cost: ${formatRupees(weightTotals?.landedCost ?: 0L)} · ${formatRupees(weightTotals?.landedRatePerMunn ?: 0L)} per Munn"
+                } else {
+                    "Landed cost: ${formatRupees(logTotals.landedCostPerCft)} per CFT"
+                },
             )
             if (form.formError != null) {
                 Spacer(Modifier.height(8.dp))
@@ -191,7 +220,7 @@ internal fun WoodInScreen(
         }
         YardStickyFooter {
             YardPrimaryButton(
-                text = if (form.isSubmitting) "Adding to stock…" else "Save and add to stock",
+                text = if (form.isSubmitting) "Saving purchase…" else "Save purchase",
                 onClick = { scope.launch { form.submit(onSave) } },
                 enabled = !form.isSubmitting,
                 icon = Icons.Outlined.Check,
@@ -199,7 +228,7 @@ internal fun WoodInScreen(
         }
     }
 
-    if (showMeasureSheet) {
+    if (showMeasureSheet && purchaseMode == WoodInPurchaseMode.Logs) {
         MeasurementSheet(
             values = values,
             errors = form.fieldErrors,
@@ -210,12 +239,90 @@ internal fun WoodInScreen(
 }
 
 @Composable
-private fun SupplierCard(advance: String) {
+private fun WeightQuantityCard(
+    values: WoodInFormValues,
+    quantityMode: WoodInQuantityMode,
+    onChange: ((WoodInFormValues) -> WoodInFormValues) -> Unit,
+    errors: Map<WoodInField, String>,
+) {
+    YardCard {
+        Text("Purchase quantity", color = YardColors.Ink, style = MaterialTheme.typography.titleLarge)
+        Spacer(Modifier.height(10.dp))
+        YardSegmentedControl(
+            options = WoodInQuantityMode.entries.map { it.label },
+            selected = quantityMode.label,
+            onSelect = { label ->
+                val mode = WoodInQuantityMode.entries.first { it.label == label }
+                onChange { it.copy(quantityMode = mode.name) }
+            },
+        )
+        Spacer(Modifier.height(12.dp))
+        when (quantityMode) {
+            WoodInQuantityMode.Mixed -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                YardInputField(
+                    label = "Munn",
+                    value = values.munn,
+                    onValueChange = { onChange { current -> current.copy(munn = it.decimalOnly().take(10)) } },
+                    modifier = Modifier.weight(1f),
+                    keyboardType = KeyboardType.Decimal,
+                    textStyle = MaterialTheme.typography.titleLarge,
+                    error = errors[WoodInField.Munn],
+                )
+                YardInputField(
+                    label = "Extra kg",
+                    value = values.extraKg,
+                    onValueChange = { onChange { current -> current.copy(extraKg = it.decimalOnly().take(10)) } },
+                    modifier = Modifier.weight(1f),
+                    keyboardType = KeyboardType.Decimal,
+                    textStyle = MaterialTheme.typography.titleLarge,
+                    error = errors[WoodInField.ExtraKg],
+                )
+            }
+            WoodInQuantityMode.Munn -> YardInputField(
+                label = "Quantity in Munn",
+                value = values.munn,
+                onValueChange = { onChange { current -> current.copy(munn = it.decimalOnly().take(10)) } },
+                keyboardType = KeyboardType.Decimal,
+                textStyle = MaterialTheme.typography.titleLarge,
+                error = errors[WoodInField.Munn],
+            )
+            WoodInQuantityMode.Kilograms -> YardInputField(
+                label = "Quantity in kg",
+                value = values.kilograms,
+                onValueChange = { onChange { current -> current.copy(kilograms = it.decimalOnly().take(12)) } },
+                keyboardType = KeyboardType.Decimal,
+                textStyle = MaterialTheme.typography.titleLarge,
+                error = errors[WoodInField.Kilograms],
+            )
+        }
+        Spacer(Modifier.height(10.dp))
+        val quantityKg = woodInQuantityKg(values)
+        val quantityMunn = quantityKg?.let(::kilogramsToMunn)
+        YardInfoBanner(
+            text = if (quantityKg != null) {
+                "${quantityKg.stripTrailingZeros().toPlainString()} kg · ${quantityMunn?.stripTrailingZeros()?.toPlainString() ?: "0"} Munn"
+            } else {
+                "Enter the purchase quantity to see its converted weight."
+            },
+        )
+    }
+}
+
+@Composable
+private fun SupplierCard(
+    advance: String,
+    onChangeSupplier: () -> Unit,
+) {
     YardPartyCard(
         title = "Rashid Timber",
-        subtitle = "Supplier · you gave ${formatRupees(advance.toLongOrNull() ?: 0L)} advance",
+        subtitle = "Supplier · advance balance ${formatRupees(advance.toLongOrNull() ?: 0L)}",
         leading = {
             YardIconTile(Icons.Outlined.Store, YardColors.Brown, YardColors.Peach, size = 48.dp, iconSize = YardSizes.Icon)
+        },
+        trailing = {
+            TextButton(onClick = onChangeSupplier) {
+                Text("Change", color = YardColors.Primary)
+            }
         },
     )
 }
@@ -226,7 +333,7 @@ private fun LogMeasurementCard(
     volumeCft: Double,
     onMeasure: () -> Unit,
 ) {
-    YardCard() {
+    YardCard {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             YardWoodArtwork(
                 YardWoodType.Kikar,
@@ -263,9 +370,7 @@ private fun MeasurementSheet(
     onDismiss: () -> Unit,
 ) {
     YardModalBottomSheet(onDismiss = onDismiss) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = YardSpacing.Screen),
-        ) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = YardSpacing.Screen)) {
             Text("Measure Kikar logs", color = YardColors.Ink, style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(14.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -300,4 +405,3 @@ private fun MeasurementSheet(
         }
     }
 }
-

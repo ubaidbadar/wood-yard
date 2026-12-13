@@ -1,14 +1,37 @@
 package pk.woodyard.ui.woodin
 
+import java.math.BigDecimal
 import pk.woodyard.domain.RoundLogMeasurement
+import pk.woodyard.domain.WeightRateBasis
+import pk.woodyard.domain.WeightPurchaseTotals
+import pk.woodyard.domain.calculateWeightPurchaseTotals
+import pk.woodyard.domain.decimalMunnToKilograms
 import pk.woodyard.domain.hoppusVolumeCft
+import pk.woodyard.domain.mixedMunnAndKgToKilograms
 import pk.woodyard.domain.calculateWoodInTotals
 
+internal enum class WoodInPurchaseMode(val label: String) {
+    Weight("By weight"),
+    Logs("By logs"),
+}
+
+internal enum class WoodInQuantityMode(val label: String) {
+    Mixed("Munn + kg"),
+    Munn("Munn"),
+    Kilograms("Kg"),
+}
+
 internal data class WoodInFormValues(
+    val purchaseMode: String = WoodInPurchaseMode.Weight.name,
+    val quantityMode: String = WoodInQuantityMode.Mixed.name,
+    val munn: String = "40",
+    val extraKg: String = "30",
+    val kilograms: String = "",
+    val rateBasis: String = WeightRateBasis.PerMunn.name,
     val logCount: String = "12",
     val lengthFeet: String = "10",
     val girthInches: String = "48",
-    val buyingRate: String = "800",
+    val buyingRate: String = "8000",
     val transportAndLoading: String = "4000",
     val vehicleNumber: String = "FSD-4821",
     val paidNow: String = "50000",
@@ -16,12 +39,45 @@ internal data class WoodInFormValues(
 )
 
 internal enum class WoodInField {
+    Munn,
+    ExtraKg,
+    Kilograms,
     LogCount,
     LengthFeet,
     GirthInches,
     BuyingRate,
     TransportAndLoading,
+    SupplierAdvance,
     PaidNow,
+}
+
+private fun WoodInFormValues.purchaseMode(): WoodInPurchaseMode =
+    runCatching { WoodInPurchaseMode.valueOf(purchaseMode) }.getOrDefault(WoodInPurchaseMode.Weight)
+
+private fun WoodInFormValues.quantityMode(): WoodInQuantityMode =
+    runCatching { WoodInQuantityMode.valueOf(quantityMode) }.getOrDefault(WoodInQuantityMode.Mixed)
+
+private fun WoodInFormValues.rateBasis(): WeightRateBasis =
+    runCatching { WeightRateBasis.valueOf(rateBasis) }.getOrDefault(WeightRateBasis.PerMunn)
+
+internal fun woodInQuantityKg(values: WoodInFormValues): BigDecimal? = when (values.quantityMode()) {
+    WoodInQuantityMode.Mixed -> mixedMunnAndKgToKilograms(values.munn, values.extraKg)
+    WoodInQuantityMode.Munn -> decimalMunnToKilograms(values.munn)
+    WoodInQuantityMode.Kilograms -> values.kilograms.toBigDecimalOrNull()
+        ?.takeIf { it.signum() >= 0 }
+}
+
+internal fun woodInWeightTotals(values: WoodInFormValues): WeightPurchaseTotals? {
+    val quantityKg = woodInQuantityKg(values) ?: return null
+    val rate = values.buyingRate.toLongOrNull() ?: return null
+    return calculateWeightPurchaseTotals(
+        quantityKg = quantityKg,
+        buyingRate = rate,
+        rateBasis = values.rateBasis(),
+        transportAndLoading = values.transportAndLoading.toLongOrNull() ?: 0L,
+        supplierAdvance = values.supplierAdvance.toLongOrNull() ?: 0L,
+        paidNow = values.paidNow.toLongOrNull() ?: 0L,
+    )
 }
 
 internal fun woodInVolume(values: WoodInFormValues): Double = hoppusVolumeCft(
@@ -34,33 +90,68 @@ internal fun woodInVolume(values: WoodInFormValues): Double = hoppusVolumeCft(
 
 internal fun validateWoodIn(values: WoodInFormValues): Map<WoodInField, String> {
     val errors = mutableMapOf<WoodInField, String>()
-    if ((values.logCount.toIntOrNull() ?: 0) <= 0) errors[WoodInField.LogCount] = "Enter at least one log."
-    if ((values.lengthFeet.toDoubleOrNull() ?: 0.0) <= 0.0) errors[WoodInField.LengthFeet] = "Enter a valid length."
-    if ((values.girthInches.toDoubleOrNull() ?: 0.0) <= 0.0) errors[WoodInField.GirthInches] = "Enter a valid girth."
-    if ((values.buyingRate.toLongOrNull() ?: 0L) <= 0L) errors[WoodInField.BuyingRate] = "Enter a buying rate."
-    if ((values.transportAndLoading.toLongOrNull() ?: -1L) < 0L) {
-        errors[WoodInField.TransportAndLoading] = "Enter a valid transport cost."
-    }
-    val volume = woodInVolume(values)
     val rate = values.buyingRate.toLongOrNull() ?: 0L
-    val advance = values.supplierAdvance.toLongOrNull() ?: 0L
-    val paid = values.paidNow.toLongOrNull() ?: 0L
-    val totals = calculateWoodInTotals(
-        volumeCft = volume,
-        buyingRatePerCft = rate,
-        transportAndLoading = values.transportAndLoading.toLongOrNull() ?: 0L,
-        supplierAdvance = advance,
-        paidNow = 0L,
-    )
-    if (paid < 0L || paid > totals.woodAmount - totals.advanceAdjusted) {
-        errors[WoodInField.PaidNow] = "Payment cannot exceed the remaining supplier balance."
+    val transport = values.transportAndLoading.toLongOrNull() ?: -1L
+    val advance = values.supplierAdvance.toLongOrNull() ?: -1L
+    val paid = values.paidNow.toLongOrNull() ?: -1L
+
+    if (values.purchaseMode() == WoodInPurchaseMode.Weight) {
+        val quantityKg = woodInQuantityKg(values)
+        if (quantityKg == null || quantityKg.signum() <= 0 || quantityKg > BigDecimal("1000000")) {
+            when (values.quantityMode()) {
+                WoodInQuantityMode.Mixed -> {
+                    if (values.munn.toBigDecimalOrNull() == null || values.munn.toBigDecimal().signum() < 0) {
+                        errors[WoodInField.Munn] = "Enter a valid Munn quantity."
+                    }
+                    if (values.extraKg.toBigDecimalOrNull() == null || values.extraKg.toBigDecimal().signum() < 0) {
+                        errors[WoodInField.ExtraKg] = "Enter valid additional kilograms."
+                    }
+                }
+                WoodInQuantityMode.Munn -> errors[WoodInField.Munn] = "Enter a valid Munn quantity."
+                WoodInQuantityMode.Kilograms -> errors[WoodInField.Kilograms] = "Enter a valid kilogram quantity."
+            }
+        }
+    } else {
+        if ((values.logCount.toIntOrNull() ?: 0) <= 0) errors[WoodInField.LogCount] = "Enter at least one log."
+        if ((values.lengthFeet.toDoubleOrNull() ?: 0.0) <= 0.0) errors[WoodInField.LengthFeet] = "Enter a valid length."
+        if ((values.girthInches.toDoubleOrNull() ?: 0.0) <= 0.0) errors[WoodInField.GirthInches] = "Enter a valid girth."
     }
+
+    if (rate <= 0L) errors[WoodInField.BuyingRate] = "Enter a buying rate."
+    if (transport < 0L) errors[WoodInField.TransportAndLoading] = "Enter a valid transport cost."
+    if (advance < 0L) errors[WoodInField.SupplierAdvance] = "Enter a valid supplier advance."
+    if (paid < 0L) errors[WoodInField.PaidNow] = "Enter a valid payment."
+
+    if (values.purchaseMode() == WoodInPurchaseMode.Weight) {
+        val totals = woodInWeightTotals(values)
+        if (totals != null && paid > totals.payableAfterAdvance) {
+            errors[WoodInField.PaidNow] = "Payment exceeds the amount due after advance."
+        }
+    } else {
+        val totals = calculateWoodInTotals(
+            volumeCft = woodInVolume(values),
+            buyingRatePerCft = rate,
+            transportAndLoading = transport.coerceAtLeast(0L),
+            supplierAdvance = advance.coerceAtLeast(0L),
+            paidNow = 0L,
+        )
+        if (paid > totals.supplierBalance) {
+            errors[WoodInField.PaidNow] = "Payment exceeds the remaining supplier balance."
+        }
+    }
+
     return errors
 }
 
 internal fun woodInFormSaver() = pk.woodyard.ui.forms.yardFormSaver<WoodInFormValues, WoodInField>(
     saveValues = {
         listOf(
+            it.purchaseMode,
+            it.quantityMode,
+            it.munn,
+            it.extraKg,
+            it.kilograms,
+            it.rateBasis,
             it.logCount,
             it.lengthFeet,
             it.girthInches,
@@ -73,14 +164,20 @@ internal fun woodInFormSaver() = pk.woodyard.ui.forms.yardFormSaver<WoodInFormVa
     },
     restoreValues = { values ->
         WoodInFormValues(
-            logCount = values.getOrElse(0) { "12" },
-            lengthFeet = values.getOrElse(1) { "10" },
-            girthInches = values.getOrElse(2) { "48" },
-            buyingRate = values.getOrElse(3) { "800" },
-            transportAndLoading = values.getOrElse(4) { "4000" },
-            vehicleNumber = values.getOrElse(5) { "FSD-4821" },
-            paidNow = values.getOrElse(6) { "50000" },
-            supplierAdvance = values.getOrElse(7) { "20000" },
+            purchaseMode = values.getOrElse(0) { WoodInPurchaseMode.Weight.name },
+            quantityMode = values.getOrElse(1) { WoodInQuantityMode.Mixed.name },
+            munn = values.getOrElse(2) { "40" },
+            extraKg = values.getOrElse(3) { "30" },
+            kilograms = values.getOrElse(4) { "" },
+            rateBasis = values.getOrElse(5) { WeightRateBasis.PerMunn.name },
+            logCount = values.getOrElse(6) { "12" },
+            lengthFeet = values.getOrElse(7) { "10" },
+            girthInches = values.getOrElse(8) { "48" },
+            buyingRate = values.getOrElse(9) { "8000" },
+            transportAndLoading = values.getOrElse(10) { "4000" },
+            vehicleNumber = values.getOrElse(11) { "FSD-4821" },
+            paidNow = values.getOrElse(12) { "50000" },
+            supplierAdvance = values.getOrElse(13) { "20000" },
         )
     },
     validator = ::validateWoodIn,

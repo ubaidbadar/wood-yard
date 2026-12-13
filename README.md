@@ -35,6 +35,12 @@ Open the project in Android Studio or run:
 ./gradlew :app:assembleDebug :app:bundleRelease :app:test :app:lintDebug :app:lintRelease
 ```
 
+## Product plan
+
+See [docs/product-plan.md](docs/product-plan.md) for the full timber measurement rules, purchase/cutting/sales/labour workflows, accounting invariants, invoice verification model and phased delivery plan.
+
+The default weight conversion is 1 Munn = 40 kg. Purchase entry is being extended to preserve mixed and decimal quantities and the original rate basis; CFT remains a separate volume measurement.
+
 ## Current integration boundary
 
 This is still a UI prototype. Reference figures and category records are in-memory sample data; local preview actions can update the current session but are not persisted to a database or backend. Load/category photo selection, wood-in history, rate history, cutting, stock adjustment, WhatsApp and printing are not connected yet. The save flows do not claim server/database persistence.
