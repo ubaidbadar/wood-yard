@@ -1,6 +1,6 @@
 package pk.woodyard.ui.calculator
 
-import pk.woodyard.ui.components.YardDashedPhotoPicker
+import pk.woodyard.ui.components.YardDashedButton
 import pk.woodyard.ui.components.YardStickyFooter
 import pk.woodyard.ui.theme.YardSizes
 import pk.woodyard.ui.theme.YardSpacing
@@ -117,7 +117,7 @@ internal fun CalculateWoodScreen(
                     )
                     Spacer(Modifier.height(12.dp))
                 }
-                YardDashedPhotoPicker(
+                YardDashedButton(
                     label = "Add another size",
                     onClick = { sizes = sizes + SawnSizeInput("", "", "", "") },
                     modifier = Modifier.fillMaxWidth(),
