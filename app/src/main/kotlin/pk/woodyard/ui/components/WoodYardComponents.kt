@@ -125,13 +125,15 @@ internal fun YardSecondaryButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
+    contentColor: Color = YardColors.Ink,
+    borderColor: Color = YardColors.Border,
 ) {
     OutlinedButton(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().heightIn(min = 58.dp),
         shape = YardShapes.Button,
-        border = BorderStroke(1.dp, YardColors.Border),
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = YardColors.Ink),
+        border = BorderStroke(1.dp, borderColor),
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = contentColor),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 12.dp),
     ) {
         if (icon != null) {
