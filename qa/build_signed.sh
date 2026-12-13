@@ -35,7 +35,7 @@ if [[ "$1" == release ]]; then
   tasks+=(:app:bundleRelease :app:lintDebug :app:lintRelease :app:test)
 fi
 
-./gradlew "${tasks[@]}" --no-daemon --warning-mode all
+./gradlew "${tasks[@]}" --no-daemon --warning-mode all --stacktrace
 
 apk=app/build/outputs/apk/release/app-release.apk
 apksigner=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
