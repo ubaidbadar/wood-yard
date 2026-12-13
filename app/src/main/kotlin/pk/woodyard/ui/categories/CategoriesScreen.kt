@@ -1,5 +1,7 @@
 package pk.woodyard.ui.categories
 
+import pk.woodyard.ui.theme.YardSpacing
+import pk.woodyard.ui.components.YardScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -53,12 +55,10 @@ internal fun CategoriesScreen(
         else categories.filter { it.name.contains(search.trim(), ignoreCase = true) }
     }
 
-    Column(
-        modifier = Modifier.fillMaxSize().background(YardColors.Background),
-    ) {
+    YardScreen {
         LazyColumn(
             modifier = Modifier.weight(1f),
-            contentPadding = PaddingValues(horizontal = 18.dp, vertical = 10.dp),
+            contentPadding = PaddingValues(horizontal = YardSpacing.Screen, vertical = YardSpacing.Item),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(key = "categories-header") {
@@ -105,7 +105,7 @@ private fun CategoryRateRow(
 ) {
     YardCard(
         modifier = Modifier.clickable(onClick = onClick),
-        padding = 10.dp,
+        padding = YardSpacing.Compact,
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -122,7 +122,7 @@ private fun CategoryRateRow(
                     category.name,
                     color = YardColors.Ink,
                     style = MaterialTheme.typography.titleLarge,
-                    maxLines = 1,
+                    maxLines = 2,
                 )
                 Text(
                     "Buy ${formatAmount(category.buyingRate)} · wholesale ${formatAmount(category.wholesaleRate)}",
