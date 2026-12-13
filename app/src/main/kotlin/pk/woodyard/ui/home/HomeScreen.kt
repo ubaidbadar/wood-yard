@@ -1,5 +1,7 @@
 package pk.woodyard.ui.home
 
+import pk.woodyard.ui.theme.YardSizes
+import pk.woodyard.ui.theme.YardSpacing
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -81,7 +83,7 @@ internal fun HomeScreen(
         Column(
             modifier = Modifier.weight(1f).fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 18.dp),
+                .padding(horizontal = YardSpacing.Screen),
         ) {
             Spacer(Modifier.height(12.dp))
             HomeHeader(onNotifications)
@@ -160,7 +162,7 @@ private fun WoodYardLogo() {
             val strokeWidth = 2.5.dp.toPx()
             listOf(0.18f, 0.34f, 0.50f).forEach { fraction ->
                 drawCircle(
-                    color = Color(0xFFE9D8A8),
+                    color = YardColors.WoodAccent,
                     radius = size.minDimension * fraction,
                     center = center,
                     style = Stroke(strokeWidth),
@@ -181,7 +183,7 @@ private fun CashInHandCard() {
         modifier = Modifier.fillMaxWidth(),
         color = YardColors.Primary,
         shape = YardShapes.LargeCard,
-        shadowElevation = 8.dp,
+        shadowElevation = 4.dp,
     ) {
         Box {
             Canvas(Modifier.matchParentSize()) {
@@ -196,7 +198,7 @@ private fun CashInHandCard() {
                     )
                 }
             }
-            Column(Modifier.fillMaxWidth().padding(22.dp)) {
+            Column(Modifier.fillMaxWidth().padding(YardSpacing.Large)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         Icons.Outlined.AccountBalanceWallet,
@@ -365,7 +367,7 @@ private fun FinancialSummaryCard(
 
 @Composable
 private fun RecentActivityCard() {
-    YardCard(padding = 18.dp) {
+    YardCard() {
         Text("Recent", style = MaterialTheme.typography.titleLarge, color = YardColors.Ink)
         Spacer(Modifier.height(12.dp))
         RecentActivityRow(
