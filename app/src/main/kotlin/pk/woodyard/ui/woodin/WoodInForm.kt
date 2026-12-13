@@ -23,6 +23,7 @@ internal enum class WoodInQuantityMode(val label: String) {
 
 internal data class WoodInFormValues(
     val purchaseMode: String = WoodInPurchaseMode.Weight.name,
+    val woodType: String = "Kikar",
     val quantityMode: String = WoodInQuantityMode.Mixed.name,
     val munn: String = "40",
     val extraKg: String = "30",
@@ -147,6 +148,7 @@ internal fun woodInFormSaver() = pk.woodyard.ui.forms.yardFormSaver<WoodInFormVa
     saveValues = {
         listOf(
             it.purchaseMode,
+            it.woodType,
             it.quantityMode,
             it.munn,
             it.extraKg,
@@ -165,19 +167,20 @@ internal fun woodInFormSaver() = pk.woodyard.ui.forms.yardFormSaver<WoodInFormVa
     restoreValues = { values ->
         WoodInFormValues(
             purchaseMode = values.getOrElse(0) { WoodInPurchaseMode.Weight.name },
-            quantityMode = values.getOrElse(1) { WoodInQuantityMode.Mixed.name },
-            munn = values.getOrElse(2) { "40" },
-            extraKg = values.getOrElse(3) { "30" },
-            kilograms = values.getOrElse(4) { "" },
-            rateBasis = values.getOrElse(5) { WeightRateBasis.PerMunn.name },
-            logCount = values.getOrElse(6) { "12" },
-            lengthFeet = values.getOrElse(7) { "10" },
-            girthInches = values.getOrElse(8) { "48" },
-            buyingRate = values.getOrElse(9) { "8000" },
-            transportAndLoading = values.getOrElse(10) { "4000" },
-            vehicleNumber = values.getOrElse(11) { "FSD-4821" },
-            paidNow = values.getOrElse(12) { "50000" },
-            supplierAdvance = values.getOrElse(13) { "20000" },
+            woodType = values.getOrElse(1) { "Kikar" },
+            quantityMode = values.getOrElse(2) { WoodInQuantityMode.Mixed.name },
+            munn = values.getOrElse(3) { "40" },
+            extraKg = values.getOrElse(4) { "30" },
+            kilograms = values.getOrElse(5) { "" },
+            rateBasis = values.getOrElse(6) { WeightRateBasis.PerMunn.name },
+            logCount = values.getOrElse(7) { "12" },
+            lengthFeet = values.getOrElse(8) { "10" },
+            girthInches = values.getOrElse(9) { "48" },
+            buyingRate = values.getOrElse(10) { "8000" },
+            transportAndLoading = values.getOrElse(11) { "4000" },
+            vehicleNumber = values.getOrElse(12) { "FSD-4821" },
+            paidNow = values.getOrElse(13) { "50000" },
+            supplierAdvance = values.getOrElse(14) { "20000" },
         )
     },
     validator = ::validateWoodIn,

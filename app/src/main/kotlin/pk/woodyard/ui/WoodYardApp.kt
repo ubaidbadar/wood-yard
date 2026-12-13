@@ -211,7 +211,7 @@ internal fun WoodYardApp() {
                         "${formatCft(woodInVolume(values))} CFT"
                     }
                     screenName = AppScreen.Home.name
-                    showMessage("Purchase preview for $quantity. Raw stock and supplier ledger persistence are not connected.")
+                    showMessage("Purchase preview for ${values.woodType}: $quantity. Raw stock and supplier ledger persistence are not connected.")
                     Result.success(Unit)
                 },
             )

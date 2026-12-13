@@ -32,6 +32,7 @@ internal data class CuttingDraft(
     val labourCost: String = "8000",
     val machineCost: String = "2500",
     val otherCost: String = "0",
+    val allocationMethod: String = "By sales value",
 )
 
 private enum class CuttingField {
@@ -58,7 +59,7 @@ private fun validateCutting(draft: CuttingDraft): Map<CuttingField, String> = bu
 }
 
 private fun cuttingFormSaver() = yardFormSaver<CuttingDraft, CuttingField>(
-    saveValues = { listOf(it.inputMunn, it.inputKg, it.planksCft, it.beamsCft, it.sawdustMunn, it.labourCost, it.machineCost, it.otherCost) },
+    saveValues = { listOf(it.inputMunn, it.inputKg, it.planksCft, it.beamsCft, it.sawdustMunn, it.labourCost, it.machineCost, it.otherCost, it.allocationMethod) },
     restoreValues = { values ->
         CuttingDraft(
             inputMunn = values.getOrElse(0) { "40" },
@@ -69,6 +70,7 @@ private fun cuttingFormSaver() = yardFormSaver<CuttingDraft, CuttingField>(
             labourCost = values.getOrElse(5) { "8000" },
             machineCost = values.getOrElse(6) { "2500" },
             otherCost = values.getOrElse(7) { "0" },
+            allocationMethod = values.getOrElse(8) { "By sales value" },
         )
     },
     validator = ::validateCutting,
@@ -188,6 +190,13 @@ internal fun CuttingScreen(
                 YardDivider()
                 Spacer(Modifier.height(10.dp))
                 YardAmountRow("Processing cost", formatRupees(processingCost), emphasized = true)
+                Spacer(Modifier.height(12.dp))
+                YardUnitSelector(
+                    label = "Allocate batch cost",
+                    value = draft.allocationMethod,
+                    options = listOf("By sales value", "Manual allocation"),
+                    onValueChange = { selected -> form.update { it.copy(allocationMethod = selected) } },
+                )
             }
             Spacer(Modifier.height(12.dp))
             YardInfoBanner("CFT output and kg input remain separate measurements. Batch costing allocates the raw material and processing costs; it does not invent a kg-to-CFT conversion.")

@@ -88,6 +88,13 @@ internal fun WoodInScreen(
                 advance = values.supplierAdvance,
                 onChangeSupplier = onChangeSupplier,
             )
+            Spacer(Modifier.height(12.dp))
+            YardUnitSelector(
+                label = "Wood type",
+                value = values.woodType,
+                options = listOf("Kikar", "Sheesham", "Deodar", "Pine", "Other"),
+                onValueChange = { selected -> form.update { it.copy(woodType = selected) } },
+            )
             Spacer(Modifier.height(14.dp))
             Text("How are you measuring this purchase?", color = YardColors.Muted, style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(7.dp))
@@ -336,12 +343,12 @@ private fun LogMeasurementCard(
     YardCard {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             YardWoodArtwork(
-                YardWoodType.Kikar,
+                YardWoodType.fromName(values.woodType),
                 modifier = Modifier.size(84.dp),
                 cornerRadius = 18.dp,
             )
             Column(Modifier.weight(1f)) {
-                Text("Kikar logs", color = YardColors.Ink, style = MaterialTheme.typography.titleLarge)
+                Text("${values.woodType} logs", color = YardColors.Ink, style = MaterialTheme.typography.titleLarge)
                 Text(
                     "${values.logCount} logs · ${values.lengthFeet} ft · girth ${values.girthInches} in",
                     color = YardColors.Muted,
