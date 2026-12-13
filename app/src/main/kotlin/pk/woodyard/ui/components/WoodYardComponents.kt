@@ -3,6 +3,7 @@ package pk.woodyard.ui.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.drawBehind
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,12 +14,19 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.PhotoCamera
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
@@ -28,6 +36,8 @@ import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -37,13 +47,20 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -191,6 +208,67 @@ internal fun YardReadOnlyField(
 }
 
 @Composable
+internal fun YardInputField(
+    label: String? = null,
+    value: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    placeholder: String? = null,
+    keyboardType: KeyboardType = KeyboardType.Text,
+    textAlign: TextAlign = TextAlign.Start,
+    textStyle: TextStyle = MaterialTheme.typography.titleMedium,
+    minHeight: Dp = 56.dp,
+    error: String? = null,
+    leadingIcon: ImageVector? = null,
+    trailingIcon: (@Composable () -> Unit)? = null,
+    readOnly: Boolean = false,
+) {
+    Column(modifier) {
+        if (label != null) {
+            Text(
+                label,
+                color = YardColors.Muted,
+                style = MaterialTheme.typography.titleSmall,
+                maxLines = 1,
+            )
+            Spacer(Modifier.size(6.dp))
+        }
+        OutlinedTextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = minHeight),
+            singleLine = true,
+            readOnly = readOnly,
+            keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+            placeholder = placeholder?.let { { Text(it) } },
+            leadingIcon = leadingIcon?.let { icon ->
+                { Icon(icon, contentDescription = null, tint = YardColors.Muted) }
+            },
+            trailingIcon = trailingIcon,
+            isError = error != null,
+            textStyle = textStyle.copy(color = YardColors.Ink, textAlign = textAlign),
+            shape = YardShapes.Field,
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = YardColors.Primary,
+                unfocusedBorderColor = YardColors.Border,
+                focusedContainerColor = YardColors.Surface,
+                unfocusedContainerColor = YardColors.Surface,
+                cursorColor = YardColors.Primary,
+                errorBorderColor = YardColors.Red,
+            ),
+        )
+        if (error != null) {
+            Text(
+                error,
+                color = YardColors.Red,
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(start = 4.dp, top = 4.dp),
+            )
+        }
+    }
+}
+
+@Composable
 internal fun YardNumberField(
     label: String? = null,
     value: String,
@@ -200,36 +278,210 @@ internal fun YardNumberField(
     keyboardType: KeyboardType = KeyboardType.Decimal,
     minHeight: Dp = 54.dp,
 ) {
+    YardInputField(
+        label = label,
+        value = value,
+        onValueChange = onValueChange,
+        modifier = modifier,
+        keyboardType = keyboardType,
+        textAlign = textAlign,
+        textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+        minHeight = minHeight,
+    )
+}
+
+@Composable
+internal fun YardSearchField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    placeholder: String = "Search",
+) {
+    YardInputField(
+        value = value,
+        onValueChange = onValueChange,
+        modifier = modifier,
+        placeholder = placeholder,
+        leadingIcon = Icons.Outlined.Search,
+        trailingIcon = if (value.isNotEmpty()) {
+            {
+                IconButton(onClick = { onValueChange("") }) {
+                    Icon(Icons.Outlined.Close, contentDescription = "Clear search", tint = YardColors.Muted)
+                }
+            }
+        } else {
+            null
+        },
+        textStyle = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
+        minHeight = 64.dp,
+    )
+}
+
+@Composable
+internal fun YardUnitSelector(
+    label: String,
+    value: String,
+    options: List<String>,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var expanded by remember { mutableStateOf(false) }
     Column(modifier) {
-        if (label != null) {
-            Text(
-                label,
-                color = YardColors.Muted,
-                style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.sp),
-                maxLines = 1,
-            )
-            Spacer(Modifier.size(4.dp))
+        Text(label, color = YardColors.Muted, style = MaterialTheme.typography.titleSmall)
+        Spacer(Modifier.size(6.dp))
+        Box {
+            Surface(
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable { expanded = true },
+                color = YardColors.Surface,
+                shape = YardShapes.Field,
+                border = BorderStroke(1.dp, YardColors.Border),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(value, modifier = Modifier.weight(1f), color = YardColors.Ink, style = MaterialTheme.typography.titleLarge)
+                    Icon(Icons.Outlined.ExpandMore, contentDescription = "Choose $label", tint = YardColors.Ink)
+                }
+            }
+            DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                options.forEach { option ->
+                    DropdownMenuItem(
+                        text = { Text(option) },
+                        onClick = {
+                            onValueChange(option)
+                            expanded = false
+                        },
+                    )
+                }
+            }
         }
-        OutlinedTextField(
-            value = value,
-            onValueChange = onValueChange,
-            modifier = Modifier.fillMaxWidth().heightIn(min = minHeight),
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-            textStyle = MaterialTheme.typography.titleLarge.copy(
-                color = YardColors.Ink,
-                textAlign = textAlign,
-                fontWeight = FontWeight.Bold,
+    }
+}
+
+@Composable
+internal fun YardInfoBanner(
+    text: String,
+    modifier: Modifier = Modifier,
+    icon: ImageVector = Icons.Outlined.Info,
+) {
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        color = YardColors.PrimarySoft,
+        shape = RoundedCornerShape(18.dp),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Icon(icon, contentDescription = null, tint = YardColors.Primary, modifier = Modifier.size(22.dp))
+            Text(text, color = YardColors.PrimaryDark, style = MaterialTheme.typography.titleMedium)
+        }
+    }
+}
+
+@Composable
+internal fun YardStickyFooter(
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        color = YardColors.Surface,
+        shadowElevation = 4.dp,
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(
+                horizontal = YardSpacing.Screen,
+                vertical = 14.dp,
             ),
-            shape = YardShapes.Field,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = YardColors.Primary,
-                unfocusedBorderColor = YardColors.Border,
-                focusedContainerColor = YardColors.Surface,
-                unfocusedContainerColor = YardColors.Surface,
-                cursorColor = YardColors.Primary,
-            ),
+            content = content,
         )
+    }
+}
+
+@Composable
+internal fun YardAmountRow(
+    label: String,
+    amount: String,
+    modifier: Modifier = Modifier,
+    emphasized: Boolean = false,
+    color: Color = YardColors.Ink,
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            label,
+            modifier = Modifier.weight(1f),
+            color = color,
+            style = if (emphasized) MaterialTheme.typography.titleLarge else MaterialTheme.typography.bodyLarge,
+        )
+        Text(
+            amount,
+            color = color,
+            style = if (emphasized) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
+            textAlign = TextAlign.End,
+        )
+    }
+}
+
+@Composable
+internal fun YardDashedPhotoPicker(
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val shape = RoundedCornerShape(20.dp)
+    Box(
+        modifier = modifier
+            .clip(shape)
+            .background(YardColors.Background)
+            .drawBehind {
+                drawRoundRect(
+                    color = YardColors.Primary.copy(alpha = 0.48f),
+                    style = Stroke(
+                        width = 1.6.dp.toPx(),
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(8.dp.toPx(), 5.dp.toPx())),
+                    ),
+                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(20.dp.toPx()),
+                )
+            }
+            .clickable(onClick = onClick)
+            .defaultMinSize(minHeight = 64.dp)
+            .padding(horizontal = 12.dp, vertical = 12.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Icon(Icons.Outlined.PhotoCamera, contentDescription = null, tint = YardColors.Primary, modifier = Modifier.size(24.dp))
+            Text(label, color = YardColors.Primary, style = MaterialTheme.typography.titleMedium)
+        }
+    }
+}
+
+@Composable
+internal fun YardPhotoActionButton(
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        modifier = modifier.clickable(onClick = onClick),
+        color = YardColors.Surface,
+        shape = RoundedCornerShape(18.dp),
+        shadowElevation = 1.dp,
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(Icons.Outlined.PhotoCamera, contentDescription = null, tint = YardColors.Ink)
+            Text(label, color = YardColors.Ink, style = MaterialTheme.typography.titleMedium)
+        }
     }
 }
 

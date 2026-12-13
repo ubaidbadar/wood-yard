@@ -38,6 +38,9 @@ internal object YardColors {
     val Red = Color(0xFFB43B33)
     val Teal = Color(0xFF14756D)
     val Orange = Color(0xFFB85B12)
+    val LowStockSurface = Color(0xFFF8EBDD)
+    val LowStockText = Color(0xFF955018)
+    val WoodAccent = Color(0xFFE9D8A8)
 }
 
 internal object YardShapes {
@@ -54,6 +57,15 @@ internal object YardSpacing {
     val Section = 16.dp
     val Card = 18.dp
     val Item = 12.dp
+}
+
+internal object YardSizes {
+    val TouchTarget = 48.dp
+    val PrimaryActionHeight = 60.dp
+    val InputHeight = 56.dp
+    val SearchHeight = 64.dp
+    val Thumbnail = 64.dp
+    val Icon = 24.dp
 }
 
 private val YardTypography = Typography().run {
