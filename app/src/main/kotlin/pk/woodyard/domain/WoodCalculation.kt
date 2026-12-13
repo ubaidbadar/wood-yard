@@ -1,6 +1,7 @@
 package pk.woodyard.domain
 
 import java.util.Locale
+import kotlin.math.roundToLong
 
 internal data class SawnSizeInput(
     val lengthFeet: String,

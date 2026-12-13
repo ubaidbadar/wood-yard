@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -24,15 +23,10 @@ import androidx.compose.material.icons.outlined.LocalGasStation
 import androidx.compose.material.icons.outlined.LocalShipping
 import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Straighten
-import androidx.compose.material3.BottomSheetDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import pk.woodyard.ui.theme.YardColors
 import pk.woodyard.ui.theme.YardShapes
+import pk.woodyard.ui.components.YardModalBottomSheet
 
 internal enum class EntryAction {
     NewSale,
@@ -76,20 +71,8 @@ internal fun AddEntrySheet(
         EntryOption("Calculate wood", "Without a bill", EntryAction.CalculateWood, Icons.Outlined.Straighten, YardColors.Purple, YardColors.Lavender),
     )
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = YardColors.Surface,
-        contentColor = YardColors.Ink,
-        shape = YardShapes.Sheet,
-        scrimColor = YardColors.PrimaryDark.copy(alpha = 0.72f),
-        dragHandle = { BottomSheetDefaults.DragHandle(color = YardColors.Border) },
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth().navigationBarsPadding()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 22.dp),
-        ) {
+    YardModalBottomSheet(onDismiss = onDismiss) {
+
             Text(
                 "Add new entry",
                 style = MaterialTheme.typography.headlineLarge,

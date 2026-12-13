@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
@@ -36,6 +38,9 @@ import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.BottomSheetDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -45,6 +50,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -563,3 +569,25 @@ private fun YardBottomItem(
 
 internal fun formatAmount(amount: Long): String = String.format(Locale.US, "%,d", amount)
 internal fun formatRupees(amount: Long): String = "Rs ${formatAmount(amount)}"
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun YardModalBottomSheet(
+    onDismiss: () -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = YardColors.Surface,
+        contentColor = YardColors.Ink,
+        shape = YardShapes.Sheet,
+        scrimColor = YardColors.PrimaryDark.copy(alpha = 0.72f),
+        dragHandle = { BottomSheetDefaults.DragHandle(color = YardColors.Border) },
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().navigationBarsPadding().imePadding(),
+            content = content,
+        )
+    }
+}
