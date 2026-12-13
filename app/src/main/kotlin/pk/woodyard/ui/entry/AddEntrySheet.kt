@@ -1,5 +1,9 @@
 package pk.woodyard.ui.entry
 
+import pk.woodyard.ui.components.YardIconTile
+import androidx.compose.foundation.layout.heightIn
+import pk.woodyard.ui.theme.YardSizes
+import pk.woodyard.ui.theme.YardSpacing
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -73,7 +77,7 @@ internal fun AddEntrySheet(
         Column(
             modifier = Modifier.fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 22.dp),
+                .padding(horizontal = YardSpacing.Screen),
         ) {
             Text(
                 "Add new entry",
@@ -91,12 +95,11 @@ internal fun AddEntrySheet(
             }
             Spacer(Modifier.height(18.dp))
             Surface(
-                modifier = Modifier.align(Alignment.CenterHorizontally).size(68.dp)
-                    .clickable(onClick = onDismiss),
+                modifier = Modifier.align(Alignment.CenterHorizontally).size(YardSizes.CircularAction),
                 color = YardColors.Ink,
                 shape = CircleShape,
             ) {
-                IconButton(onClick = onDismiss, modifier = Modifier.size(68.dp)) {
+                IconButton(onClick = onDismiss, modifier = Modifier.size(YardSizes.CircularAction)) {
                     Icon(Icons.Outlined.Close, contentDescription = "Close", tint = Color.White, modifier = Modifier.size(30.dp))
                 }
             }
@@ -112,7 +115,7 @@ private fun EntryOptionCard(
     onClick: () -> Unit,
 ) {
     Surface(
-        modifier = modifier.height(154.dp).clickable(onClick = onClick),
+        modifier = modifier.heightIn(min = 154.dp).clickable(onClick = onClick),
         color = option.background,
         shape = YardShapes.LargeCard,
     ) {
@@ -120,21 +123,14 @@ private fun EntryOptionCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            Surface(
-                modifier = Modifier.size(56.dp),
-                color = Color.White.copy(alpha = 0.92f),
-                shape = RoundedCornerShape(18.dp),
-            ) {
-                androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
-                    Icon(option.icon, contentDescription = null, tint = option.tint, modifier = Modifier.size(29.dp))
-                }
-            }
+            YardIconTile(option.icon, option.tint, YardColors.Surface, size = 56.dp, iconSize = YardSizes.ActionIcon)
+            Spacer(Modifier.height(YardSpacing.Item))
             Column {
                 Text(
                     option.title,
                     color = YardColors.Ink,
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    maxLines = 1,
+                    maxLines = 2,
                 )
                 Text(
                     option.subtitle,
