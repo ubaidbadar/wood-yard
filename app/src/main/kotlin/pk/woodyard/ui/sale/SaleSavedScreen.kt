@@ -1,5 +1,9 @@
 package pk.woodyard.ui.sale
 
+import pk.woodyard.ui.components.YardAmountRow
+import pk.woodyard.ui.components.YardStickyFooter
+import pk.woodyard.ui.theme.YardSizes
+import pk.woodyard.ui.theme.YardSpacing
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -53,7 +57,7 @@ internal fun SaleSavedScreen(
         Column(
             modifier = Modifier.weight(1f).fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 18.dp),
+                .padding(horizontal = YardSpacing.Screen),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Spacer(Modifier.height(24.dp))
@@ -69,12 +73,12 @@ internal fun SaleSavedScreen(
             Spacer(Modifier.height(14.dp))
             Text("Sale saved", color = YardColors.Ink, style = MaterialTheme.typography.headlineLarge)
             Text(
-                "Stock and khata are updated",
+                "Sale recorded in this preview",
                 color = YardColors.Muted,
                 style = MaterialTheme.typography.bodyLarge,
             )
             Spacer(Modifier.height(22.dp))
-            YardCard(padding = 18.dp) {
+            YardCard() {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("Your Wood Yard", color = YardColors.Ink, style = MaterialTheme.typography.titleLarge)
                     Spacer(Modifier.weight(1f))
@@ -100,14 +104,14 @@ internal fun SaleSavedScreen(
             }
             Spacer(Modifier.height(18.dp))
         }
-        Surface(color = YardColors.Surface, shadowElevation = 4.dp) {
+        YardStickyFooter {
             Column(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 14.dp),
+                modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 YardPrimaryButton("Send on WhatsApp", onShare, icon = Icons.Outlined.Chat)
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    YardSecondaryButton("Print", onPrint, Modifier.weight(1f), icon = Icons.Outlined.Print)
+                    YardSecondaryButton("Print", onPrint, Modifier.weight(1f), icon = Icons.Outlined.Print, contentColor = YardColors.Primary, borderColor = YardColors.Primary)
                     YardSecondaryButton("Done", onDone, Modifier.weight(1f), icon = Icons.Outlined.Check)
                 }
             }
@@ -116,29 +120,8 @@ internal fun SaleSavedScreen(
 }
 
 @Composable
-private fun BillRow(
-    label: String,
-    amount: String,
-    emphasized: Boolean = false,
-    highlight: Color = YardColors.Ink,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            label,
-            modifier = Modifier.weight(1f),
-            color = highlight,
-            style = if (emphasized) MaterialTheme.typography.titleLarge else MaterialTheme.typography.bodyLarge,
-            maxLines = 2,
-        )
-        Text(
-            amount,
-            color = highlight,
-            style = if (emphasized) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
-        )
-    }
+private fun BillRow(label: String, amount: String, emphasized: Boolean = false, highlight: Color = YardColors.Ink) {
+    YardAmountRow(label, amount, modifier = Modifier.padding(vertical = 5.dp), emphasized = emphasized, color = highlight)
 }
 
 @Composable
