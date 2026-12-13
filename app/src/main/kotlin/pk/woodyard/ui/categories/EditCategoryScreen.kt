@@ -1,5 +1,7 @@
 package pk.woodyard.ui.categories
 
+import pk.woodyard.ui.forms.digitsOnly
+import pk.woodyard.ui.forms.decimalOnly
 import pk.woodyard.ui.theme.YardSizes
 import pk.woodyard.ui.components.YardScrollBody
 import pk.woodyard.ui.components.YardScreen
@@ -99,7 +101,7 @@ internal fun EditCategoryScreen(
                 YardInputField(
                     label = "Low stock alert",
                     value = values.lowStockThreshold,
-                    onValueChange = { form.update { current -> current.copy(lowStockThreshold = it.digitsAndDecimal()) } },
+                    onValueChange = { form.update { current -> current.copy(lowStockThreshold = it.decimalOnly()) } },
                     modifier = Modifier.weight(1f),
                     keyboardType = KeyboardType.Decimal,
                     textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
@@ -178,9 +180,3 @@ internal fun EditCategoryScreen(
     }
 }
 
-private fun String.digitsOnly(): String = filter(Char::isDigit)
-private fun String.digitsAndDecimal(): String {
-    val filtered = filter { it.isDigit() || it == '.' }
-    val firstDot = filtered.indexOf('.')
-    return if (firstDot < 0) filtered else filtered.take(firstDot + 1) + filtered.drop(firstDot + 1).replace(".", "")
-}
