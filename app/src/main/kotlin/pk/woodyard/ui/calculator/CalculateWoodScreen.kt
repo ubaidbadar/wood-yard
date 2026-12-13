@@ -1,5 +1,8 @@
 package pk.woodyard.ui.calculator
 
+import pk.woodyard.ui.components.YardSegmentedControl
+import pk.woodyard.ui.components.YardScrollBody
+import pk.woodyard.ui.components.YardScreen
 import pk.woodyard.ui.theme.YardType
 import pk.woodyard.ui.components.YardDashedButton
 import pk.woodyard.ui.components.YardStickyFooter
@@ -82,13 +85,8 @@ internal fun CalculateWoodScreen(
     val totalCft = totalSawnVolumeCft(sizes)
     val pieces = totalSawnPieces(sizes)
 
-    Column(
-        modifier = Modifier.fillMaxSize().background(YardColors.Background),
-    ) {
-        Column(
-            modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
-                .padding(horizontal = YardSpacing.Screen),
-        ) {
+    YardScreen {
+        YardScrollBody {
             Spacer(Modifier.height(6.dp))
             YardPageHeader(
                 title = "Calculate wood",
@@ -104,7 +102,7 @@ internal fun CalculateWoodScreen(
                 },
             )
             Spacer(Modifier.height(14.dp))
-            CalculationModeSelector(mode = mode, onSelect = { mode = it })
+            YardSegmentedControl(listOf("Sawn", "Round log", "Weight", "Pieces"), mode) { mode = it }
             Spacer(Modifier.height(14.dp))
 
             if (mode == "Sawn") {
@@ -169,37 +167,6 @@ internal fun CalculateWoodScreen(
                     onClick = { onUseInBill(totalCft) },
                     icon = Icons.Outlined.Check,
                     enabled = mode == "Sawn" && totalCft > 0.0,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun CalculationModeSelector(
-    mode: String,
-    onSelect: (String) -> Unit,
-) {
-    val modes = listOf("Sawn", "Round log", "Weight", "Pieces")
-    Row(
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp))
-            .background(YardColors.SegmentedTrack).padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        modes.forEach { item ->
-            val selected = item == mode
-            Box(
-                modifier = Modifier.weight(1f).clip(RoundedCornerShape(17.dp))
-                    .background(if (selected) YardColors.Surface else Color.Transparent)
-                    .clickable { onSelect(item) }
-                    .padding(vertical = 15.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    item,
-                    color = if (selected) YardColors.Ink else YardColors.Muted,
-                    style = YardType.actionLabel(),
-                    maxLines = 1,
                 )
             }
         }
