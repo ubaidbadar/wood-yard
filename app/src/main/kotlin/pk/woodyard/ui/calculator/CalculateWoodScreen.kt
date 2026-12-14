@@ -198,7 +198,7 @@ fun CalculateWoodScreen(
                     SawnSizeEditor(
                         index = index,
                         initial = initial,
-                        onResult = { result ->
+                        onResult = { result, pieceCount ->
                             while (sizeResults.size <= index) {
                                 sizeResults.add(0f)
                                 sizePieceCounts.add(0)
