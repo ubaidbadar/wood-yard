@@ -176,8 +176,9 @@ private fun YardComponentGalleryPreview() {
                 YardListRow(
                     title = "Malik Furniture House",
                     subtitle = "Last sale 13 Dec",
-                    icon = YardIcon.USER,
-                    iconTone = YardIconTone.NEUTRAL,
+                    leadingContent = {
+                        YardInitialBadge("M", tone = YardIconTone.NEUTRAL)
+                    },
                     trailingContent = {
                         Column(horizontalAlignment = androidx.compose.ui.Alignment.End) {
                             YardAmountText("Rs 25,000")
@@ -209,6 +210,14 @@ private fun YardComponentGalleryPreview() {
                 )
             }
             YardCard {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                ) {
+                    Text("Kikar log · 2 Dec", style = pk.woodyard.ui.theme.YardTypeScale.bodySemibold)
+                    Text("1,630 kg", style = pk.woodyard.ui.theme.YardTypeScale.small, color = YardColors.Muted)
+                }
                 YardProgressBar(
                     segments = listOf(
                         YardProgressSegment(0.37f, YardColors.Primary),
