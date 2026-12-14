@@ -58,6 +58,7 @@ object YardDimensions {
     val listIconCircle = 40.dp
     val field = 56.dp
     val compactField = 48.dp
+    val inputGridSideColumn = 72.dp
     val largeNumberField = 80.dp
     val otpDigit = 64.dp
     val tableCell = 48.dp
