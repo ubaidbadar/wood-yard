@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import pk.woodyard.ui.calculator.CalculateWoodScreen
+import pk.woodyard.domain.formatting.YardFormatters
 import pk.woodyard.ui.categories.CategoriesScreen
 import pk.woodyard.ui.categories.EditCategoryScreen
 import pk.woodyard.ui.entry.AddEntrySheet
@@ -160,6 +161,9 @@ fun WoodYardApp() {
 
                 WoodYardRoute.CALCULATOR -> CalculateWoodScreen(
                     onBack = { routeName = previousRoute.name },
+                    onUseWeightInBill = { kilograms ->
+                        showMessage("Weight calculated: " + YardFormatters.kilograms(kilograms.toLong()) + ". The sale form currently accepts CFT.")
+                    },
                     onUseInBill = { cft ->
                         pendingCft = cft.toPlainString()
                         routeName = WoodYardRoute.NEW_SALE.name
