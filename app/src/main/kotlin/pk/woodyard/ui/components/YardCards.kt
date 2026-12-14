@@ -218,6 +218,35 @@ fun YardIconBadge(
     }
 }
 
+/** 40dp circular initial badge used for customer / supplier list rows. */
+@Composable
+fun YardInitialBadge(
+    initial: String,
+    modifier: Modifier = Modifier,
+    tone: YardIconTone = YardIconTone.NEUTRAL,
+    size: Dp = YardDimensions.listIconCircle,
+) {
+    val backgroundColor = when (tone) {
+        YardIconTone.POSITIVE -> YardColors.PositiveContainer
+        YardIconTone.AMBER -> YardColors.AmberContainer
+        YardIconTone.NEUTRAL -> YardColors.NeutralContainer
+    }
+    val foregroundColor = when (tone) {
+        YardIconTone.POSITIVE -> YardColors.Primary
+        YardIconTone.AMBER -> YardColors.AmberContent
+        YardIconTone.NEUTRAL -> YardColors.Ink
+    }
+    Box(
+        modifier = modifier
+            .size(size)
+            .clip(CircleShape)
+            .background(backgroundColor),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text = initial, style = YardTypeScale.bodySemibold, color = foregroundColor)
+    }
+}
+
 /** Reusable row pattern used inside list cards. */
 @Composable
 fun YardListRow(
@@ -226,6 +255,7 @@ fun YardListRow(
     subtitle: String? = null,
     icon: YardIcon? = null,
     iconTone: YardIconTone = YardIconTone.POSITIVE,
+    leadingContent: (@Composable () -> Unit)? = null,
     onClick: (() -> Unit)? = null,
     trailingContent: @Composable RowScope.() -> Unit = {},
 ) {
@@ -236,8 +266,9 @@ fun YardListRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
     ) {
-        if (icon != null) {
-            YardIconBadge(icon = icon, tone = iconTone)
+        when {
+            leadingContent != null -> leadingContent()
+            icon != null -> YardIconBadge(icon = icon, tone = iconTone)
         }
         Column(
             modifier = Modifier.weight(1f),
@@ -348,7 +379,7 @@ fun YardProgressLegendRow(
         Text(
             text = label,
             modifier = Modifier.weight(1f),
-            style = YardTypeScale.small,
+            style = YardTypeScale.body,
             color = YardColors.Ink,
         )
         Text(text = value, style = YardTypeScale.bodySemibold, color = YardColors.Ink)
