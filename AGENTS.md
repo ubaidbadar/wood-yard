@@ -33,6 +33,11 @@ The supplied [Lakri design system](docs/design-system.md) is the single source o
 - Use `YardFormatters` for money, weight, date and time display.
 - Use `WoodYardIcon` and the 41 supplied VectorDrawable resources; do not use emoji, PNG icon replacements or a second icon library.
 - Keep standalone icon accessibility labels; pass null only for decorative icons or icons duplicated by adjacent text.
+- Reuse the canonical controls in `ui/components`: `YardPrimaryButton`, `YardSecondaryButton`, `YardIconButton`, `YardFloatingActionButton`, `YardInputField`, `YardChip`, `YardSegmentedControl` and `YardAvatar`.
+- Reuse `YardCard`, `YardHeroCard`, `YardMetricTile`, `YardListRow`, `YardStatusPill`, `YardProgressBar`, `YardNotice`, `YardSuccessToast` and `YardEmptyState` for card, list and feedback patterns.
+- Reuse `YardHomeHeader`, `YardBackHeader`, `YardPageHeader`, `YardBottomNavigation`, `YardScreenContent` and `YardBottomActionBar` for navigation and page layout.
+- Do not use raw Material 3 controls directly in feature screens when a matching Yard component exists. Extend the canonical component rather than creating screen-specific copies.
+- Keep form values controlled by the feature owner; shared fields own focus/visual state only.
 
 ## Product boundaries
 
