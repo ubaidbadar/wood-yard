@@ -72,8 +72,8 @@ fun CalculateWoodScreen(
     var selectedModeIndex by rememberSaveable { mutableIntStateOf(0) }
     val mode = MeasureMode.entries[selectedModeIndex]
     val sizeCount = rememberSaveable { mutableIntStateOf(initialSawnSizes.size.coerceAtLeast(1)) }
-    val sizeResults = remember { mutableStateListOf<Float>().apply {
-        repeat(initialSawnSizes.size.coerceAtLeast(1)) { add(0f) }
+    val sizeResults = remember { mutableStateListOf<Double>().apply {
+        repeat(initialSawnSizes.size.coerceAtLeast(1)) { add(0.0) }
     } }
     val sizePieceCounts = remember { mutableStateListOf<Int>().apply {
         repeat(initialSawnSizes.size.coerceAtLeast(1)) { add(0) }
@@ -200,10 +200,10 @@ fun CalculateWoodScreen(
                         initial = initial,
                         onResult = { result, pieceCount ->
                             while (sizeResults.size <= index) {
-                                sizeResults.add(0f)
+                                sizeResults.add(0.0)
                                 sizePieceCounts.add(0)
                             }
-                            sizeResults[index] = result.toFloat()
+                            sizeResults[index] = result
                             sizePieceCounts[index] = pieceCount
                         },
                     )
