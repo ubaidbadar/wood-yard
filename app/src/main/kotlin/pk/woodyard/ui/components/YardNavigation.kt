@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -58,10 +59,13 @@ fun YardBottomNavigation(
     onCreate: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val fontScale = LocalDensity.current.fontScale
+    val itemHeight = maxOf(YardDimensions.navigationItemHeight, YardDimensions.navigationItemHeight * fontScale)
+    val barHeight = maxOf(YardDimensions.bottomTabBar, itemHeight + YardDimensions.bottomNavigationInset)
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(YardDimensions.bottomTabBar)
+            .height(barHeight)
             .background(YardColors.Surface)
             .drawBehind {
                 drawLine(
@@ -75,14 +79,14 @@ fun YardBottomNavigation(
         horizontalArrangement = Arrangement.SpaceAround,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        YardNavigationItem(YardTab.HOME, selected == YardTab.HOME, onSelected)
-        YardNavigationItem(YardTab.STOCK, selected == YardTab.STOCK, onSelected)
+        YardNavigationItem(YardTab.HOME, selected == YardTab.HOME, onSelected, itemHeight)
+        YardNavigationItem(YardTab.STOCK, selected == YardTab.STOCK, onSelected, itemHeight)
         YardFloatingActionButton(
             onClick = onCreate,
             modifier = Modifier.offset(y = (-28).dp),
         )
-        YardNavigationItem(YardTab.LEDGER, selected == YardTab.LEDGER, onSelected)
-        YardNavigationItem(YardTab.MORE, selected == YardTab.MORE, onSelected)
+        YardNavigationItem(YardTab.LEDGER, selected == YardTab.LEDGER, onSelected, itemHeight)
+        YardNavigationItem(YardTab.MORE, selected == YardTab.MORE, onSelected, itemHeight)
     }
 }
 
@@ -91,11 +95,12 @@ private fun RowScope.YardNavigationItem(
     tab: YardTab,
     selected: Boolean,
     onSelected: (YardTab) -> Unit,
+    itemHeight: androidx.compose.ui.unit.Dp,
 ) {
     Column(
         modifier = Modifier
             .width(YardDimensions.navigationItemWidth)
-            .height(YardDimensions.navigationItemHeight)
+            .height(itemHeight)
             .clickable { onSelected(tab) },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(
@@ -127,10 +132,11 @@ fun YardBackHeader(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val headerHeight = maxOf(YardDimensions.header, YardDimensions.header * LocalDensity.current.fontScale)
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(YardDimensions.header),
+            .height(headerHeight),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
     ) {
@@ -151,10 +157,11 @@ fun YardPageHeader(
     modifier: Modifier = Modifier,
     trailingContent: @Composable RowScope.() -> Unit = {},
 ) {
+    val headerHeight = maxOf(YardDimensions.header, YardDimensions.header * LocalDensity.current.fontScale)
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(YardDimensions.header),
+            .height(headerHeight),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
     ) {
@@ -176,10 +183,11 @@ fun YardHomeHeader(
     onNotifications: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val headerHeight = maxOf(YardDimensions.header, YardDimensions.header * LocalDensity.current.fontScale)
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(YardDimensions.header),
+            .height(headerHeight),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(YardSpacing.sm),
     ) {
