@@ -7,7 +7,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -189,9 +188,10 @@ fun EditCategoryScreen(
                 )
             },
             confirmButton = {
-                TextButton(onClick = { showRateHistory = false }) {
-                    Text("Done")
-                }
+                YardSecondaryButton(
+                    text = "Done",
+                    onClick = { showRateHistory = false },
+                )
             },
         )
     }
