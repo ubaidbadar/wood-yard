@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.weight
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -67,7 +66,7 @@ fun HomeScreen(
     ) {
         pk.woodyard.ui.components.YardHomeHeader(
             dateText = YardFormatters.date(Date()),
-            title = "Your Wood Yard",
+            title = "Today",
             onNotifications = onNotifications,
         )
 
