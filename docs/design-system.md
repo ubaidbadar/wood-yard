@@ -42,6 +42,7 @@ This document is the implementation contract for the supplied HTML references: `
 | Warning text | `#7A4300` | Warning content |
 | Amber surface | `#FBE8C8` | Amber category tag |
 | Neutral surface | `#ECE8DE` | Neutral category tag and disabled field |
+| Progress amber | `#E8A93B` | Estimated quantity in progress bar and brand mark |
 | Progress remainder | `#DAD5C8` | Progress bar remainder |
 | Hero supporting text | `#C4D8CB` | Text on dark hero card |
 | Destructive surface | `#FADCD5` | Destructive state |
