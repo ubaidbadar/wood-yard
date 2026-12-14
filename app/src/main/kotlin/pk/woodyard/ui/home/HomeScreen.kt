@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.weight
 import androidx.compose.ui.draw.clip
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.padding
@@ -201,6 +202,7 @@ private fun HeroMetric(
             style = YardTypeScale.bodySemibold,
             color = YardColors.Surface,
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }
