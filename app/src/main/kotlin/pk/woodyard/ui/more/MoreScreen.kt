@@ -139,7 +139,7 @@ private fun BusinessProfileCard() {
                     color = YardColors.Ink,
                 )
                 Text(
-                    text = "Business profile not set up",
+                    text = "Business details not connected yet",
                     style = YardTypeScale.small,
                     color = YardColors.Muted,
                 )

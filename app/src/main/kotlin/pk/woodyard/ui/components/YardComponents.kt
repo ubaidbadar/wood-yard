@@ -142,6 +142,7 @@ fun YardActionTile(
     Card(
         modifier = modifier
             .heightIn(min = YardDimensions.actionTileMinHeight)
+            .clip(YardShapes.card)
             .clickable(onClick = onClick),
         shape = YardShapes.card,
         colors = CardDefaults.cardColors(containerColor = YardColors.Surface),
@@ -184,6 +185,7 @@ fun YardEntryOptionCard(
     Card(
         modifier = modifier
             .heightIn(min = YardDimensions.entryOptionMinHeight)
+            .clip(YardShapes.card)
             .clickable(onClick = onClick),
         shape = YardShapes.card,
         colors = CardDefaults.cardColors(containerColor = containerColor),
