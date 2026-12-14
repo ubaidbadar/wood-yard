@@ -47,7 +47,12 @@ private fun YardComponentGalleryPreview() {
             )
             YardBackHeader(title = "Buy wood", onBack = {})
             YardPageHeader(title = "Stock") {
-                YardChip(text = "Log cutting", selected = true, onClick = {})
+                YardChip(
+                    text = "Log cutting",
+                    selected = true,
+                    onClick = {},
+                    leadingIcon = YardIcon.FILTER,
+                )
             }
 
             YardPrimaryButton(
