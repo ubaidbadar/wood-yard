@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,7 +29,15 @@ import pk.woodyard.ui.theme.YardColors
 @Composable
 private fun YardComponentGalleryPreview() {
     WoodYardTheme {
-        var supplier by remember { mutableStateOf("Chaudhry Timber Mart") }
+        val supplier = rememberTextFieldState("Chaudhry Timber Mart")
+        val errorWeight = rememberTextFieldState("0")
+        val customer = rememberTextFieldState("Malik Furniture House")
+        val munn = rememberTextFieldState("40")
+        val date = rememberTextFieldState("Today, 13 Dec")
+        val rate = rememberTextFieldState("1,850")
+        val woodType = rememberTextFieldState("Kikar")
+        val gridMunn = rememberTextFieldState("40")
+        val gridKg = rememberTextFieldState("30")
         var selectedUnit by remember { mutableIntStateOf(0) }
         var selectedChip by remember { mutableStateOf("Kikar") }
         var selectedAvatar by remember { mutableStateOf("Imran") }
@@ -75,48 +84,41 @@ private fun YardComponentGalleryPreview() {
 
             YardInputField(
                 label = "Supplier",
-                value = supplier,
-                onValueChange = { supplier = it },
+                state = supplier,
             )
             YardInputField(
                 label = "Kg",
-                value = "0",
-                onValueChange = {},
+                state = errorWeight,
                 isError = true,
                 supportingText = "Enter a weight above 0",
             )
             YardInputField(
                 label = "Customer",
-                value = "Malik Furniture House",
-                onValueChange = {},
+                state = customer,
                 enabled = false,
             )
             YardInputField(
                 label = "Munn",
-                value = "40",
-                onValueChange = {},
+                state = munn,
                 largeNumber = true,
                 readOnly = true,
             )
             YardInputField(
                 label = "Date",
-                value = "Today, 13 Dec",
-                onValueChange = {},
+                state = date,
                 readOnly = true,
                 trailingIcon = YardIcon.CHEVRON,
             )
             YardInputField(
                 label = "Rate per munn (Rs)",
-                value = "1,850",
-                onValueChange = {},
+                state = rate,
                 compact = true,
             )
             YardInputGrid(
                 first = {
                     YardInputField(
                         label = "Wood type",
-                        value = "Kikar",
-                        onValueChange = {},
+                        state = woodType,
                         compact = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -124,8 +126,7 @@ private fun YardComponentGalleryPreview() {
                 second = {
                     YardInputField(
                         label = "Munn",
-                        value = "40",
-                        onValueChange = {},
+                        state = gridMunn,
                         compact = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -133,8 +134,7 @@ private fun YardComponentGalleryPreview() {
                 third = {
                     YardInputField(
                         label = "Kg",
-                        value = "30",
-                        onValueChange = {},
+                        state = gridKg,
                         compact = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
