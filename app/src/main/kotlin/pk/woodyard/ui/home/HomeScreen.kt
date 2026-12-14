@@ -32,6 +32,7 @@ import pk.woodyard.ui.components.YardMetricCard
 import pk.woodyard.ui.components.YardSurfaceCard
 import pk.woodyard.ui.icons.YardIcon
 import pk.woodyard.ui.theme.YardColors
+import pk.woodyard.ui.theme.YardDimensions
 import pk.woodyard.ui.theme.YardShapes
 import pk.woodyard.ui.theme.YardSpacing
 import pk.woodyard.ui.theme.YardTypeScale
@@ -53,8 +54,8 @@ fun HomeScreen(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp)
-            .padding(top = YardSpacing.sm, bottom = YardSpacing.lg),
+            .padding(horizontal = YardDimensions.pageHorizontalInset)
+            .padding(top = YardSpacing.lg, bottom = YardSpacing.lg),
         verticalArrangement = Arrangement.spacedBy(YardSpacing.sm),
     ) {
         Row(
@@ -72,7 +73,7 @@ fun HomeScreen(
                     painter = painterResource(R.drawable.ic_launcher),
                     contentDescription = "Wood Yard logo",
                     modifier = Modifier
-                        .size(44.dp)
+                        .size(YardDimensions.header)
                         .clip(YardShapes.control),
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
@@ -190,7 +191,7 @@ private fun ProfitSummaryCard() {
                         )
                     }
                 }
-                .padding(20.dp),
+                .padding(YardSpacing.md),
             verticalArrangement = Arrangement.spacedBy(YardSpacing.sm),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xxs)) {
@@ -256,7 +257,6 @@ private fun CustomerBalancesNotice() {
                 icon = YardIcon.ALERT,
                 containerColor = YardColors.Surface,
                 contentColor = YardColors.Muted,
-                size = 32.dp,
             )
             Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xxs)) {
                 Text(

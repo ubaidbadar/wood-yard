@@ -28,7 +28,9 @@ import pk.woodyard.ui.components.YardSettingsRow
 import pk.woodyard.ui.components.YardSurfaceCard
 import pk.woodyard.ui.icons.YardIcon
 import pk.woodyard.ui.theme.YardColors
+import pk.woodyard.ui.theme.YardDimensions
 import pk.woodyard.ui.theme.YardShapes
+import pk.woodyard.ui.theme.YardShadows
 import pk.woodyard.ui.theme.YardSpacing
 import pk.woodyard.ui.theme.YardTypeScale
 
@@ -86,8 +88,8 @@ fun MoreScreen(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp)
-            .padding(top = YardSpacing.sm, bottom = YardSpacing.lg),
+            .padding(horizontal = YardDimensions.pageHorizontalInset)
+            .padding(top = YardSpacing.lg, bottom = YardSpacing.lg),
         verticalArrangement = Arrangement.spacedBy(YardSpacing.sm),
     ) {
         Text(
@@ -128,7 +130,7 @@ private fun BusinessProfileCard() {
                 painter = painterResource(R.drawable.ic_launcher),
                 contentDescription = "Wood Yard logo",
                 modifier = Modifier
-                    .size(40.dp)
+                    .size(YardDimensions.listIconCircle)
                     .clip(YardShapes.control),
             )
             Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xxs)) {
@@ -154,7 +156,7 @@ private fun LanguageSelector(onUrduClick: () -> Unit) {
             .fillMaxWidth()
             .clip(YardShapes.control)
             .background(YardColors.SegmentedTrack)
-            .padding(4.dp),
+            .padding(YardSpacing.xxs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Surface(
@@ -163,7 +165,7 @@ private fun LanguageSelector(onUrduClick: () -> Unit) {
                 .clip(YardShapes.segment),
             shape = YardShapes.segment,
             color = YardColors.Surface,
-            shadowElevation = 1.dp,
+            shadowElevation = YardShadows.segmentedKnobElevation,
         ) {
             Box(
                 modifier = Modifier.padding(vertical = YardSpacing.sm),

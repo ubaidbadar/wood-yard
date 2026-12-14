@@ -46,6 +46,7 @@ object YardSpacing {
 
 object YardDimensions {
     val minimumTouchTarget = 44.dp
+    val interactiveTarget = 48.dp
     val chip = 44.dp
     val iconButton = 44.dp
     val header = 44.dp
@@ -55,6 +56,13 @@ object YardDimensions {
     val otpDigit = 64.dp
     val tableCell = 48.dp
     val button = 56.dp
+    val actionTileMinHeight = 104.dp
+    val entryOptionMinHeight = 136.dp
+    val settingsRowMinHeight = 64.dp
+    val bottomTabContentHeight = 60.dp
+    val bottomNavActionSlot = 64.dp
+    val entryIcon = 48.dp
+    val contentMaxWidth = 520.dp
     val segmentedControl = 52.dp
     val avatar = 56.dp
     val bottomTabBar = 84.dp

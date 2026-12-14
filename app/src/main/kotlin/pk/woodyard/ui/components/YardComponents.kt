@@ -110,7 +110,7 @@ fun YardIconButton(
 ) {
     IconButton(
         onClick = onClick,
-        modifier = modifier.size(48.dp),
+        modifier = modifier.size(YardDimensions.interactiveTarget),
     ) {
         Box(
             modifier = Modifier
@@ -141,7 +141,7 @@ fun YardActionTile(
 ) {
     Card(
         modifier = modifier
-            .heightIn(min = 104.dp)
+            .heightIn(min = YardDimensions.actionTileMinHeight)
             .clickable(onClick = onClick),
         shape = YardShapes.card,
         colors = CardDefaults.cardColors(containerColor = YardColors.Surface),
@@ -183,7 +183,7 @@ fun YardEntryOptionCard(
 ) {
     Card(
         modifier = modifier
-            .heightIn(min = 136.dp)
+            .heightIn(min = YardDimensions.entryOptionMinHeight)
             .clickable(onClick = onClick),
         shape = YardShapes.card,
         colors = CardDefaults.cardColors(containerColor = containerColor),
@@ -198,7 +198,7 @@ fun YardEntryOptionCard(
         ) {
             Box(
                 modifier = Modifier
-                    .size(48.dp)
+                    .size(YardDimensions.entryIcon)
                     .clip(YardShapes.control)
                     .background(YardColors.Surface),
                 contentAlignment = Alignment.Center,
@@ -249,7 +249,7 @@ fun YardSettingsRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 64.dp)
+            .heightIn(min = YardDimensions.settingsRowMinHeight)
             .clip(YardShapes.control)
             .clickable(onClick = onClick)
             .padding(vertical = YardSpacing.xs),
@@ -295,7 +295,7 @@ fun YardEmptyState(
             icon = icon,
             containerColor = YardColors.NeutralContainer,
             contentColor = YardColors.Muted,
-            size = 48.dp,
+            size = YardDimensions.entryIcon,
         )
         Text(text = title, style = YardTypeScale.bodyMedium, color = YardColors.Ink)
         Text(
@@ -324,7 +324,7 @@ fun YardBottomNavigation(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(60.dp)
+                .height(YardDimensions.bottomTabContentHeight)
                 .padding(horizontal = YardSpacing.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -344,7 +344,7 @@ fun YardBottomNavigation(
             )
             Box(
                 modifier = Modifier
-                    .width(64.dp)
+                    .width(YardDimensions.bottomNavActionSlot)
                     .fillMaxHeight(),
                 contentAlignment = Alignment.Center,
             ) {
@@ -352,7 +352,7 @@ fun YardBottomNavigation(
                     onClick = onAddSelected,
                     modifier = Modifier
                         .offset(y = (-8).dp)
-                        .size(56.dp)
+                        .size(YardDimensions.button)
                         .border(4.dp, YardColors.Surface, CircleShape),
                     shape = CircleShape,
                     containerColor = YardColors.Primary,

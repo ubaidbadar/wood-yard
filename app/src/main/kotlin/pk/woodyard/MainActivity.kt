@@ -42,6 +42,7 @@ import pk.woodyard.ui.icons.YardIcon
 import pk.woodyard.ui.more.MoreScreen
 import pk.woodyard.ui.more.MoreSection
 import pk.woodyard.ui.theme.YardColors
+import pk.woodyard.ui.theme.YardDimensions
 import pk.woodyard.ui.theme.YardShapes
 import pk.woodyard.ui.theme.YardSpacing
 import pk.woodyard.ui.theme.YardTypeScale
@@ -153,7 +154,7 @@ private fun WoodYardApp() {
                         )
                     },
                     modifier = Modifier
-                        .widthIn(max = 520.dp)
+                        .widthIn(max = YardDimensions.contentMaxWidth)
                         .fillMaxSize(),
                 )
 
