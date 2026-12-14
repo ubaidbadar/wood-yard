@@ -23,6 +23,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import pk.woodyard.ui.icons.YardIcon
+import pk.woodyard.ui.icons.YardIconSize
+import pk.woodyard.ui.icons.WoodYardIcon
 import pk.woodyard.ui.theme.YardColors
 import pk.woodyard.ui.theme.YardDimensions
 import pk.woodyard.ui.theme.YardRadii
@@ -39,6 +42,7 @@ fun YardChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    leadingIcon: YardIcon? = null,
 ) {
     Surface(
         onClick = onClick,
@@ -57,10 +61,19 @@ fun YardChip(
         ),
         shadowElevation = 0.dp,
     ) {
-        Box(
+        Row(
             modifier = Modifier.padding(horizontal = YardSpacing.sm),
-            contentAlignment = Alignment.Center,
+            horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
+            if (leadingIcon != null) {
+                WoodYardIcon(
+                    icon = leadingIcon,
+                    contentDescription = null,
+                    size = YardIconSize.CHIP,
+                    tint = if (selected && enabled) YardColors.Surface else YardColors.Ink,
+                )
+            }
             Text(
                 text = text,
                 style = YardTypeScale.smallMedium,
