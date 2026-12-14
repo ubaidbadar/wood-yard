@@ -4,7 +4,12 @@ Kotlin and Jetpack Compose Android foundation for the Wood Yard business-managem
 
 ## Current state
 
-The repository has been reset to a clean scaffold. Previous feature screens, prototype data, business calculations and feature-specific tests were removed so the product can be rebuilt deliberately. The app currently launches a themed empty Compose surface; purchasing, stock, sales and accounting workflows are not implemented.
+The app now includes the Home dashboard and More hub, built on the clean Lakri foundation. These are presentation and navigation foundations only: no business API, database, authentication, transaction persistence, invoice delivery or staff-management backend is connected.
+
+- Dashboard values remain unavailable until a real business data source is connected; no demo totals or sample transactions are shown.
+- More menu items clearly indicate that their workflows are not connected yet; no settings are falsely reported as saved.
+- Stock and Ledger navigation destinations remain disabled until those screens are implemented.
+- The central add button opens the planned entry choices, with clear messaging that no record is created yet.
 
 ## Preserved foundation
 
@@ -30,10 +35,10 @@ The supplied Lakri design-system HTML is the source of truth. See [docs/design-s
 - `app/src/main/kotlin/pk/woodyard`: Android entry point and product packages.
 - `ui/theme`: centralized design tokens, Inter typography and app theme.
 - `ui/icons`: typed vector icon registry and Compose wrapper.
-- `domain/formatting`: shared display formatters.
-- `ui/home`, `ui/entry`, `ui/sale`, `ui/calculator`, `ui/woodin`, `ui/stock`, `ui/categories`: reserved feature packages.
-- `ui/components`, `ui/forms`, `ui/model`: reserved shared UI infrastructure packages.
-- `app/src/test`: unit tests for shared design tokens and formatting rules.
+- `ui/components/YardComponents.kt`: shared cards, action tiles, settings rows, empty states and bottom navigation.
+- `ui/home/HomeScreen.kt`: Home dashboard.
+- `ui/more/MoreScreen.kt`: More/settings hub.
+- `domain/formatting/YardFormatters.kt`: shared display formatters.
 
 ## Build and verify
 

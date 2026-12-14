@@ -73,6 +73,7 @@ Only these shared spacing steps are allowed for routine gaps, padding and margin
 | Component | Dimension |
 |---|---:|
 | Minimum touch target | 44 dp |
+| Interactive control target | 48 dp |
 | Chip, icon button, header | 44 dp |
 | List icon circle | 40 dp |
 | Standard field | 56 dp |
@@ -83,6 +84,13 @@ Only these shared spacing steps are allowed for routine gaps, padding and margin
 | Segmented control | 52 dp |
 | Avatar | 56 dp |
 | Bottom tab bar | 84 dp |
+| Bottom tab content (excluding system inset) | 60 dp |
+| Bottom navigation action slot | 64 dp |
+| Action tile minimum height | 104 dp |
+| Entry option minimum height | 136 dp |
+| Settings row minimum height | 64 dp |
+| Entry / empty-state icon container | 48 dp |
+| Responsive content maximum | 520 dp |
 | Page horizontal inset | 16 dp |
 | Page top space | 52 dp |
 
@@ -94,7 +102,7 @@ Only these shared spacing steps are allowed for routine gaps, padding and margin
 | Raised action | `0 8px 20px rgba(20,68,46,0.35)` |
 | Segmented selected knob | `0 1px 3px rgba(20,32,26,0.15)` |
 
-The equivalent Compose shadow colors and elevations are centralized in `YardShadows`.
+The equivalent Compose shadow colors and elevations are centralized in `YardShadows`. Responsive screens use a shared 520 dp content maximum and the page inset token.
 
 ## Writing and number formatting
 

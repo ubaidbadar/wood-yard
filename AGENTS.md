@@ -4,22 +4,26 @@ Read the complete `.agent/skills/kotlin-android-excellence/SKILL.md` before Andr
 
 ## Current repository state
 
-- Single-module Kotlin / Jetpack Compose Android scaffold in `:app`.
+- Single-module Kotlin / Jetpack Compose Android app in `:app`.
 - Application namespace and package: `pk.woodyard`.
-- Previous feature screens, prototype data, business calculations and feature tests were intentionally removed.
-- The app currently launches a themed empty Compose surface. Do not assume business workflows are implemented.
+- Home and More screens are implemented using the supplied Lakri design system, with shared cards, action tiles, settings rows and bottom navigation.
+- The dashboard and settings are UI foundations only. No business API, database, persistence, authentication, transaction history, or saved business profile is connected.
+- Unavailable totals are shown as em dashes and activity lists use honest empty states. Do not add sample records or local-only success states that look persisted.
 
 ## Project structure
 
-- `MainActivity.kt`: minimal Android entry point.
+- `MainActivity.kt`: minimal Android entry point and app-level Home / More navigation.
 - `ui/theme`: canonical design tokens, typography and Material 3 theme.
 - `ui/icons`: typed vector icon registry and Compose wrapper.
+- `ui/components/YardComponents.kt`: shared cards, icon badges/buttons, action tiles, settings rows, empty states and bottom navigation.
+- `ui/home/HomeScreen.kt`: dashboard UI.
+- `ui/more/MoreScreen.kt`: business settings and utilities hub.
 - `app/src/main/res/drawable/ic_*.xml`: supplied native VectorDrawable assets.
 - `app/src/main/res/font/inter_variable.ttf`: bundled Inter variable font.
 - `app/src/main/assets/fonts/Inter-OFL.txt`: bundled Inter SIL Open Font License.
 - `domain/formatting`: shared presentation formatters for money, wood weight, date and time.
-- Reserved feature packages: `ui/home`, `ui/entry`, `ui/sale`, `ui/calculator`, `ui/woodin`, `ui/stock` and `ui/categories`.
-- Reserved shared packages: `ui/components`, `ui/forms` and `ui/model`.
+- Reserved feature packages: `ui/entry`, `ui/sale`, `ui/calculator`, `ui/woodin`, `ui/stock` and `ui/categories`.
+- Reserved shared packages: `ui/forms` and `ui/model`.
 - Preserve the original Gradle setup, CI/CD workflows, Android configuration and `.agent/skills` unless a task explicitly requires changing them.
 
 ## Mandatory visual system
