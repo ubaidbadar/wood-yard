@@ -9,7 +9,7 @@
         android:fillColor="#00000000"
         android:strokeColor="#E8A93B"
         android:strokeWidth="2"
-        android:pathData="M18,8m-10,0a10,10 0,1 0,20 0a10,10 0,1 0,-20 0" />
+        android:pathData="M18,18m-10,0a10,10 0,1 0,20 0a10,10 0,1 0,-20 0" />
     <path
         android:fillColor="#00000000"
         android:strokeColor="#FFFFFF"
