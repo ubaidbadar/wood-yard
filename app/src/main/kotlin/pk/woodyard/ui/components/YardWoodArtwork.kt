@@ -20,6 +20,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import pk.woodyard.ui.icons.YardIcon
 import pk.woodyard.ui.icons.YardIconSize
@@ -64,7 +66,12 @@ fun YardWoodArtwork(
     Canvas(
         modifier = modifier
             .clip(RoundedCornerShape(YardRadii.control))
-            .background(palette.base),
+            .background(palette.base)
+            .semantics(mergeDescendants = true) {
+                if (contentDescription != null) {
+                    this.contentDescription = contentDescription
+                }
+            },
     ) {
         drawRect(palette.base)
         if (type == YardWoodArtworkType.SAWDUST) {
