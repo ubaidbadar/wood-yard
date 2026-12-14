@@ -1,0 +1,61 @@
+package pk.woodyard.ui.theme
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+
+private val YardLightColorScheme = lightColorScheme(
+    primary = YardColors.Primary,
+    onPrimary = YardColors.Surface,
+    primaryContainer = YardColors.PositiveContainer,
+    onPrimaryContainer = YardColors.PositiveContent,
+    secondary = YardColors.Muted,
+    onSecondary = YardColors.Surface,
+    secondaryContainer = YardColors.NeutralContainer,
+    onSecondaryContainer = YardColors.NeutralContent,
+    tertiary = YardColors.WarningContent,
+    onTertiary = YardColors.Surface,
+    tertiaryContainer = YardColors.AmberContainer,
+    onTertiaryContainer = YardColors.AmberContent,
+    background = YardColors.Background,
+    onBackground = YardColors.Ink,
+    surface = YardColors.Surface,
+    onSurface = YardColors.Ink,
+    surfaceVariant = YardColors.NeutralContainer,
+    onSurfaceVariant = YardColors.Muted,
+    surfaceTint = YardColors.Primary,
+    inverseSurface = YardColors.Ink,
+    inverseOnSurface = YardColors.Background,
+    inversePrimary = YardColors.PositiveContainer,
+    error = YardColors.DestructiveContent,
+    onError = YardColors.Surface,
+    errorContainer = YardColors.DestructiveContainer,
+    onErrorContainer = YardColors.DestructiveContent,
+    outline = YardColors.FieldBorder,
+    outlineVariant = YardColors.CardBorder,
+    scrim = Color(0x52000000),
+)
+
+private val YardMaterialShapes = Shapes(
+    extraSmall = YardShapes.tag,
+    small = YardShapes.segment,
+    medium = YardShapes.control,
+    large = YardShapes.card,
+    extraLarge = YardShapes.hero,
+)
+
+/**
+ * Wood Yard uses the supplied light Lakri design system.
+ * Dynamic color and an invented dark palette are intentionally not enabled.
+ */
+@Composable
+fun WoodYardTheme(content: @Composable () -> Unit) {
+    MaterialTheme(
+        colorScheme = YardLightColorScheme,
+        typography = YardTypography,
+        shapes = YardMaterialShapes,
+        content = content,
+    )
+}

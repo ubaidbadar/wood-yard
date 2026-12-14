@@ -4,43 +4,47 @@ Read the complete `.agent/skills/kotlin-android-excellence/SKILL.md` before Andr
 
 ## Current repository state
 
-- This is a single-module Kotlin/Jetpack Compose Android scaffold in `:app`.
-- The application namespace and package are `pk.woodyard`.
-- Feature screens, custom Compose theme implementation, prototype data, business calculations and feature tests have intentionally been removed. Do not assume product workflows are implemented.
-- Keep the current scaffold buildable while adding features incrementally.
+- Single-module Kotlin / Jetpack Compose Android scaffold in `:app`.
+- Application namespace and package: `pk.woodyard`.
+- Previous feature screens, prototype data, business calculations and feature tests were intentionally removed.
+- The app currently launches a themed empty Compose surface. Do not assume business workflows are implemented.
 
 ## Project structure
 
-- `MainActivity.kt` is the minimal Android entry point.
-- `ui/icons` contains the typed icon registry and Compose wrapper.
-- `app/src/main/res/drawable/ic_*.xml` contains the supplied native vector icon assets.
-- `ui/theme` is reserved for the future shared Compose theme; design tokens are documented in `docs/design-system.md`.
+- `MainActivity.kt`: minimal Android entry point.
+- `ui/theme`: canonical design tokens, typography and Material 3 theme.
+- `ui/icons`: typed vector icon registry and Compose wrapper.
+- `app/src/main/res/drawable/ic_*.xml`: supplied native VectorDrawable assets.
+- `app/src/main/res/font/inter_variable.ttf`: bundled Inter variable font.
+- `domain/formatting`: shared presentation formatters for money, wood weight, date and time.
 - Reserved feature packages: `ui/home`, `ui/entry`, `ui/sale`, `ui/calculator`, `ui/woodin`, `ui/stock` and `ui/categories`.
 - Reserved shared packages: `ui/components`, `ui/forms` and `ui/model`.
-- `domain` is reserved for pure Kotlin business rules.
-- `app/src/test` mirrors the source package structure for future tests.
-- Preserve the original Gradle setup, CI/CD workflows, documentation and `.agent/skills` unless a task explicitly requires changing them.
+- Preserve the original Gradle setup, CI/CD workflows, Android configuration and `.agent/skills` unless a task explicitly requires changing them.
 
-## Icon contract
+## Mandatory visual system
 
-- Use the 41 supplied VectorDrawable assets and the `WoodYardIcon` Compose wrapper; do not introduce emoji, raster replacements, Material icon substitutes or duplicate path definitions.
-- Keep the 24 × 24 viewport, 1.75 px stroke, round caps/joins and transparent fill consistent with the source sheet.
-- Use `YardIconSize` tokens (16, 18, 20, 24 or 28 dp) instead of arbitrary repeated sizes.
-- The wrapper inherits `LocalContentColor` by default. Keep icon color aligned with surrounding text unless a semantic color is intentional.
-- Standalone icons need a meaningful content description. Pass null only for decorative icons or when adjacent text already provides the same accessible name.
+The supplied [Lakri design system](docs/design-system.md) is the single source of truth. Do not approximate it with default Material 3 styling.
+
+- Use the bundled Inter family and `YardTypography`; no additional font families.
+- Use `YardColors`, `YardSpacing`, `YardDimensions`, `YardRadii`, `YardShapes` and `YardShadows`; do not hard-code colors or routine dimensions in screens.
+- Keep tabular figures for numeric values.
+- The reference defines a light palette only. Do not add dynamic colors or invent a dark theme.
+- Use `YardFormatters` for money, weight, date and time display.
+- Use `WoodYardIcon` and the 41 supplied VectorDrawable resources; do not use emoji, PNG icon replacements or a second icon library.
+- Keep standalone icon accessibility labels; pass null only for decorative icons or icons duplicated by adjacent text.
 
 ## Product boundaries
 
 - Do not copy Qist authentication, device-locker behavior, backend URLs, Firebase configuration, credentials or product logic into Wood Yard.
-- Do not add a fake API/query layer. Introduce repositories, persistence and shared query/mutation infrastructure only when real data contracts and operations are defined.
-- Never claim purchases, sales, payments, stock, invoices or category changes are saved until a real data source and persistence contract are implemented.
-- Photo upload, QR verification, WhatsApp delivery, printing, cutting and stock adjustment must remain unimplemented until their requirements and integrations are defined.
+- Do not add fake APIs, sample records or local-only success states that look persisted.
+- Do not claim purchases, sales, payments, stock, invoices or category changes are saved until a real data source and persistence contract are implemented.
+- Photo upload, QR verification, WhatsApp delivery, printing, cutting and stock adjustment remain unimplemented until their requirements and integrations are defined.
 
 ## Engineering expectations
 
 - Follow the complete Kotlin Android excellence skill.
-- Reuse documented design tokens and introduce centralized components as real features are added; avoid screen-specific duplicates.
+- Reuse the design system and existing components before creating new variants.
 - Keep mutable state ownership clear and business rules in pure Kotlin where practical.
 - Avoid deprecated APIs, speculative dependencies and unnecessary abstractions.
-- Verify build, lint, unit tests and relevant device behavior; report checks accurately.
+- Verify build, unit tests, lint and relevant device behavior; report checks accurately.
 - Never commit signing keys, service-account JSON, credentials or secrets.
