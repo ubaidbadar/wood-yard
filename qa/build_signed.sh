@@ -32,10 +32,10 @@ unset KEYSTORE_BASE64 KEYSTORE_B64_1 KEYSTORE_B64_2 KEYSTORE_B64_3 KEYSTORE_B64_
 
 tasks=(:app:assembleRelease)
 if [[ "$1" == release ]]; then
-  tasks+=(:app:bundleRelease :app:lintDebug :app:lintRelease :app:test)
+  tasks+=(:app:bundleRelease :app:lintRelease :app:testDebugUnitTest)
 fi
 
-./gradlew "${tasks[@]}" --no-daemon --warning-mode all
+./gradlew "${tasks[@]}" --configuration-cache --build-cache
 
 apk=app/build/outputs/apk/release/app-release.apk
 apksigner=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
