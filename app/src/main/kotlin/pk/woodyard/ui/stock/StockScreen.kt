@@ -31,7 +31,6 @@ import pk.woodyard.ui.components.YardWoodArtwork
 import pk.woodyard.ui.model.StockScreenUiState
 import pk.woodyard.ui.model.WoodCategoryUiModel
 import pk.woodyard.ui.theme.YardColors
-import pk.woodyard.ui.theme.YardDimensions
 import pk.woodyard.ui.theme.YardSpacing
 import pk.woodyard.ui.theme.YardTypeScale
 
@@ -176,7 +175,6 @@ private fun StockScreenPreview() {
                 WoodCategoryUiModel("bura", "Bura (sawdust)", pk.woodyard.ui.components.YardWoodArtworkType.SAWDUST, "maund", stockQuantity = BigDecimal("90")),
             ),
         ),
-        onBack = {},
         onCategorySelected = {},
         onOpenCategories = {},
         onRecordCutting = {},
