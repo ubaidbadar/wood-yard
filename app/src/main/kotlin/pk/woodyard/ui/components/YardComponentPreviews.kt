@@ -179,7 +179,18 @@ private fun YardComponentGalleryPreview() {
                     icon = YardIcon.USER,
                     iconTone = YardIconTone.NEUTRAL,
                     trailingContent = {
-                        YardStatusPill("Partly paid", YardStatusTone.AMBER)
+                        Column(horizontalAlignment = androidx.compose.ui.Alignment.End) {
+                            YardAmountText("Rs 25,000")
+                            YardStatusPill("Partly paid", YardStatusTone.AMBER)
+                        }
+                    },
+                )
+                YardDivider()
+                YardListRow(
+                    title = "Kikar beam 4×6",
+                    subtitle = "12 munn 10 kg × Rs 2,300",
+                    trailingContent = {
+                        YardAmountText("Rs 28,175")
                     },
                 )
             }
@@ -205,6 +216,15 @@ private fun YardComponentGalleryPreview() {
             YardNotice(
                 text = "3 customers overdue · Rs 96,000",
                 icon = YardIcon.ALERT,
+                emphasized = true,
+                trailingContent = {
+                    pk.woodyard.ui.icons.WoodYardIcon(
+                        icon = YardIcon.CHEVRON,
+                        contentDescription = null,
+                        size = pk.woodyard.ui.icons.YardIconSize.BUTTON,
+                        tint = YardColors.WarningContent,
+                    )
+                },
             )
             YardSuccessToast(text = "Invoice sent on WhatsApp")
             YardEmptyState(
