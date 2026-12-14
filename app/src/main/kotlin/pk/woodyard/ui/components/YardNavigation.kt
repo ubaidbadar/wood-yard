@@ -92,7 +92,10 @@ private fun RowScope.YardNavigationItem(
             .height(YardDimensions.navigationItemHeight)
             .clickable { onSelected(tab) },
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+        verticalArrangement = Arrangement.spacedBy(
+            YardDimensions.navigationLabelGap,
+            Alignment.CenterVertically,
+        ),
     ) {
         WoodYardIcon(
             icon = tab.icon,
