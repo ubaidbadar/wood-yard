@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import pk.woodyard.ui.icons.YardIcon
 import pk.woodyard.ui.icons.YardIconSize
@@ -44,6 +45,7 @@ fun YardPrimaryButton(
     enabled: Boolean = true,
     fillMaxWidth: Boolean = true,
     leadingIcon: YardIcon? = null,
+    contentHorizontalPadding: Dp = YardSpacing.md,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
@@ -70,7 +72,7 @@ fun YardPrimaryButton(
         ),
         elevation = null,
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            horizontal = YardSpacing.md,
+            horizontal = contentHorizontalPadding,
             vertical = 0.dp,
         ),
         interactionSource = interactionSource,
