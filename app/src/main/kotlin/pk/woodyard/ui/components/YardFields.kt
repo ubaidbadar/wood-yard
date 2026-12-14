@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -62,6 +64,33 @@ fun YardInputGrid(
     }
 }
 
+/** Two-field form row that stacks automatically when the available width is too narrow. */
+@Composable
+fun YardAdaptiveFieldPair(
+    first: @Composable () -> Unit,
+    second: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    minimumColumnWidth: Dp = 152.dp,
+) {
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        val shouldStack = maxWidth < minimumColumnWidth * 2 + YardSpacing.xs
+        if (shouldStack) {
+            Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
+                first()
+                second()
+            }
+        } else {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
+            ) {
+                Box(modifier = Modifier.weight(1f)) { first() }
+                Box(modifier = Modifier.weight(1f)) { second() }
+            }
+        }
+    }
+}
+
 /**
  * State-based field matching DS_Controls. The feature owns and hoists TextFieldState;
  * this component owns only focus, dimensions and visual presentation.
@@ -85,11 +114,13 @@ fun YardInputField(
     outputTransformation: OutputTransformation? = null,
 ) {
     var isFocused by remember { mutableStateOf(false) }
-    val fieldHeight = when {
+    val baseFieldHeight = when {
         largeNumber -> YardDimensions.largeNumberField
         compact -> YardDimensions.compactField
         else -> YardDimensions.field
     }
+    val fontScale = LocalDensity.current.fontScale
+    val fieldHeight = maxOf(baseFieldHeight, baseFieldHeight * fontScale)
     val horizontalPadding = if (compact) {
         YardDimensions.compactFieldHorizontalPadding
     } else {
