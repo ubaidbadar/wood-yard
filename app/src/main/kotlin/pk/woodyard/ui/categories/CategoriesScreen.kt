@@ -144,6 +144,8 @@ private fun CategoryRateRow(
     }
 }
 
+@Preview(name = "Small phone 320dp", showBackground = true, widthDp = 320, heightDp = 720)
+@Preview(name = "Large text 360dp", showBackground = true, widthDp = 360, heightDp = 800, fontScale = 1.3f)
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
 private fun CategoriesScreenPreview() {
