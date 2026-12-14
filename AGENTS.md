@@ -6,15 +6,15 @@ Read the complete `.agent/skills/kotlin-android-excellence/SKILL.md` before Andr
 
 - This is a single-module Kotlin/Jetpack Compose Android scaffold in `:app`.
 - The application namespace and package are `pk.woodyard`.
-- Feature screens, prototype data, business calculations and feature tests have intentionally been removed. Do not assume product workflows are implemented.
+- Feature screens, custom Compose theme implementation, prototype data, business calculations and feature tests have intentionally been removed. Do not assume product workflows are implemented.
 - Keep the current scaffold buildable while adding features incrementally.
 
 ## Project structure
 
 - `MainActivity.kt` is the minimal Android entry point.
-- `ui/theme` contains the shared Wood Yard palette, typography, shapes, spacing and sizing tokens.
 - `ui/icons` contains the typed icon registry and Compose wrapper.
 - `app/src/main/res/drawable/ic_*.xml` contains the supplied native vector icon assets.
+- `ui/theme` is reserved for the future shared Compose theme; design tokens are documented in `docs/design-system.md`.
 - Reserved feature packages: `ui/home`, `ui/entry`, `ui/sale`, `ui/calculator`, `ui/woodin`, `ui/stock` and `ui/categories`.
 - Reserved shared packages: `ui/components`, `ui/forms` and `ui/model`.
 - `domain` is reserved for pure Kotlin business rules.
@@ -39,7 +39,7 @@ Read the complete `.agent/skills/kotlin-android-excellence/SKILL.md` before Andr
 ## Engineering expectations
 
 - Follow the complete Kotlin Android excellence skill.
-- Reuse theme tokens and centralized components as real features are introduced; avoid screen-specific duplicates.
+- Reuse documented design tokens and introduce centralized components as real features are added; avoid screen-specific duplicates.
 - Keep mutable state ownership clear and business rules in pure Kotlin where practical.
 - Avoid deprecated APIs, speculative dependencies and unnecessary abstractions.
 - Verify build, lint, unit tests and relevant device behavior; report checks accurately.

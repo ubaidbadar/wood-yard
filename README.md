@@ -4,14 +4,14 @@ A Kotlin and Jetpack Compose Android project foundation for the Wood Yard busine
 
 ## Current state
 
-This repository has intentionally been reset to a clean scaffold. Existing feature screens, prototype data, domain calculations and feature tests have been removed so the product can be rebuilt deliberately. The project is not currently a working purchasing, stock, sales or accounting application.
+This repository has intentionally been reset to a clean scaffold. Existing feature screens, theme implementation, prototype data, domain calculations and feature tests have been removed so the product can be rebuilt deliberately. The project currently launches an empty Compose surface; it is not a working purchasing, stock, sales or accounting application.
 
 ## Preserved foundation
 
 - Single-module Android project (`:app`) using Kotlin and Jetpack Compose.
 - Application ID and namespace: `pk.woodyard`.
-- Existing Gradle wrapper, version catalog, Android manifest, app resources and theme tokens.
-- Original package layout for domain, shared UI, forms, models and feature areas.
+- Existing Gradle wrapper, version catalog, Android manifest and app resources.
+- Original package layout for domain, shared UI, theme, forms, models and feature areas.
 - Kotlin Android excellence skill and repository instructions under `.agent/skills` and `AGENTS.md`.
 - GitHub Actions CI and Google Play internal-testing release workflows.
 - Design-system and Play Store release documentation.
@@ -26,9 +26,9 @@ Included icons: home, layers, book, grid, plus, back, chev, truck, tag, saw, use
 
 ## Project layout
 
-- `app/src/main/kotlin/pk/woodyard`: Android entry point and product packages.
-- `ui/theme`: shared palette, typography, shapes and sizing tokens.
+- `app/src/main/kotlin/pk/woodyard`: minimal Android entry point and product packages.
 - `ui/icons`: typed icon registry and Compose icon wrapper.
+- `ui/theme`: reserved for the future Compose theme implementation; visual tokens remain documented in `docs/design-system.md`.
 - `ui/home`, `ui/entry`, `ui/sale`, `ui/calculator`, `ui/woodin`, `ui/stock`, `ui/categories`: reserved feature packages.
 - `ui/components`, `ui/forms`, `ui/model`: reserved shared UI infrastructure packages.
 - `domain`: reserved for pure Kotlin business rules.

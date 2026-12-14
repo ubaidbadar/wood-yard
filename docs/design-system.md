@@ -2,7 +2,7 @@
 
 ## Visual direction
 
-A calm, warm light interface with a forest-green primary, charcoal text, white surfaces and restrained pastel accents. Preserve the established palette and use clear numeric hierarchy with generous spacing.
+A calm, warm light interface with a forest-green primary, charcoal text, white surfaces and restrained pastel accents. Preserve the established visual direction and use clear numeric hierarchy with generous spacing.
 
 ## Tokens
 
@@ -28,7 +28,7 @@ A calm, warm light interface with a forest-green primary, charcoal text, white s
 - Screen horizontal inset: 18–20dp.
 - Section spacing: 14–18dp.
 - Interactive controls should retain at least 48dp touch targets.
-- Shared dimensions and spacing belong in `YardSizes` and `YardSpacing`, not repeated screen-local constants.
+- When the theme is implemented, shared dimensions and spacing belong in theme tokens rather than repeated screen-local constants.
 
 ## Iconography
 
@@ -46,9 +46,9 @@ home, layers, book, grid, plus, back, chev, truck, tag, saw, users, wallet, up, 
 
 ## Project foundation
 
-- `ui/theme/WoodYardTheme.kt` owns the shared palette, typography, shapes, spacing and sizing.
 - `ui/icons` owns the icon registry and rendering wrapper.
+- `ui/theme` is reserved for the future Compose theme implementation.
 - `ui/components`, `ui/forms`, `ui/model` and the feature packages are reserved for future reusable UI and workflows.
 - `domain` is reserved for pure Kotlin business rules.
 
-The repository is currently a clean scaffold. Feature screens, form infrastructure, sample data and business calculations are intentionally absent. As features are added, build shared components only for recurring patterns and keep each feature's state and validation ownership explicit.
+The repository is currently a clean scaffold. Feature screens, theme implementation, form infrastructure, sample data and business calculations are intentionally absent. As features are added, build shared components only for recurring patterns and keep each feature's state and validation ownership explicit.
