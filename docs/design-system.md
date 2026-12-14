@@ -98,11 +98,11 @@ Shadow rendering is platform-dependent in Compose; the centralized colors and el
 ## Cards, rows and messages
 
 - Standard cards are white with 20dp corners, 16dp inset, 12dp content gap, `#ECE8DE` border and the specified soft shadow.
-- Hero card uses primary green, 24dp corners, 20dp inset, 12dp content gap, diagonal low-opacity stripes, muted light supporting text and a 36sp/700 value.
+- Hero card uses primary green, 24dp corners, 20dp inset, 12dp content gap, the standard soft card shadow, diagonal low-opacity stripes, muted light supporting text and a 36sp/700 value.
 - Metric tiles use a 4dp label/value gap.
 - List rows use 40dp icon circles, 8dp row gaps, 16sp/500 title and 14sp supporting text; separators use `#ECE8DE`.
 - Status tags use 12sp/600, 8dp corners and 2×8dp padding.
-- Warning notes use `#FFF1D6`, `#7A4300`, 16dp corners and 12dp inset.
+- Warning notes use `#FFF1D6`, `#7A4300`, 16dp corners and 12dp inset; icon, emphasized text and trailing action are supported.
 - Success confirmation uses `#14201A`, white content and 16dp corners.
 - Empty states use a white card, 24dp inset, 56dp icon, centered title/copy and a named primary action.
 - Progress track remainder is `#DAD5C8`; recorded cutting is primary and estimated quantity is amber.
