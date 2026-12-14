@@ -182,7 +182,7 @@ fun EditCategoryScreen(
                     if (state.hasRateHistory) {
                         "Rate history is available from the connected records."
                     } else {
-                        "No saved rate changes are available yet.",
+                        "No saved rate changes are available yet."
                     },
                     style = YardTypeScale.body,
                 )
