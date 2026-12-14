@@ -53,8 +53,8 @@ fun YardInputGrid(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(modifier = Modifier.weight(1f)) { first() }
-        Box(modifier = Modifier.width(72.dp)) { second() }
-        Box(modifier = Modifier.width(72.dp)) { third() }
+        Box(modifier = Modifier.width(YardDimensions.inputGridSideColumn)) { second() }
+        Box(modifier = Modifier.width(YardDimensions.inputGridSideColumn)) { third() }
     }
 }
 
