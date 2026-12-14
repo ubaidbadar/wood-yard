@@ -38,7 +38,6 @@ import pk.woodyard.ui.theme.YardTypeScale
 @Composable
 fun StockScreen(
     state: StockScreenUiState,
-    onBack: () -> Unit,
     onCategorySelected: (String) -> Unit,
     onOpenCategories: () -> Unit,
     onRecordCutting: () -> Unit,
@@ -55,10 +54,7 @@ fun StockScreen(
             )
         },
     ) {
-        pk.woodyard.ui.components.YardBackHeader(
-            title = "Stock",
-            onBack = onBack,
-        )
+        pk.woodyard.ui.components.YardPageHeader(title = "Stock")
         YardHeroCard(
             title = "Stock value at buying rate",
             value = state.stockValueAtBuyingRate?.let(YardFormatters::money) ?: "—",
