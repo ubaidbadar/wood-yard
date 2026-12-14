@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -30,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
@@ -86,6 +88,76 @@ fun YardAdaptiveFieldPair(
             ) {
                 Box(modifier = Modifier.weight(1f)) { first() }
                 Box(modifier = Modifier.weight(1f)) { second() }
+            }
+        }
+    }
+}
+
+/** Search field sharing the standard control geometry and focus treatment. */
+@Composable
+fun YardSearchField(
+    state: TextFieldState,
+    placeholder: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    var isFocused by remember { mutableStateOf(false) }
+    val borderColor = if (isFocused) YardColors.Primary else YardColors.ControlBorder
+    val borderWidth = if (isFocused) YardDimensions.focusedFieldBorder else 1.dp
+
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(YardDimensions.field)
+            .background(YardColors.Surface, YardShapes.control)
+            .border(borderWidth, borderColor, YardShapes.control)
+            .padding(horizontal = YardDimensions.fieldHorizontalPadding),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(YardSpacing.sm),
+    ) {
+        WoodYardIcon(
+            icon = YardIcon.SEARCH,
+            contentDescription = "Search",
+            tint = YardColors.Muted,
+        )
+        BasicTextField(
+            state = state,
+            modifier = Modifier
+                .weight(1f)
+                .onFocusChanged { isFocused = it.isFocused },
+            enabled = enabled,
+            textStyle = YardTypeScale.body.copy(color = YardColors.Ink),
+            lineLimits = TextFieldLineLimits.SingleLine,
+            cursorBrush = SolidColor(YardColors.Primary),
+            decorator = { innerTextField ->
+                Box {
+                    if (state.text.isEmpty()) {
+                        Text(
+                            text = placeholder,
+                            style = YardTypeScale.body.copy(color = YardColors.Muted),
+                        )
+                    }
+                    innerTextField()
+                }
+            },
+        )
+        if (state.text.isNotEmpty()) {
+            androidx.compose.material3.Surface(
+                onClick = { state.edit { delete(0, length) } },
+                modifier = Modifier.size(44.dp),
+                shape = CircleShape,
+                color = androidx.compose.ui.graphics.Color.Transparent,
+                contentColor = YardColors.Muted,
+                shadowElevation = 0.dp,
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    WoodYardIcon(
+                        icon = YardIcon.CLOSE,
+                        contentDescription = "Clear search",
+                        size = YardIconSize.BUTTON,
+                        tint = YardColors.Muted,
+                    )
+                }
             }
         }
     }
