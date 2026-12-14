@@ -187,6 +187,20 @@ private fun YardComponentGalleryPreview() {
                 )
                 YardDivider()
                 YardListRow(
+                    title = "Staff & access",
+                    subtitle = "Who can see profit",
+                    icon = YardIcon.LOCK,
+                    trailingContent = {
+                        pk.woodyard.ui.icons.WoodYardIcon(
+                            icon = YardIcon.CHEVRON,
+                            contentDescription = null,
+                            size = pk.woodyard.ui.icons.YardIconSize.BUTTON,
+                            tint = YardColors.Ink,
+                        )
+                    },
+                )
+                YardDivider()
+                YardListRow(
                     title = "Kikar beam 4×6",
                     subtitle = "12 munn 10 kg × Rs 2,300",
                     trailingContent = {
@@ -213,6 +227,7 @@ private fun YardComponentGalleryPreview() {
                     color = YardColors.ProgressAmber,
                 )
             }
+            YardNotice(text = "Note: Firewood not cut yet, taken from oldest log.")
             YardNotice(
                 text = "3 customers overdue · Rs 96,000",
                 icon = YardIcon.ALERT,
