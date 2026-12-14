@@ -22,6 +22,7 @@ import pk.woodyard.ui.icons.YardIcon
 import pk.woodyard.ui.theme.WoodYardTheme
 import pk.woodyard.ui.theme.YardColors
 
+/** A single 390dp gallery to compare every shared component with the supplied HTML. */
 @Preview(name = "Lakri components · 390dp", showBackground = true, widthDp = 390)
 @Composable
 private fun YardComponentGalleryPreview() {
@@ -29,6 +30,7 @@ private fun YardComponentGalleryPreview() {
         var supplier by remember { mutableStateOf("Chaudhry Timber Mart") }
         var selectedUnit by remember { mutableIntStateOf(0) }
         var selectedChip by remember { mutableStateOf("Kikar") }
+        var selectedAvatar by remember { mutableStateOf("Imran") }
 
         Column(
             modifier = Modifier
@@ -38,20 +40,50 @@ private fun YardComponentGalleryPreview() {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            YardHomeHeader(
+                dateText = "Sunday, 13 Dec",
+                title = "Today",
+                onNotifications = {},
+            )
+            YardBackHeader(title = "Buy wood", onBack = {})
+            YardPageHeader(title = "Stock") {
+                YardChip(text = "Log cutting", selected = true, onClick = {})
+            }
+
             YardPrimaryButton(
                 text = "Save & send invoice",
                 leadingIcon = YardIcon.SEND,
                 onClick = {},
+            )
+            YardPrimaryButton(
+                text = "Save & send invoice",
+                leadingIcon = YardIcon.SEND,
+                onClick = {},
+                enabled = false,
             )
             YardSecondaryButton(
                 text = "Share PDF",
                 leadingIcon = YardIcon.SHARE,
                 onClick = {},
             )
+
             YardInputField(
                 label = "Supplier",
                 value = supplier,
                 onValueChange = { supplier = it },
+            )
+            YardInputField(
+                label = "Kg",
+                value = "0",
+                onValueChange = {},
+                isError = true,
+                supportingText = "Enter a weight above 0",
+            )
+            YardInputField(
+                label = "Customer",
+                value = "Malik Furniture House",
+                onValueChange = {},
+                enabled = false,
             )
             YardInputField(
                 label = "Munn",
@@ -60,6 +92,20 @@ private fun YardComponentGalleryPreview() {
                 largeNumber = true,
                 readOnly = true,
             )
+            YardInputField(
+                label = "Date",
+                value = "Today, 13 Dec",
+                onValueChange = {},
+                readOnly = true,
+                trailingIcon = YardIcon.CHEVRON,
+            )
+            YardInputField(
+                label = "Rate per munn (Rs)",
+                value = "1,850",
+                onValueChange = {},
+                compact = true,
+            )
+
             YardSegmentedControl(
                 options = listOf("Munn + kg", "Decimal munn", "Kg"),
                 selectedIndex = selectedUnit,
@@ -74,6 +120,27 @@ private fun YardComponentGalleryPreview() {
                     )
                 }
             }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                YardIconButton(icon = YardIcon.BACK, onClick = {})
+                YardIconButton(icon = YardIcon.BELL, onClick = {})
+                YardFloatingActionButton(onClick = {})
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                YardAvatar(
+                    name = "Imran",
+                    initials = "I",
+                    selected = selectedAvatar == "Imran",
+                    onClick = { selectedAvatar = "Imran" },
+                )
+                YardAvatar(
+                    name = "Bilal",
+                    initials = "B",
+                    selected = selectedAvatar == "Bilal",
+                    onClick = { selectedAvatar = "Bilal" },
+                )
+            }
+
+            YardSectionLabel("Overview")
             YardHeroCard(title = "Profit today", value = "Rs 122,200")
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -91,6 +158,7 @@ private fun YardComponentGalleryPreview() {
                 )
             }
             YardCard {
+                YardSectionLabel("List rows")
                 YardListRow(
                     title = "Sale · Kikar planks",
                     subtitle = "Invoice sent · 4:12 pm",
@@ -110,6 +178,25 @@ private fun YardComponentGalleryPreview() {
                     },
                 )
             }
+            YardCard {
+                YardProgressBar(
+                    segments = listOf(
+                        YardProgressSegment(0.37f, YardColors.Primary),
+                        YardProgressSegment(0.43f, YardColors.AmberContent),
+                        YardProgressSegment(0.20f, YardColors.ProgressTrack),
+                    ),
+                )
+                YardProgressLegendRow(
+                    label = "Recorded cutting",
+                    value = "600 kg",
+                    color = YardColors.Primary,
+                )
+                YardProgressLegendRow(
+                    label = "Estimated from sales",
+                    value = "700 kg",
+                    color = YardColors.AmberContent,
+                )
+            }
             YardNotice(
                 text = "3 customers overdue · Rs 96,000",
                 icon = YardIcon.ALERT,
@@ -121,6 +208,25 @@ private fun YardComponentGalleryPreview() {
                 actionText = "New sale",
                 onAction = {},
             )
+
+            YardBottomActionBar(
+                helperContent = {
+                    YardActionHelper(
+                        text = "Imran gets a slip on WhatsApp",
+                        icon = YardIcon.SHIELD,
+                    )
+                },
+            ) {
+                YardPrimaryButton(
+                    text = "Pay & send slip",
+                    leadingIcon = YardIcon.SEND,
+                    onClick = {},
+                )
+                YardSecondaryButton(
+                    text = "Skip for now",
+                    onClick = {},
+                )
+            }
             YardBottomNavigation(
                 selected = YardTab.HOME,
                 onSelected = {},
