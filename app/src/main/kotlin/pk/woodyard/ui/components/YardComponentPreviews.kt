@@ -182,7 +182,7 @@ private fun YardComponentGalleryPreview() {
                 YardProgressBar(
                     segments = listOf(
                         YardProgressSegment(0.37f, YardColors.Primary),
-                        YardProgressSegment(0.43f, YardColors.AmberContent),
+                        YardProgressSegment(0.43f, YardColors.ProgressAmber),
                         YardProgressSegment(0.20f, YardColors.ProgressTrack),
                     ),
                 )
@@ -194,7 +194,7 @@ private fun YardComponentGalleryPreview() {
                 YardProgressLegendRow(
                     label = "Estimated from sales",
                     value = "700 kg",
-                    color = YardColors.AmberContent,
+                    color = YardColors.ProgressAmber,
                 )
             }
             YardNotice(
