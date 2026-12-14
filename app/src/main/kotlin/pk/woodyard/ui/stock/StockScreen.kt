@@ -1,5 +1,6 @@
 package pk.woodyard.ui.stock
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -19,9 +20,8 @@ import pk.woodyard.domain.formatting.YardFormatters
 import pk.woodyard.ui.components.YardBottomNavigation
 import pk.woodyard.ui.components.YardCard
 import pk.woodyard.ui.components.YardEmptyState
+import pk.woodyard.ui.components.YardDivider
 import pk.woodyard.ui.components.YardHeroCard
-import pk.woodyard.ui.components.YardIconTone
-import pk.woodyard.ui.components.YardPrimaryButton
 import pk.woodyard.ui.components.YardScrollablePage
 import pk.woodyard.ui.components.YardSecondaryButton
 import pk.woodyard.ui.components.YardStatusPill
@@ -40,6 +40,7 @@ fun StockScreen(
     state: StockScreenUiState,
     onBack: () -> Unit,
     onCategorySelected: (String) -> Unit,
+    onOpenCategories: () -> Unit,
     onRecordCutting: () -> Unit,
     onAdjustStock: () -> Unit,
     onTabSelected: (YardTab) -> Unit,
@@ -68,7 +69,7 @@ fun StockScreen(
                 title = "No stock recorded yet",
                 message = "Your wood categories and available quantities will appear here after a purchase is recorded.",
                 actionText = "View categories",
-                onAction = onBack,
+                onAction = onOpenCategories,
                 icon = pk.woodyard.ui.icons.YardIcon.LAYERS,
             )
         } else {
@@ -120,7 +121,7 @@ private fun StockCategoryCard(
     modifier: Modifier = Modifier,
 ) {
     YardCard(
-        modifier = modifier,
+        modifier = modifier.clickable(onClick = onClick),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(YardSpacing.xs),
         contentGap = YardSpacing.xs,
     ) {
@@ -153,38 +154,14 @@ private fun StockCategoryCard(
                     if (category.unit.equals("CFT", ignoreCase = true)) {
                         YardFormatters.cubicFeet(it)
                     } else {
-                        YardFormatters.money(it) + " / " + category.unit
+                        YardFormatters.quantity(it) + " " + category.unit
                     }
                 } ?: "—",
                 style = YardTypeScale.headingBold,
                 color = YardColors.Ink,
             )
         }
-        androidx.compose.foundation.layout.Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(1.dp)
-                .padding(top = 0.dp),
-        )
-        androidx.compose.foundation.layout.Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(1.dp)
-                .background(YardColors.CardBorder),
-        )
-        androidx.compose.foundation.layout.Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(40.dp)
-                .clickable(onClick = onClick),
-        ) {
-            Text(
-                text = "View category",
-                modifier = Modifier.align(androidx.compose.ui.Alignment.Center),
-                style = YardTypeScale.smallMedium,
-                color = YardColors.Primary,
-            )
-        }
+        YardDivider()
     }
 }
 
@@ -205,6 +182,7 @@ private fun StockScreenPreview() {
         ),
         onBack = {},
         onCategorySelected = {},
+        onOpenCategories = {},
         onRecordCutting = {},
         onAdjustStock = {},
         onTabSelected = {},
