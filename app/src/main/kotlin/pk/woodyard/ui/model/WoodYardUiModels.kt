@@ -49,6 +49,7 @@ data class WoodInScreenUiState(
     val supplierName: String? = null,
     val supplierAdvance: BigDecimal? = null,
     val woodName: String? = null,
+    val woodArtwork: YardWoodArtworkType? = null,
     val logDescription: String? = null,
     val quantityCft: BigDecimal? = null,
     val buyingRatePerCft: BigDecimal? = null,
