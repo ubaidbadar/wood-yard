@@ -4,7 +4,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -22,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
@@ -33,7 +31,6 @@ import pk.woodyard.ui.icons.YardIconSize
 import pk.woodyard.ui.icons.WoodYardIcon
 import pk.woodyard.ui.theme.YardColors
 import pk.woodyard.ui.theme.YardDimensions
-import pk.woodyard.ui.theme.YardRadii
 import pk.woodyard.ui.theme.YardSpacing
 import pk.woodyard.ui.theme.YardTypeScale
 
@@ -178,7 +175,7 @@ fun YardHomeHeader(
         horizontalArrangement = Arrangement.spacedBy(YardSpacing.sm),
     ) {
         Image(
-            painter = painterResource(R.drawable.ic_launcher),
+            painter = painterResource(R.drawable.ic_brand_mark),
             contentDescription = "Wood Yard",
             modifier = Modifier
                 .width(YardDimensions.homeLogo)
