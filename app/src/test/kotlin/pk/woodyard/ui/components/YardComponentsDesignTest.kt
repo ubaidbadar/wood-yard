@@ -44,6 +44,7 @@ class YardComponentsDesignTest {
         assertEquals(20f, YardDimensions.buttonIcon.value, 0f)
         assertEquals(24f, YardDimensions.icon.value, 0f)
         assertEquals(36f, YardDimensions.homeLogo.value, 0f)
+        assertEquals(52f, YardDimensions.pageTopSpace.value, 0f)
         assertEquals(12f, YardDimensions.bottomActionTopPadding.value, 0f)
         assertEquals(24f, YardDimensions.bottomActionBottomPadding.value, 0f)
         assertEquals(2f, YardDimensions.focusedFieldBorder.value, 0f)
