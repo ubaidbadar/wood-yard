@@ -56,12 +56,12 @@ Routine spacing is limited to `4, 8, 12, 16, 24 dp`.
 
 | Element | Exact reference geometry |
 |---|---|
-| Page | 390dp reference width, 52dp top inset, 16dp horizontal inset, 12dp vertical gap |
+| Page | 390dp reference width, 52dp top inset, 16dp horizontal inset, 12dp vertical gap; 12dp horizontal inset below 360dp and 840dp max content width on larger displays |
 | Primary / secondary button | 56dp height, 16dp radius, 16sp/600, 8dp icon gap, 20dp icon |
 | Icon button | 44 × 44dp, circular, 1dp field-border, 24dp icon |
 | Chip | 44dp height, 22dp radius, 12dp horizontal inset, 14sp/500 |
 | Segmented control | 52dp height, 16dp radius, 4dp inset, selected 12dp radius |
-| Standard field | 56dp height, 16dp horizontal inset, 16dp radius, 1dp border |
+| Standard field | 56dp height at default font scale, grows with system font scale; 16dp horizontal inset, 16dp radius, 1dp border |
 | Large-number field | 80dp height, 28sp/700 value |
 | Compact grid field | 48dp height, 12dp horizontal inset; three-column grid is 1fr / 72dp / 72dp with 8dp gaps |
 | Card | White, 20dp radius, 16dp inset, 12dp internal gap, 1dp border |
@@ -74,7 +74,7 @@ Routine spacing is limited to `4, 8, 12, 16, 24 dp`.
 | Navigation item | 64dp width, 56dp content height, 24dp icon, 12sp label, 2dp icon/label gap |
 | Bottom action area | White, 1dp top border, 12dp top / 16dp horizontal / 24dp bottom inset, 8dp item gap; supports one or two secondary actions |
 | Home brand mark | 36dp square, 10dp radius |
-| Header | 44dp height, 8dp back/title gap |
+| Header | 44dp height at default font scale, grows with system font scale; 8dp back/title gap |
 
 ## Shadows
 
@@ -116,6 +116,16 @@ Shadow rendering is platform-dependent in Compose; the centralized colors and el
 - Home header uses the supplied 36dp brand mark, 14sp date, 20sp/700 title and 44dp notification icon button.
 - Sticky action bar supports one primary button, helper text, primary + secondary, or primary + two secondary actions.
 
+## Responsive behavior and previews
+
+The 390dp HTML screen is a reference, not a fixed device canvas. All screen geometry is expressed in dp and text in sp; do not scale every dimension by a screen-width ratio.
+
+- Content is centered and capped at 840dp on tablets/foldables. Phone horizontal inset is 12dp below 360dp and 16dp otherwise.
+- Two-field forms use `YardAdaptiveFieldPair`; fields stack when two minimum-width columns no longer fit.
+- Four-field calculator rows become two rows on narrow phones. Dashboard quick actions and stock categories adapt their column count.
+- Text fields, headers and bottom navigation respond to system font scale. Scrollable content remains independent from sticky bottom actions and IME padding.
+- Every screen preview includes 320dp, 360dp at 1.3x font scale, and 390dp reference variants.
+
 ## Implementation map
 
 - `ui/theme/YardTokens.kt`: exact palette, spacing, geometry, shapes and shadow values.
@@ -123,10 +133,11 @@ Shadow rendering is platform-dependent in Compose; the centralized colors and el
 - `ui/theme/WoodYardTheme.kt`: fixed light Material 3 theme.
 - `ui/icons/WoodYardIcons.kt`: typed 41-icon vector registry.
 - `ui/components/YardButtons.kt`: primary, secondary, icon and raised actions.
-- `ui/components/YardFields.kt`: controlled standard, compact and large-number fields plus the exact 1fr/72dp/72dp input grid.
+- `ui/components/YardFields.kt`: controlled standard, compact and large-number fields, search and adaptive field pairs, plus the exact 1fr/72dp/72dp input grid.
 - `ui/components/YardSelectionControls.kt`: chips, segmented control and avatar selector.
-- `ui/components/YardCards.kt`: cards, hero, metric tiles, section labels, tabular amount text, icon/initial list rows, pills, progress, notices and empty states.
-- `ui/components/YardNavigation.kt`: headers, five-place bottom bar, screen content and sticky action bar.
+- `ui/components/YardCards.kt`: cards, hero, metric tiles, section labels, amount rows, tabular amount text, icon/initial list rows, pills, progress, positive/warning notices and empty states.
+- `ui/components/YardWoodArtwork.kt`: reusable wood-grain artwork and dashboard / entry action tiles.
+- `ui/components/YardNavigation.kt`: headers, five-place bottom bar, responsive scroll page and sticky action bar.
 - `ui/components/YardComponentPreviews.kt`: 390dp Compose preview gallery.
 - `domain/formatting/YardFormatters.kt`: shared money, weight, date and time formatting.
 
