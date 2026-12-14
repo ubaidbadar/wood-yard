@@ -88,7 +88,12 @@ fun YardInputField(
         YardTypeScale.bodySemibold.copy(color = contentColor)
     }
 
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(YardSpacing.xxs)) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(
+            if (supportingText != null) YardSpacing.sm else 0.dp,
+        ),
+    ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
