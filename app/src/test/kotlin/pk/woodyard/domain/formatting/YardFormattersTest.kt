@@ -14,6 +14,7 @@ class YardFormattersTest {
         assertEquals("Rs −75,000", YardFormatters.money(BigDecimal("-75000")))
         assertEquals("Rs +75,000", YardFormatters.money(BigDecimal("75000"), includePositiveSign = true))
         assertEquals("Rs 1,234.5", YardFormatters.money(BigDecimal("1234.50")))
+        assertEquals("Rs 0", YardFormatters.money(BigDecimal("-0.001")))
     }
 
     @Test
@@ -23,6 +24,8 @@ class YardFormattersTest {
         assertEquals("1,630 kg", YardFormatters.kilograms(1630))
         assertEquals("40 munn", YardFormatters.weightParts(1600))
         assertEquals("40 munn", YardFormatters.weightInMunn(1600))
+        assertEquals("0.025 munn", YardFormatters.weightInMunn(1))
+        assertEquals("1 kg", YardFormatters.weightParts(1))
     }
 
     @Test
