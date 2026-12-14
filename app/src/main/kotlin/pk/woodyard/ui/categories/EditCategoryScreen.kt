@@ -1,8 +1,6 @@
 package pk.woodyard.ui.categories
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.text.KeyboardOptions
@@ -16,7 +14,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
@@ -37,7 +34,6 @@ import pk.woodyard.ui.icons.YardIcon
 import pk.woodyard.ui.model.CategoryEditorUiState
 import pk.woodyard.ui.model.WoodCategoryUiModel
 import pk.woodyard.ui.theme.YardColors
-import pk.woodyard.ui.theme.YardSpacing
 import pk.woodyard.ui.theme.YardTypeScale
 
 @Composable
