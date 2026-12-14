@@ -74,6 +74,7 @@ data class NewSaleScreenUiState(
     val customerName: String? = null,
     val customerInitials: String? = null,
     val customerOldBalance: BigDecimal? = null,
+    val measurementCft: BigDecimal? = null,
     val categories: List<WoodCategoryUiModel> = emptyList(),
     val selectedCategory: WoodCategoryUiModel? = null,
     val selectedQuantityCft: BigDecimal? = null,
