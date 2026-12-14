@@ -156,6 +156,7 @@ fun YardMetricTile(
 enum class YardAmountTone {
     NORMAL,
     POSITIVE,
+    AMBER,
     NEGATIVE,
 }
 
@@ -169,6 +170,7 @@ fun YardAmountText(
     val color = when (tone) {
         YardAmountTone.NORMAL -> YardColors.Ink
         YardAmountTone.POSITIVE -> YardColors.PositiveValue
+        YardAmountTone.AMBER -> YardColors.AmberContent
         YardAmountTone.NEGATIVE -> YardColors.DestructiveContent
     }
     Text(
@@ -422,6 +424,36 @@ fun YardProgressLegendRow(
             color = YardColors.Ink,
         )
         Text(text = value, style = YardTypeScale.bodySemibold, color = YardColors.Ink)
+    }
+}
+
+/** Positive inline information banner for calculated costs and verified details. */
+@Composable
+fun YardInfoBanner(
+    text: String,
+    modifier: Modifier = Modifier,
+    icon: YardIcon = YardIcon.SHIELD,
+) {
+    Row(
+        modifier = modifier
+            .clip(YardShapes.notice)
+            .background(YardColors.PositiveContainer)
+            .padding(YardSpacing.sm),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
+    ) {
+        WoodYardIcon(
+            icon = icon,
+            contentDescription = null,
+            size = YardIconSize.BUTTON,
+            tint = YardColors.Primary,
+        )
+        Text(
+            text = text,
+            modifier = Modifier.weight(1f),
+            style = YardTypeScale.smallMedium,
+            color = YardColors.Primary,
+        )
     }
 }
 
