@@ -104,11 +104,15 @@ fun YardSearchField(
     var isFocused by remember { mutableStateOf(false) }
     val borderColor = if (isFocused) YardColors.Primary else YardColors.ControlBorder
     val borderWidth = if (isFocused) YardDimensions.focusedFieldBorder else 1.dp
+    val fieldHeight = maxOf(
+        YardDimensions.field,
+        YardDimensions.field * LocalDensity.current.fontScale,
+    )
 
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(YardDimensions.field)
+            .height(fieldHeight)
             .background(YardColors.Surface, YardShapes.control)
             .border(borderWidth, borderColor, YardShapes.control)
             .padding(horizontal = YardDimensions.fieldHorizontalPadding),
@@ -145,6 +149,7 @@ fun YardSearchField(
             androidx.compose.material3.Surface(
                 onClick = { state.edit { delete(0, length) } },
                 modifier = Modifier.size(44.dp),
+                enabled = enabled,
                 shape = CircleShape,
                 color = androidx.compose.ui.graphics.Color.Transparent,
                 contentColor = YardColors.Muted,
