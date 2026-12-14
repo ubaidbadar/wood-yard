@@ -111,6 +111,35 @@ private fun YardComponentGalleryPreview() {
                 onValueChange = {},
                 compact = true,
             )
+            YardInputGrid(
+                first = {
+                    YardInputField(
+                        label = "Wood type",
+                        value = "Kikar",
+                        onValueChange = {},
+                        compact = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                },
+                second = {
+                    YardInputField(
+                        label = "Munn",
+                        value = "40",
+                        onValueChange = {},
+                        compact = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                },
+                third = {
+                    YardInputField(
+                        label = "Kg",
+                        value = "30",
+                        onValueChange = {},
+                        compact = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                },
+            )
 
             YardSegmentedControl(
                 options = listOf("Munn + kg", "Decimal munn", "Kg"),
