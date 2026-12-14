@@ -103,16 +103,16 @@ fun WoodInScreen(
             }
         }
 
-        YardCard {
-            if (state.woodName == null || state.woodArtwork == null) {
-                YardEmptyState(
-                    title = "Choose wood",
-                    message = "Select the type and log measurements for this delivery.",
-                    actionText = "Choose wood",
-                    onAction = onChooseWood,
-                    icon = YardIcon.LAYERS,
-                )
-            } else {
+        if (state.woodName == null || state.woodArtwork == null) {
+            YardEmptyState(
+                title = "Choose wood",
+                message = "Select the type and log measurements for this delivery.",
+                actionText = "Choose wood",
+                onAction = onChooseWood,
+                icon = YardIcon.LAYERS,
+            )
+        } else {
+            YardCard {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
