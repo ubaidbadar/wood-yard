@@ -102,9 +102,10 @@ private fun YardComponentGalleryPreview() {
                     subtitle = "Last sale 13 Dec",
                     icon = YardIcon.USER,
                     iconTone = YardIconTone.NEUTRAL,
-                ) {
-                    YardStatusPill("Partly paid", YardStatusTone.AMBER)
-                }
+                    trailingContent = {
+                        YardStatusPill("Partly paid", YardStatusTone.AMBER)
+                    },
+                )
             }
             YardNotice(
                 text = "3 customers overdue · Rs 96,000",
