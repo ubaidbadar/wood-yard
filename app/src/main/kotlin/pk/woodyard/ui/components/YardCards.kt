@@ -115,7 +115,7 @@ fun YardHeroCard(
         )
         Text(
             text = value,
-            style = YardTypeScale.display,
+            style = YardTypeScale.display.copy(letterSpacing = 0.sp),
             color = YardColors.Surface,
         )
     }
