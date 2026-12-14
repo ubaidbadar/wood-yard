@@ -75,7 +75,7 @@ fun YardAdaptiveFieldPair(
     minimumColumnWidth: Dp = 152.dp,
 ) {
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
-        val shouldStack = maxWidth < minimumColumnWidth * 2 + YardSpacing.xs
+        val shouldStack = maxWidth < minimumColumnWidth * 2f + YardSpacing.xs
         if (shouldStack) {
             Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
                 first()
