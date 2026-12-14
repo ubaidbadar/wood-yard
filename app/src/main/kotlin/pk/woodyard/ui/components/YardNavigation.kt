@@ -4,6 +4,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -11,9 +13,13 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -227,6 +233,58 @@ fun YardScreenContent(
         verticalArrangement = Arrangement.spacedBy(YardSpacing.sm),
         content = content,
     )
+}
+
+/** Responsive scroll container with a sticky footer slot and a centered tablet content width. */
+@Composable
+fun YardScrollablePage(
+    modifier: Modifier = Modifier,
+    bottomContent: (@Composable () -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(YardColors.Background)
+            .imePadding(),
+    ) {
+        BoxWithConstraints(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            val horizontalInset = if (maxWidth < 360.dp) 12.dp else YardDimensions.pageHorizontalInset
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .widthIn(max = 840.dp)
+                    .verticalScroll(rememberScrollState())
+                    .padding(
+                        start = horizontalInset,
+                        end = horizontalInset,
+                        top = YardDimensions.pageTopSpace,
+                        bottom = YardSpacing.md,
+                    ),
+                verticalArrangement = Arrangement.spacedBy(YardSpacing.sm),
+                content = content,
+            )
+        }
+        if (bottomContent != null) {
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.BottomCenter,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .widthIn(max = 840.dp),
+                ) {
+                    bottomContent()
+                }
+            }
+        }
+    }
 }
 
 /** Sticky white action area used by purchase, cutting and payment forms. */
