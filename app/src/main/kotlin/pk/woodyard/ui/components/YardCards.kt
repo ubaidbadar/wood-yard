@@ -78,6 +78,7 @@ fun YardHeroCard(
     title: String,
     value: String,
     modifier: Modifier = Modifier,
+    supportingContent: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     Column(
         modifier = modifier
@@ -118,6 +119,7 @@ fun YardHeroCard(
             style = YardTypeScale.display.copy(letterSpacing = 0.sp),
             color = YardColors.Surface,
         )
+        if (supportingContent != null) supportingContent()
     }
 }
 
@@ -177,10 +179,43 @@ fun YardAmountText(
     )
 }
 
+/** Reusable tabular summary row for purchase, sale and receipt breakdowns. */
+@Composable
+fun YardAmountRow(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+    tone: YardAmountTone = YardAmountTone.NORMAL,
+    emphasized: Boolean = false,
+) {
+    val valueColor = when (tone) {
+        YardAmountTone.NORMAL -> YardColors.Ink
+        YardAmountTone.POSITIVE -> YardColors.PositiveValue
+        YardAmountTone.NEGATIVE -> YardColors.DestructiveContent
+    }
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(
+            text = label,
+            style = if (emphasized) YardTypeScale.bodySemibold else YardTypeScale.body,
+            color = YardColors.Ink,
+        )
+        Text(
+            text = value,
+            style = if (emphasized) YardTypeScale.headingBold else YardTypeScale.bodySemibold,
+            color = valueColor,
+        )
+    }
+}
+
 enum class YardIconTone {
     POSITIVE,
     AMBER,
     NEUTRAL,
+    DESTRUCTIVE,
 }
 
 @Composable
@@ -196,11 +231,13 @@ fun YardIconBadge(
         YardIconTone.POSITIVE -> YardColors.PositiveContainer
         YardIconTone.AMBER -> YardColors.AmberContainer
         YardIconTone.NEUTRAL -> YardColors.NeutralContainer
+        YardIconTone.DESTRUCTIVE -> YardColors.DestructiveContainer
     }
     val foregroundColor = when (tone) {
         YardIconTone.POSITIVE -> YardColors.Primary
         YardIconTone.AMBER -> YardColors.AmberContent
         YardIconTone.NEUTRAL -> YardColors.Ink
+        YardIconTone.DESTRUCTIVE -> YardColors.DestructiveContent
     }
     Box(
         modifier = modifier
@@ -230,11 +267,13 @@ fun YardInitialBadge(
         YardIconTone.POSITIVE -> YardColors.PositiveContainer
         YardIconTone.AMBER -> YardColors.AmberContainer
         YardIconTone.NEUTRAL -> YardColors.NeutralContainer
+        YardIconTone.DESTRUCTIVE -> YardColors.DestructiveContainer
     }
     val foregroundColor = when (tone) {
         YardIconTone.POSITIVE -> YardColors.Primary
         YardIconTone.AMBER -> YardColors.AmberContent
         YardIconTone.NEUTRAL -> YardColors.Ink
+        YardIconTone.DESTRUCTIVE -> YardColors.DestructiveContent
     }
     Box(
         modifier = modifier
