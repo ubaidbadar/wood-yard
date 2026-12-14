@@ -86,8 +86,14 @@ fun WoodYardApp() {
 
     fun handleEntryAction(action: EntryActionId) {
         when (action) {
-            EntryActionId.NEW_SALE -> routeName = WoodYardRoute.NEW_SALE.name
-            EntryActionId.WOOD_IN -> routeName = WoodYardRoute.WOOD_IN.name
+            EntryActionId.NEW_SALE -> {
+                previousRouteName = route.name
+                routeName = WoodYardRoute.NEW_SALE.name
+            }
+            EntryActionId.WOOD_IN -> {
+                previousRouteName = route.name
+                routeName = WoodYardRoute.WOOD_IN.name
+            }
             EntryActionId.CALCULATE_WOOD -> openCalculator(route)
             EntryActionId.RECEIVE_MONEY,
             EntryActionId.PAY_MONEY,
@@ -103,7 +109,8 @@ fun WoodYardApp() {
                 WoodYardRoute.HOME -> WoodYardRoute.HOME.name
                 WoodYardRoute.EDIT_CATEGORY -> WoodYardRoute.CATEGORIES.name
                 WoodYardRoute.CATEGORIES -> previousRoute.name
-                else -> WoodYardRoute.HOME.name
+                WoodYardRoute.STOCK -> WoodYardRoute.HOME.name
+                else -> previousRoute.name
             }
         }
     }
@@ -118,8 +125,14 @@ fun WoodYardApp() {
                     state = HomeDashboardUiState(),
                     onAction = { action ->
                         when (action) {
-                            HomeActionId.NEW_SALE -> routeName = WoodYardRoute.NEW_SALE.name
-                            HomeActionId.WOOD_IN -> routeName = WoodYardRoute.WOOD_IN.name
+                            HomeActionId.NEW_SALE -> {
+                                previousRouteName = WoodYardRoute.HOME.name
+                                routeName = WoodYardRoute.NEW_SALE.name
+                            }
+                            HomeActionId.WOOD_IN -> {
+                                previousRouteName = WoodYardRoute.HOME.name
+                                routeName = WoodYardRoute.WOOD_IN.name
+                            }
                             HomeActionId.RECEIVE_MONEY,
                             HomeActionId.LABOUR,
                             HomeActionId.CLOSE_DAY -> showMessage("This screen has not been implemented yet.")
@@ -137,7 +150,7 @@ fun WoodYardApp() {
                     state = NewSaleScreenUiState(
                         measurementCft = pendingCft?.toBigDecimalOrNull(),
                     ),
-                    onBack = { routeName = WoodYardRoute.HOME.name },
+                    onBack = { routeName = previousRoute.name },
                     onChooseCustomer = { showMessage("Customer records are not connected yet.") },
                     onOpenCategories = { openCategories(WoodYardRoute.NEW_SALE) },
                     onSelectCategory = {},
@@ -149,7 +162,7 @@ fun WoodYardApp() {
 
                 WoodYardRoute.WOOD_IN -> WoodInScreen(
                     state = WoodInScreenUiState(),
-                    onBack = { routeName = WoodYardRoute.HOME.name },
+                    onBack = { routeName = previousRoute.name },
                     onChooseSupplier = { showMessage("Supplier records are not connected yet.") },
                     onChooseWood = { openCategories(WoodYardRoute.WOOD_IN) },
                     onMeasureWood = { openCalculator(WoodYardRoute.WOOD_IN) },
