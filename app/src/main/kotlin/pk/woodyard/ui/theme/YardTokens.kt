@@ -1,9 +1,9 @@
 package pk.woodyard.ui.theme
 
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 
 /**
@@ -72,12 +72,12 @@ object YardRadii {
 }
 
 object YardShapes {
-    val tag: Shape = RoundedCornerShape(YardRadii.tag)
-    val segment: Shape = RoundedCornerShape(YardRadii.segment)
-    val control: Shape = RoundedCornerShape(YardRadii.control)
-    val card: Shape = RoundedCornerShape(YardRadii.card)
-    val hero: Shape = RoundedCornerShape(YardRadii.hero)
-    val pill: Shape = CircleShape
+    val tag: CornerBasedShape = RoundedCornerShape(YardRadii.tag)
+    val segment: CornerBasedShape = RoundedCornerShape(YardRadii.segment)
+    val control: CornerBasedShape = RoundedCornerShape(YardRadii.control)
+    val card: CornerBasedShape = RoundedCornerShape(YardRadii.card)
+    val hero: CornerBasedShape = RoundedCornerShape(YardRadii.hero)
+    val pill: CornerBasedShape = CircleShape
 }
 
 object YardShadows {
