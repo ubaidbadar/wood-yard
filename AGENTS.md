@@ -2,28 +2,45 @@
 
 Read the complete `.agent/skills/kotlin-android-excellence/SKILL.md` before Android planning, implementation, review or QA. Follow its requirements and inspect affected code before changing it.
 
-## Project shape
+## Current repository state
 
-- This is a single-module Kotlin/Jetpack Compose Android app in `:app`.
+- This is a single-module Kotlin/Jetpack Compose Android scaffold in `:app`.
 - The application namespace and package are `pk.woodyard`.
-- Shared visual tokens live in `ui/theme`; reusable controls, artwork and overlays live in `ui/components`.
-- Feature screens live under `ui/home`, `ui/entry`, `ui/sale`, `ui/calculator`, `ui/woodin`, `ui/stock` and `ui/categories`.
-- Typed shared form state lives in `ui/forms`; reusable UI models and reference-only preview data live in `ui/model`.
-- Keep timber measurements, settlement calculations and stock valuation pure Kotlin in `domain`.
+- Feature screens, prototype data, business calculations and feature tests have intentionally been removed. Do not assume product workflows are implemented.
+- Keep the current scaffold buildable while adding features incrementally.
+
+## Project structure
+
+- `MainActivity.kt` is the minimal Android entry point.
+- `ui/theme` contains the shared Wood Yard palette, typography, shapes, spacing and sizing tokens.
+- `ui/icons` contains the typed icon registry and Compose wrapper.
+- `app/src/main/res/drawable/ic_*.xml` contains the supplied native vector icon assets.
+- Reserved feature packages: `ui/home`, `ui/entry`, `ui/sale`, `ui/calculator`, `ui/woodin`, `ui/stock` and `ui/categories`.
+- Reserved shared packages: `ui/components`, `ui/forms` and `ui/model`.
+- `domain` is reserved for pure Kotlin business rules.
+- `app/src/test` mirrors the source package structure for future tests.
+- Preserve the original Gradle setup, CI/CD workflows, documentation and `.agent/skills` unless a task explicitly requires changing them.
+
+## Icon contract
+
+- Use the 41 supplied VectorDrawable assets and the `WoodYardIcon` Compose wrapper; do not introduce emoji, raster replacements, Material icon substitutes or duplicate path definitions.
+- Keep the 24 × 24 viewport, 1.75 px stroke, round caps/joins and transparent fill consistent with the source sheet.
+- Use `YardIconSize` tokens (16, 18, 20, 24 or 28 dp) instead of arbitrary repeated sizes.
+- The wrapper inherits `LocalContentColor` by default. Keep icon color aligned with surrounding text unless a semantic color is intentional.
+- Standalone icons need a meaningful content description. Pass null only for decorative icons or when adjacent text already provides the same accessible name.
 
 ## Product boundaries
 
 - Do not copy Qist authentication, device-locker behavior, backend URLs, Firebase configuration, credentials or product logic into Wood Yard.
-- The current Wood Yard app is a UI prototype. Sample figures and local preview updates are not persisted or synchronized business records.
-- Do not claim a sale, wood-in entry or category change is persisted until a real repository and backend/local data source are implemented.
-- Photo picking/upload, history, cutting, stock adjustment, print and WhatsApp actions remain disconnected until their requirements and integrations are implemented.
-- Do not add a fake API/query layer. Introduce shared query and mutation infrastructure only when real data sources and operations are added.
+- Do not add a fake API/query layer. Introduce repositories, persistence and shared query/mutation infrastructure only when real data contracts and operations are defined.
+- Never claim purchases, sales, payments, stock, invoices or category changes are saved until a real data source and persistence contract are implemented.
+- Photo upload, QR verification, WhatsApp delivery, printing, cutting and stock adjustment must remain unimplemented until their requirements and integrations are defined.
 
 ## Engineering expectations
 
-- Reuse theme tokens, `YardFormState` and shared components instead of creating screen-specific duplicates.
-- Keep one clear owner for mutable form state; use typed field identifiers and validation.
-- Keep feature-specific validation with its form/domain and generic state/submission behavior in the shared form owner.
+- Follow the complete Kotlin Android excellence skill.
+- Reuse theme tokens and centralized components as real features are introduced; avoid screen-specific duplicates.
+- Keep mutable state ownership clear and business rules in pure Kotlin where practical.
 - Avoid deprecated APIs, speculative dependencies and unnecessary abstractions.
-- Verify calculations with unit tests and report build, lint and device checks accurately.
-- The main-branch Play Store workflow requires repository Actions secrets; never commit signing keys or service-account JSON.
+- Verify build, lint, unit tests and relevant device behavior; report checks accurately.
+- Never commit signing keys, service-account JSON, credentials or secrets.

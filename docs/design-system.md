@@ -2,7 +2,7 @@
 
 ## Visual direction
 
-A calm, warm light interface with a forest-green primary, charcoal text, white surfaces and restrained pastel accents. The reference uses large rounded surfaces, generous spacing and clear numeric hierarchy.
+A calm, warm light interface with a forest-green primary, charcoal text, white surfaces and restrained pastel accents. Preserve the established palette and use clear numeric hierarchy with generous spacing.
 
 ## Tokens
 
@@ -30,27 +30,25 @@ A calm, warm light interface with a forest-green primary, charcoal text, white s
 - Interactive controls should retain at least 48dp touch targets.
 - Shared dimensions and spacing belong in `YardSizes` and `YardSpacing`, not repeated screen-local constants.
 
-## Shared components
+## Iconography
 
-- `YardCard`: consistent surface, radius and internal padding.
-- `YardPrimaryButton` / `YardSecondaryButton`: shared action sizing, shape and semantic variants.
-- `YardIconTile`: pastel icon badge used by quick actions and activity rows.
-- `YardPageHeader`: consistent back/title row.
-- `YardReadOnlyField` / `YardInputField` / `YardNumberField`: shared measurement display and controlled entry.
-- `YardSearchField`: controlled search field with internally managed clear affordance.
-- `YardUnitSelector`: controlled unit value with per-instance menu state.
-- `YardInfoBanner` / `YardAmountRow`: consistent explanatory and financial breakdown rows.
-- `YardStickyFooter`: shared pinned action area.
-- `YardModalBottomSheet`: shared modal shape, colors, drag handle and system-inset behavior.
-- `YardWoodArtwork`: one Canvas renderer for the six wood/sawdust appearances; category artwork is not reimplemented in each feature.
+The supplied icon sheet is the source of truth for these 41 application icons:
 
-## Forms and state ownership
+home, layers, book, grid, plus, back, chev, truck, tag, saw, users, wallet, up, down, send, shield, bell, log, alert, phone, user, file, chart, lock, cloud, copy, check, share, search, x, edit, trash, calendar, download, filter, clock, scale, globe, settings, qr, printer.
 
-- `YardFormState<T, F>` owns typed form values, field errors, validation, form-level errors, reset and duplicate-submit protection.
-- Feature forms own their typed models and validation rules; screens bind values and callbacks to shared fields.
-- Small transient presentation state (such as a unit menu or measurement sheet visibility) stays inside the component/screen that owns that interaction.
-- No remote query/mutation infrastructure is added until a real repository/API contract exists.
+- Each icon is a native Android VectorDrawable in `app/src/main/res/drawable/ic_<name>.xml`.
+- Use a 24 × 24 viewport and a 1.75 px outline stroke.
+- Keep rounded stroke caps and joins, transparent fill and the original path geometry.
+- Use `WoodYardIcon` from `ui/icons/WoodYardIcons.kt`; its tint defaults to Compose `LocalContentColor`, so icons follow surrounding text.
+- Use only the shared size tokens: 16dp (small pills), 18dp (chips), 20dp (buttons), 24dp (tabs/lists) and 28dp (round add action).
+- The wrapper supplies an accessible name by default. Pass a null content description only for decorative icons or when nearby text already expresses the same meaning.
+- Do not replace these icons with emoji, PNGs, Material icons or duplicated Compose path drawings.
 
-## Screen composition
+## Project foundation
 
-Feature screens own their content and workflow state; shared primitives own recurring visual behavior. Do not duplicate card, field, button, wood texture or overlay styling in feature files. Timber formulas, supplier settlement and stock valuation live in pure Kotlin domain functions and are verified independently of Compose.
+- `ui/theme/WoodYardTheme.kt` owns the shared palette, typography, shapes, spacing and sizing.
+- `ui/icons` owns the icon registry and rendering wrapper.
+- `ui/components`, `ui/forms`, `ui/model` and the feature packages are reserved for future reusable UI and workflows.
+- `domain` is reserved for pure Kotlin business rules.
+
+The repository is currently a clean scaffold. Feature screens, form infrastructure, sample data and business calculations are intentionally absent. As features are added, build shared components only for recurring patterns and keep each feature's state and validation ownership explicit.
