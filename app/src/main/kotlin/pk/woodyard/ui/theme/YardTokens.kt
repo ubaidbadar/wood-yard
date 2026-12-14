@@ -26,6 +26,7 @@ object YardColors {
     val PositiveContainer = Color(0xFFE1EDE5)
     val PositiveContent = Color(0xFF14442E)
     val PositiveValue = Color(0xFF17694A)
+    val ProgressAmber = Color(0xFFE8A93B)
 
     val WarningContainer = Color(0xFFFFF1D6)
     val WarningContent = Color(0xFF7A4300)
