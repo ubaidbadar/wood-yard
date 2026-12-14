@@ -31,6 +31,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import pk.woodyard.ui.icons.YardIcon
 import pk.woodyard.ui.icons.YardIconSize
 import pk.woodyard.ui.icons.WoodYardIcon
@@ -114,6 +115,20 @@ fun YardHeroCard(
     }
 }
 
+/** Uppercase 12sp/600 section label with the reference's 0.06em tracking. */
+@Composable
+fun YardSectionLabel(
+    text: String,
+    modifier: Modifier = Modifier,
+) {
+    Text(
+        text = text.uppercase(java.util.Locale.ROOT),
+        modifier = modifier,
+        style = YardTypeScale.label.copy(letterSpacing = 0.72.sp),
+        color = YardColors.Muted,
+    )
+}
+
 /** Compact white metric tile: 4dp label/value gap and 20sp bold amount. */
 @Composable
 fun YardMetricTile(
@@ -128,6 +143,32 @@ fun YardMetricTile(
         Text(text = label, style = YardTypeScale.small, color = YardColors.Muted)
         Text(text = value, style = YardTypeScale.headingBold, color = YardColors.Ink)
     }
+}
+
+enum class YardAmountTone {
+    NORMAL,
+    POSITIVE,
+    NEGATIVE,
+}
+
+/** Tabular amount text with the reference's positive and destructive value colors. */
+@Composable
+fun YardAmountText(
+    text: String,
+    modifier: Modifier = Modifier,
+    tone: YardAmountTone = YardAmountTone.NORMAL,
+) {
+    val color = when (tone) {
+        YardAmountTone.NORMAL -> YardColors.Ink
+        YardAmountTone.POSITIVE -> YardColors.PositiveValue
+        YardAmountTone.NEGATIVE -> YardColors.DestructiveContent
+    }
+    Text(
+        text = text,
+        modifier = modifier,
+        style = YardTypeScale.bodySemibold,
+        color = color,
+    )
 }
 
 enum class YardIconTone {
