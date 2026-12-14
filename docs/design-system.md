@@ -124,7 +124,7 @@ Shadow rendering is platform-dependent in Compose; the centralized colors and el
 - `ui/components/YardButtons.kt`: primary, secondary, icon and raised actions.
 - `ui/components/YardFields.kt`: controlled standard, compact and large-number fields.
 - `ui/components/YardSelectionControls.kt`: chips, segmented control and avatar selector.
-- `ui/components/YardCards.kt`: cards, hero, metric tiles, rows, pills, progress, notices and empty states.
+- `ui/components/YardCards.kt`: cards, hero, metric tiles, section labels, tabular amount text, rows, pills, progress, notices and empty states.
 - `ui/components/YardNavigation.kt`: headers, five-place bottom bar, screen content and sticky action bar.
 - `ui/components/YardComponentPreviews.kt`: 390dp Compose preview gallery.
 - `domain/formatting/YardFormatters.kt`: shared money, weight, date and time formatting.
