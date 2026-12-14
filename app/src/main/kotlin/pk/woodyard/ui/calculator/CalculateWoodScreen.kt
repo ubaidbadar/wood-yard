@@ -1,6 +1,7 @@
 package pk.woodyard.ui.calculator
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -334,35 +335,74 @@ private fun SawnSizeEditor(
                 color = YardColors.Primary,
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
-            YardInputField(
-                label = "Length ft",
-                state = length,
-                compact = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                modifier = Modifier.weight(1f),
-            )
-            YardInputField(
-                label = "Width in",
-                state = width,
-                compact = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                modifier = Modifier.weight(1f),
-            )
-            YardInputField(
-                label = "Thick in",
-                state = thickness,
-                compact = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                modifier = Modifier.weight(1f),
-            )
-            YardInputField(
-                label = "Pieces",
-                state = pieces,
-                compact = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                modifier = Modifier.weight(1f),
-            )
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            if (maxWidth < 340.dp) {
+                Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
+                    YardInputField(
+                        label = "Length ft",
+                        state = length,
+                        compact = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        modifier = Modifier.weight(1f),
+                    )
+                    YardInputField(
+                        label = "Width in",
+                        state = width,
+                        compact = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        modifier = Modifier.weight(1f),
+                    )
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
+                    YardInputField(
+                        label = "Thick in",
+                        state = thickness,
+                        compact = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        modifier = Modifier.weight(1f),
+                    )
+                    YardInputField(
+                        label = "Pieces",
+                        state = pieces,
+                        compact = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        modifier = Modifier.weight(1f),
+                    )
+                    }
+                }
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
+                    YardInputField(
+                        label = "Length ft",
+                        state = length,
+                        compact = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        modifier = Modifier.weight(1f),
+                    )
+                    YardInputField(
+                        label = "Width in",
+                        state = width,
+                        compact = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        modifier = Modifier.weight(1f),
+                    )
+                    YardInputField(
+                        label = "Thick in",
+                        state = thickness,
+                        compact = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        modifier = Modifier.weight(1f),
+                    )
+                    YardInputField(
+                        label = "Pieces",
+                        state = pieces,
+                        compact = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
         }
     }
 }
