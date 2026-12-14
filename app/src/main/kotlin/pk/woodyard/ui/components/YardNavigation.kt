@@ -220,8 +220,8 @@ fun YardScreenContent(
             .fillMaxSize()
             .background(YardColors.Background)
             .padding(
-                start = YardSpacing.md,
-                end = YardSpacing.md,
+                start = YardDimensions.pageHorizontalInset,
+                end = YardDimensions.pageHorizontalInset,
                 top = YardDimensions.pageTopSpace,
             ),
         verticalArrangement = Arrangement.spacedBy(YardSpacing.sm),
