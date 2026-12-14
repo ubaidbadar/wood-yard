@@ -31,6 +31,7 @@ import pk.woodyard.ui.components.YardDivider
 import pk.woodyard.ui.components.YardEmptyState
 import pk.woodyard.ui.components.YardIconTone
 import pk.woodyard.ui.components.YardInputField
+import pk.woodyard.ui.components.YardInfoBanner
 import pk.woodyard.ui.components.YardPrimaryButton
 import pk.woodyard.ui.components.YardScrollablePage
 import pk.woodyard.ui.components.YardSecondaryButton
@@ -80,6 +81,13 @@ fun NewSaleScreen(
             title = "New sale",
             onBack = onBack,
         )
+
+        if (state.measurementCft != null) {
+            YardInfoBanner(
+                text = "Measurement ready: " + YardFormatters.cubicFeet(state.measurementCft),
+                icon = YardIcon.SCALE,
+            )
+        }
 
         YardCard {
             if (state.customerName == null) {
