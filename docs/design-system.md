@@ -63,7 +63,7 @@ Routine spacing is limited to `4, 8, 12, 16, 24 dp`.
 | Segmented control | 52dp height, 16dp radius, 4dp inset, selected 12dp radius |
 | Standard field | 56dp height, 16dp horizontal inset, 16dp radius, 1dp border |
 | Large-number field | 80dp height, 28sp/700 value |
-| Compact grid field | 48dp height, 12dp horizontal inset |
+| Compact grid field | 48dp height, 12dp horizontal inset; three-column grid is 1fr / 72dp / 72dp with 8dp gaps |
 | Card | White, 20dp radius, 16dp inset, 12dp internal gap, 1dp border |
 | Hero card | Primary, 24dp radius, 20dp inset, subtle diagonal 2dp/14dp stripe |
 | Metric tile | Standard card, 4dp label/value gap, 20sp/700 value |
