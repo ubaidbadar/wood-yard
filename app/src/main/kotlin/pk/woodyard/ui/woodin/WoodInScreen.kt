@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import java.math.BigDecimal
 import pk.woodyard.domain.formatting.YardFormatters
 import pk.woodyard.ui.components.YardAmountRow
+import pk.woodyard.ui.components.YardAdaptiveFieldPair
 import pk.woodyard.ui.components.YardBottomActionBar
 import pk.woodyard.ui.components.YardCard
 import pk.woodyard.ui.components.YardEmptyState
@@ -142,39 +143,39 @@ fun WoodInScreen(
             }
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
-            Column(modifier = Modifier.weight(1f)) {
+        YardAdaptiveFieldPair(
+            first = {
                 YardInputField(
                     label = "Buying rate per CFT",
                     state = buyingRateState,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 )
-            }
-            Column(modifier = Modifier.weight(1f)) {
+            },
+            second = {
                 YardInputField(
                     label = "Transport and loading",
                     state = transportState,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 )
-            }
-        }
+            },
+        )
 
-        Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
-            Column(modifier = Modifier.weight(1f)) {
+        YardAdaptiveFieldPair(
+            first = {
                 YardInputField(
                     label = "Vehicle number",
                     state = vehicleState,
                 )
-            }
-            Column(modifier = Modifier.weight(1f)) {
+            },
+            second = {
                 YardSecondaryButton(
                     text = "Photo of load",
                     onClick = onPhotoRequested,
                     enabled = false,
                     leadingIcon = YardIcon.FILE,
                 )
-            }
-        }
+            },
+        )
 
         YardCard {
             YardAmountRow(
