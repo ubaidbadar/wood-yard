@@ -1,5 +1,6 @@
 package pk.woodyard.ui.woodin
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -41,6 +42,7 @@ fun WoodInScreen(
     onBack: () -> Unit,
     onChooseSupplier: () -> Unit,
     onChooseWood: () -> Unit,
+    onMeasureWood: () -> Unit,
     onPhotoRequested: () -> Unit,
     onSaveRequested: () -> Unit,
 ) {
@@ -98,7 +100,12 @@ fun WoodInScreen(
                             color = YardColors.Muted,
                         )
                     }
-                    Text("Change", style = YardTypeScale.bodySemibold, color = YardColors.Primary)
+                    Text(
+                        "Change",
+                        modifier = Modifier.clickable(onClick = onChooseSupplier),
+                        style = YardTypeScale.bodySemibold,
+                        color = YardColors.Primary,
+                    )
                 }
             }
         }
@@ -137,7 +144,12 @@ fun WoodInScreen(
                             style = YardTypeScale.headingBold,
                             color = YardColors.Ink,
                         )
-                        Text("Measure", style = YardTypeScale.smallMedium, color = YardColors.Primary)
+                        Text(
+                            "Measure",
+                            modifier = Modifier.clickable(onClick = onMeasureWood),
+                            style = YardTypeScale.smallMedium,
+                            color = YardColors.Primary,
+                        )
                     }
                 }
             }
@@ -252,6 +264,7 @@ private fun WoodInScreenPreview() {
         onBack = {},
         onChooseSupplier = {},
         onChooseWood = {},
+        onMeasureWood = {},
         onPhotoRequested = {},
         onSaveRequested = {},
     )
