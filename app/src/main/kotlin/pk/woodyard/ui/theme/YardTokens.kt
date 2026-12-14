@@ -109,6 +109,8 @@ object YardShapes {
     val control: CornerBasedShape = RoundedCornerShape(YardRadii.control)
     val card: CornerBasedShape = RoundedCornerShape(YardRadii.card)
     val hero: CornerBasedShape = RoundedCornerShape(YardRadii.hero)
+    val notice: CornerBasedShape = RoundedCornerShape(YardRadii.notice)
+    val toast: CornerBasedShape = RoundedCornerShape(YardRadii.toast)
     val pill: CornerBasedShape = RoundedCornerShape(50)
 }
 
