@@ -79,6 +79,7 @@ data class NewSaleScreenUiState(
     val previousRatePerCft: BigDecimal? = null,
     val otherLines: List<SaleLineUiModel> = emptyList(),
     val woodSubtotal: BigDecimal? = null,
+    val total: BigDecimal? = null,
     val transport: BigDecimal? = null,
     val discount: BigDecimal? = null,
     val cashPaid: BigDecimal? = null,
