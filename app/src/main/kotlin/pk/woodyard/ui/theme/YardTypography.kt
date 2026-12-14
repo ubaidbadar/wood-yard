@@ -72,7 +72,8 @@ object YardTypeScale {
  * Material 3 component roles mapped to the six reference type roles.
  * Every role explicitly uses the same bundled Inter family.
  */
-val YardTypography = Typography(
+val YardTypography: Typography by lazy(LazyThreadSafetyMode.PUBLICATION) {
+    Typography(
     displayLarge = YardTypeScale.display,
     displayMedium = YardTypeScale.display,
     displaySmall = YardTypeScale.title,
@@ -87,5 +88,6 @@ val YardTypography = Typography(
     bodySmall = YardTypeScale.labelRegular,
     labelLarge = YardTypeScale.button,
     labelMedium = YardTypeScale.label,
-    labelSmall = YardTypeScale.label,
-)
+        labelSmall = YardTypeScale.label,
+    )
+}
