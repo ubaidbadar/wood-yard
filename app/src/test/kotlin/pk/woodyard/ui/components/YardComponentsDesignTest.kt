@@ -16,6 +16,7 @@ class YardComponentsDesignTest {
         assertEquals(Color(0xFFB9C4BD), YardColors.PrimaryDisabled)
         assertEquals(Color(0xFFE3DED2), YardColors.FieldBorder)
         assertEquals(Color(0xFF8A1F14), YardColors.DestructiveContent)
+        assertEquals(Color(0xFF17694A), YardColors.PositiveValue)
         assertEquals(56f, YardDimensions.button.value, 0f)
         assertEquals(56f, YardDimensions.field.value, 0f)
         assertEquals(80f, YardDimensions.largeNumberField.value, 0f)
