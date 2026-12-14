@@ -118,7 +118,7 @@ private enum class EntryOption(
         YardColors.NeutralContainer,
         YardColors.NeutralContent,
     ),
-)
+}
 
 @Composable
 private fun WoodYardApp() {
