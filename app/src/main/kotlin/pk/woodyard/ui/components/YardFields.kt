@@ -5,11 +5,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -33,6 +35,28 @@ import pk.woodyard.ui.theme.YardDimensions
 import pk.woodyard.ui.theme.YardShapes
 import pk.woodyard.ui.theme.YardSpacing
 import pk.woodyard.ui.theme.YardTypeScale
+
+/**
+ * Three-column field row from DS_Controls: flexible first field, two fixed 72dp fields,
+ * and 8dp gaps. Each slot should contain a compact YardInputField.
+ */
+@Composable
+fun YardInputGrid(
+    first: @Composable () -> Unit,
+    second: @Composable () -> Unit,
+    third: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(modifier = Modifier.weight(1f)) { first() }
+        Box(modifier = Modifier.width(72.dp)) { second() }
+        Box(modifier = Modifier.width(72.dp)) { third() }
+    }
+}
 
 /**
  * Controlled field matching DS_Controls. The field owns focus presentation only;
