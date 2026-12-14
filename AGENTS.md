@@ -2,28 +2,50 @@
 
 Read the complete `.agent/skills/kotlin-android-excellence/SKILL.md` before Android planning, implementation, review or QA. Follow its requirements and inspect affected code before changing it.
 
-## Project shape
+## Current repository state
 
-- This is a single-module Kotlin/Jetpack Compose Android app in `:app`.
-- The application namespace and package are `pk.woodyard`.
-- Shared visual tokens live in `ui/theme`; reusable controls, artwork and overlays live in `ui/components`.
-- Feature screens live under `ui/home`, `ui/entry`, `ui/sale`, `ui/calculator`, `ui/woodin`, `ui/stock` and `ui/categories`.
-- Typed shared form state lives in `ui/forms`; reusable UI models and reference-only preview data live in `ui/model`.
-- Keep timber measurements, settlement calculations and stock valuation pure Kotlin in `domain`.
+- Single-module Kotlin / Jetpack Compose Android scaffold in `:app`.
+- Application namespace and package: `pk.woodyard`.
+- Previous feature screens, prototype data, business calculations and feature tests were intentionally removed.
+- The app currently launches a themed empty Compose surface. Do not assume business workflows are implemented.
+
+## Project structure
+
+- `MainActivity.kt`: minimal Android entry point.
+- `ui/theme`: canonical design tokens, typography and Material 3 theme.
+- `ui/icons`: typed vector icon registry and Compose wrapper.
+- `app/src/main/res/drawable/ic_*.xml`: supplied native VectorDrawable assets.
+- `app/src/main/res/font/inter_variable.ttf`: bundled Inter variable font.
+- `app/src/main/assets/fonts/Inter-OFL.txt`: bundled Inter SIL Open Font License.
+- `domain/formatting`: shared presentation formatters for money, wood weight, date and time.
+- Reserved feature packages: `ui/home`, `ui/entry`, `ui/sale`, `ui/calculator`, `ui/woodin`, `ui/stock` and `ui/categories`.
+- Reserved shared packages: `ui/components`, `ui/forms` and `ui/model`.
+- Preserve the original Gradle setup, CI/CD workflows, Android configuration and `.agent/skills` unless a task explicitly requires changing them.
+
+## Mandatory visual system
+
+The supplied [Lakri design system](docs/design-system.md) is the single source of truth. Do not approximate it with default Material 3 styling.
+
+- Use the bundled Inter family and `YardTypography`; no additional font families.
+- Use `YardColors`, `YardSpacing`, `YardDimensions`, `YardRadii`, `YardShapes` and `YardShadows`; do not hard-code colors or routine dimensions in screens.
+- Keep tabular figures for numeric values.
+- The reference defines a light palette only. Do not add dynamic colors or invent a dark theme.
+- Use `YardFormatters` for money, weight, date and time display.
+- Use `WoodYardIcon` and the 41 supplied VectorDrawable resources; do not use emoji, PNG icon replacements or a second icon library.
+- Keep standalone icon accessibility labels; pass null only for decorative icons or icons duplicated by adjacent text.
 
 ## Product boundaries
 
 - Do not copy Qist authentication, device-locker behavior, backend URLs, Firebase configuration, credentials or product logic into Wood Yard.
-- The current Wood Yard app is a UI prototype. Sample figures and local preview updates are not persisted or synchronized business records.
-- Do not claim a sale, wood-in entry or category change is persisted until a real repository and backend/local data source are implemented.
-- Photo picking/upload, history, cutting, stock adjustment, print and WhatsApp actions remain disconnected until their requirements and integrations are implemented.
-- Do not add a fake API/query layer. Introduce shared query and mutation infrastructure only when real data sources and operations are added.
+- Do not add fake APIs, sample records or local-only success states that look persisted.
+- Do not claim purchases, sales, payments, stock, invoices or category changes are saved until a real data source and persistence contract are implemented.
+- Photo upload, QR verification, WhatsApp delivery, printing, cutting and stock adjustment remain unimplemented until their requirements and integrations are defined.
 
 ## Engineering expectations
 
-- Reuse theme tokens, `YardFormState` and shared components instead of creating screen-specific duplicates.
-- Keep one clear owner for mutable form state; use typed field identifiers and validation.
-- Keep feature-specific validation with its form/domain and generic state/submission behavior in the shared form owner.
+- Follow the complete Kotlin Android excellence skill.
+- Reuse the design system and existing components before creating new variants.
+- Keep mutable state ownership clear and business rules in pure Kotlin where practical.
 - Avoid deprecated APIs, speculative dependencies and unnecessary abstractions.
-- Verify calculations with unit tests and report build, lint and device checks accurately.
-- The main-branch Play Store workflow requires repository Actions secrets; never commit signing keys or service-account JSON.
+- Verify build, unit tests, lint and relevant device behavior; report checks accurately.
+- Never commit signing keys, service-account JSON, credentials or secrets.

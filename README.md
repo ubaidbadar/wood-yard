@@ -1,42 +1,48 @@
 # Wood Yard
 
-An Android UI prototype for a wood-yard sales, purchasing and stock workflow, built with Kotlin and Jetpack Compose.
+Kotlin and Jetpack Compose Android foundation for the Wood Yard business-management app.
 
-## Included screens
+## Current state
 
-- Home dashboard with cash summary, quick actions, receivables/payables, recent activity and bottom navigation.
-- Add-entry bottom sheet.
-- New sale screen with customer, wood types, quantity/rate summary and paid-now field.
-- Sawn wood calculator with multiple size rows and live CFT calculation.
-- Sale confirmation preview with bill totals and balance breakdown.
-- Wood in: supplier advance, round-log measurements, buying rate, transport/loading, vehicle, supplier settlement and landed cost.
-- Stock: buying-rate valuation, category quantities, low-stock indication, cutting and adjustment entry points.
-- Categories and rates: searchable category list with buying, wholesale and selling rates.
-- Edit category: wood artwork, unit, low-stock threshold, buying/selling/wholesale/minimum rates and rate-history entry point.
+The repository has been reset to a clean scaffold. Previous feature screens, prototype data, business calculations and feature-specific tests were removed so the product can be rebuilt deliberately. The app currently launches a themed empty Compose surface; purchasing, stock, sales and accounting workflows are not implemented.
 
-## Shared design system
+## Preserved foundation
 
-The shared design system lives under `app/src/main/kotlin/pk/woodyard/ui`:
+- Single-module Android project (`:app`) using Kotlin and Jetpack Compose.
+- Application ID and namespace: `pk.woodyard`.
+- Existing Gradle wrapper, version catalog, Android manifest and platform resources.
+- Original package layout for domain, shared UI, theme, forms, models and feature areas.
+- Kotlin Android excellence skill and repository instructions under `.agent/skills` and `AGENTS.md`.
+- GitHub Actions CI and Google Play internal-testing release workflows.
 
-- `theme/WoodYardTheme.kt`: palette, typography, shapes, spacing and sizing tokens.
-- `components/WoodYardComponents.kt`: cards, buttons, text/number/search fields, unit selector, info banner, amount row, sticky footer and shared modal bottom sheet.
-- `components/YardWoodArtwork.kt`: one shared wood-grain/sawdust renderer used by sale, stock, category and wood-in screens.
-- `forms/YardFormState.kt`: typed form values, field errors, validation, saved-state support and duplicate-submit protection.
-- `model`: shared category/unit models and the reference-only sample data used by the prototype.
-- `domain`: pure timber-volume, wood-in settlement and stock-valuation calculations.
+## Design system
 
-Feature screens compose these shared primitives instead of restyling repeated controls independently.
+The supplied Lakri design-system HTML is the source of truth. See [docs/design-system.md](docs/design-system.md).
 
-## Run and verify
+- Bundled Inter 4.1 variable font (offline), with the SIL OFL license bundled in `app/src/main/assets/fonts/Inter-OFL.txt`.
+- Exact light color palette, type scale, tabular numerals, spacing, corner radii, component dimensions and shadows.
+- Centralized Compose Material 3 theme and design tokens.
+- Shared money, wood-weight, date and time formatting.
+- 41 native Android VectorDrawable icons with a typed Compose registry.
 
-Open the project in Android Studio or run:
+## Project layout
+
+- `app/src/main/kotlin/pk/woodyard`: Android entry point and product packages.
+- `ui/theme`: centralized design tokens, Inter typography and app theme.
+- `ui/icons`: typed vector icon registry and Compose wrapper.
+- `domain/formatting`: shared display formatters.
+- `ui/home`, `ui/entry`, `ui/sale`, `ui/calculator`, `ui/woodin`, `ui/stock`, `ui/categories`: reserved feature packages.
+- `ui/components`, `ui/forms`, `ui/model`: reserved shared UI infrastructure packages.
+- `app/src/test`: unit tests for shared design tokens and formatting rules.
+
+## Build and verify
 
 ```bash
 ./gradlew :app:assembleDebug :app:bundleRelease :app:test :app:lintDebug :app:lintRelease
 ```
 
-## Current integration boundary
+The GitHub Actions CI workflow runs build, lint and unit-test checks. The main-branch Play Store workflow is preserved; merging app changes to `main` can trigger an internal-testing release when the required signing and Play Console secrets are configured.
 
-This is still a UI prototype. Reference figures and category records are in-memory sample data; local preview actions can update the current session but are not persisted to a database or backend. Load/category photo selection, wood-in history, rate history, cutting, stock adjustment, WhatsApp and printing are not connected yet. The save flows do not claim server/database persistence.
+## Product boundaries
 
-The Google Play internal-testing workflow runs on pushes to `main`. Configure the upload keystore and Play service-account secrets as documented in [docs/PLAY_STORE_RELEASE.md](docs/PLAY_STORE_RELEASE.md) before expecting automatic publication.
+No backend, authentication, database, persistence, synchronization, QR verification, WhatsApp delivery, printing or live business workflow is implemented in this scaffold. Do not represent preview or local-only behavior as a saved business record. Do not copy Qist credentials, APIs, authentication or device-locker behavior into Wood Yard.

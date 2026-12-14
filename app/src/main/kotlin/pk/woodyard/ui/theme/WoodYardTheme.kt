@@ -1,115 +1,80 @@
 package pk.woodyard.ui.theme
 
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Typography
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
-internal object YardColors {
-    val Background = Color(0xFFF5F4F1)
-    val Surface = Color(0xFFFFFFFF)
-    val Ink = Color(0xFF18211D)
-    val Muted = Color(0xFF68716C)
-    val Primary = Color(0xFF155A43)
-    val PrimaryDark = Color(0xFF104A37)
-    val PrimarySoft = Color(0xFFE4F0E9)
-    val Border = Color(0xFFD0D4D0)
-    val Divider = Color(0xFFE6E8E4)
-
-    val Mint = Color(0xFFE5F1EB)
-    val MintStrong = Color(0xFFDCEDE5)
-    val Peach = Color(0xFFF5E8DD)
-    val Sand = Color(0xFFF9ECDD)
-    val BlueSoft = Color(0xFFE5EFF8)
-    val Lavender = Color(0xFFF0EAF8)
-    val Pink = Color(0xFFFBE8E6)
-    val GraySoft = Color(0xFFECEFED)
-    val TealSoft = Color(0xFFE1F1EF)
-
-    val Brown = Color(0xFF955018)
-    val Blue = Color(0xFF27658F)
-    val Purple = Color(0xFF68499A)
-    val Red = Color(0xFFB43B33)
-    val Teal = Color(0xFF14756D)
-    val Orange = Color(0xFFB85B12)
-    val LowStockSurface = Color(0xFFF8EBDD)
-    val LowStockText = Color(0xFF955018)
-    val WoodAccent = Color(0xFFE9D8A8)
-}
-
-internal object YardShapes {
-    val Card = RoundedCornerShape(24.dp)
-    val LargeCard = RoundedCornerShape(30.dp)
-    val Button = RoundedCornerShape(18.dp)
-    val Field = RoundedCornerShape(14.dp)
-    val IconTile = RoundedCornerShape(22.dp)
-    val Sheet = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)
-}
-
-internal object YardSpacing {
-    val Screen = 20.dp
-    val Section = 16.dp
-    val Card = 18.dp
-    val Item = 12.dp
-}
-
-internal object YardSizes {
-    val TouchTarget = 48.dp
-    val PrimaryActionHeight = 60.dp
-    val InputHeight = 56.dp
-    val SearchHeight = 64.dp
-    val Thumbnail = 64.dp
-    val Icon = 24.dp
-}
-
-private val YardTypography = Typography().run {
-    copy(
-        displayLarge = displayLarge.copy(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold),
-        displayMedium = displayMedium.copy(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold),
-        headlineLarge = headlineLarge.copy(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold, fontSize = 30.sp),
-        headlineMedium = headlineMedium.copy(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold),
-        headlineSmall = headlineSmall.copy(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold),
-        titleLarge = titleLarge.copy(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold),
-        titleMedium = titleMedium.copy(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.SemiBold),
-        titleSmall = titleSmall.copy(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.SemiBold),
-        bodyLarge = bodyLarge.copy(fontFamily = FontFamily.SansSerif),
-        bodyMedium = bodyMedium.copy(fontFamily = FontFamily.SansSerif),
-        bodySmall = bodySmall.copy(fontFamily = FontFamily.SansSerif),
-        labelLarge = labelLarge.copy(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.SemiBold),
-        labelMedium = labelMedium.copy(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Medium),
-    )
-}
-
-private val YardColorScheme = lightColorScheme(
+private val YardLightColorScheme = lightColorScheme(
     primary = YardColors.Primary,
-    onPrimary = Color.White,
-    primaryContainer = YardColors.PrimarySoft,
-    onPrimaryContainer = YardColors.Ink,
-    secondary = YardColors.Brown,
-    onSecondary = Color.White,
+    onPrimary = YardColors.Surface,
+    primaryContainer = YardColors.PositiveContainer,
+    onPrimaryContainer = YardColors.PositiveContent,
+    secondary = YardColors.Muted,
+    onSecondary = YardColors.Surface,
+    secondaryContainer = YardColors.NeutralContainer,
+    onSecondaryContainer = YardColors.NeutralContent,
+    tertiary = YardColors.WarningContent,
+    onTertiary = YardColors.Surface,
+    tertiaryContainer = YardColors.AmberContainer,
+    onTertiaryContainer = YardColors.AmberContent,
     background = YardColors.Background,
     onBackground = YardColors.Ink,
     surface = YardColors.Surface,
     onSurface = YardColors.Ink,
-    surfaceVariant = YardColors.Mint,
+    surfaceVariant = YardColors.NeutralContainer,
     onSurfaceVariant = YardColors.Muted,
-    outline = YardColors.Border,
-    outlineVariant = YardColors.Divider,
-    error = YardColors.Red,
-    onError = Color.White,
+    surfaceTint = YardColors.Primary,
+    inverseSurface = YardColors.Ink,
+    inverseOnSurface = YardColors.Background,
+    inversePrimary = YardColors.PositiveContainer,
+    error = YardColors.DestructiveContent,
+    onError = YardColors.Surface,
+    errorContainer = YardColors.DestructiveContainer,
+    onErrorContainer = YardColors.DestructiveContent,
+    outline = YardColors.FieldBorder,
+    outlineVariant = YardColors.CardBorder,
+    scrim = Color(0x52000000),
+    surfaceBright = YardColors.Surface,
+    surfaceDim = YardColors.Background,
+    surfaceContainer = YardColors.Surface,
+    surfaceContainerHigh = YardColors.Surface,
+    surfaceContainerHighest = YardColors.Surface,
+    surfaceContainerLow = YardColors.Surface,
+    surfaceContainerLowest = YardColors.Surface,
+    primaryFixed = YardColors.PositiveContainer,
+    primaryFixedDim = YardColors.Primary,
+    onPrimaryFixed = YardColors.Primary,
+    onPrimaryFixedVariant = YardColors.Muted,
+    secondaryFixed = YardColors.NeutralContainer,
+    secondaryFixedDim = YardColors.Muted,
+    onSecondaryFixed = YardColors.Ink,
+    onSecondaryFixedVariant = YardColors.Muted,
+    tertiaryFixed = YardColors.AmberContainer,
+    tertiaryFixedDim = YardColors.WarningContent,
+    onTertiaryFixed = YardColors.WarningContent,
+    onTertiaryFixedVariant = YardColors.WarningContent,
 )
 
+private val YardMaterialShapes = Shapes(
+    extraSmall = YardShapes.tag,
+    small = YardShapes.segment,
+    medium = YardShapes.control,
+    large = YardShapes.card,
+    extraLarge = YardShapes.hero,
+)
+
+/**
+ * Wood Yard uses the supplied light Lakri design system.
+ * Dynamic color and an invented dark palette are intentionally not enabled.
+ */
 @Composable
-internal fun WoodYardTheme(content: @Composable () -> Unit) {
+fun WoodYardTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = YardColorScheme,
+        colorScheme = YardLightColorScheme,
         typography = YardTypography,
+        shapes = YardMaterialShapes,
         content = content,
     )
 }

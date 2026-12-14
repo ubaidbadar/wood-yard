@@ -3,8 +3,9 @@
     <style name="Theme.WoodYard" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:fontFamily">sans</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:statusBarColor">#F5F4F1</item>
-        <item name="android:navigationBarColor">#104A37</item>
+        <item name="android:statusBarColor">#F4F1EA</item>
+        <!-- Light navigation-bar icons are unavailable on API 24-25. -->
+        <item name="android:navigationBarColor">#14442E</item>
         <item name="android:windowActionModeOverlay">true</item>
     </style>
 </resources>
