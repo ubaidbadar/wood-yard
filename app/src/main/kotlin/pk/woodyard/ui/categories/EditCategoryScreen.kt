@@ -22,6 +22,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import java.math.BigDecimal
+import pk.woodyard.ui.components.YardAdaptiveFieldPair
 import pk.woodyard.ui.components.YardBottomActionBar
 import pk.woodyard.ui.components.YardCard
 import pk.woodyard.ui.components.YardInfoBanner
@@ -110,51 +111,57 @@ fun EditCategoryScreen(
                 label = "Name",
                 state = nameState,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("Unit", style = YardTypeScale.smallMedium, color = YardColors.Muted)
-                    YardSegmentedControl(
-                        options = listOf("CFT", "Munn", "Kg"),
-                        selectedIndex = selectedUnitIndex,
-                        onSelectedIndexChange = { selectedUnitIndex = it },
-                    )
-                }
-                Column(modifier = Modifier.weight(1f)) {
+            YardAdaptiveFieldPair(
+                first = {
+                    Column {
+                        Text("Unit", style = YardTypeScale.smallMedium, color = YardColors.Muted)
+                        YardSegmentedControl(
+                            options = listOf("CFT", "Munn", "Kg"),
+                            selectedIndex = selectedUnitIndex,
+                            onSelectedIndexChange = { selectedUnitIndex = it },
+                        )
+                    }
+                },
+                second = {
                     YardInputField(
                         label = "Low stock alert",
                         state = lowStockState,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     )
-                }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
-                YardInputField(
-                    label = "Buying rate",
-                    state = buyingRateState,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    modifier = Modifier.weight(1f),
-                )
-                YardInputField(
-                    label = "Selling rate",
-                    state = sellingRateState,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    modifier = Modifier.weight(1f),
-                )
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
-                YardInputField(
-                    label = "Wholesale rate",
-                    state = wholesaleRateState,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    modifier = Modifier.weight(1f),
-                )
-                YardInputField(
-                    label = "Lowest allowed",
-                    state = lowestAllowedState,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    modifier = Modifier.weight(1f),
-                )
-            }
+                },
+            )
+            YardAdaptiveFieldPair(
+                first = {
+                    YardInputField(
+                        label = "Buying rate",
+                        state = buyingRateState,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    )
+                },
+                second = {
+                    YardInputField(
+                        label = "Selling rate",
+                        state = sellingRateState,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    )
+                },
+            )
+            YardAdaptiveFieldPair(
+                first = {
+                    YardInputField(
+                        label = "Wholesale rate",
+                        state = wholesaleRateState,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    )
+                },
+                second = {
+                    YardInputField(
+                        label = "Lowest allowed",
+                        state = lowestAllowedState,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    )
+                },
+            )
         }
 
         YardInfoBanner(
