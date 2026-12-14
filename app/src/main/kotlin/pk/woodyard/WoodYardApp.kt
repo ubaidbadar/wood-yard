@@ -150,7 +150,10 @@ fun WoodYardApp() {
                     state = NewSaleScreenUiState(
                         measurementCft = pendingCft?.toBigDecimalOrNull(),
                     ),
-                    onBack = { routeName = previousRoute.name },
+                    onBack = {
+                        pendingCft = null
+                        routeName = previousRoute.name
+                    },
                     onChooseCustomer = { showMessage("Customer records are not connected yet.") },
                     onOpenCategories = { openCategories(WoodYardRoute.NEW_SALE) },
                     onSelectCategory = {},
@@ -164,7 +167,10 @@ fun WoodYardApp() {
                     state = WoodInScreenUiState(
                         quantityCft = pendingCft?.toBigDecimalOrNull(),
                     ),
-                    onBack = { routeName = previousRoute.name },
+                    onBack = {
+                        pendingCft = null
+                        routeName = previousRoute.name
+                    },
                     onChooseSupplier = { showMessage("Supplier records are not connected yet.") },
                     onChooseWood = { openCategories(WoodYardRoute.WOOD_IN) },
                     onMeasureWood = { openCalculator(WoodYardRoute.WOOD_IN) },
@@ -187,6 +193,7 @@ fun WoodYardApp() {
                                 showMessage("Measurement added to the purchase form.")
                             }
                             WoodYardRoute.STOCK -> {
+                                pendingCft = null
                                 routeName = WoodYardRoute.STOCK.name
                                 showMessage("Cutting measurement calculated.")
                             }
