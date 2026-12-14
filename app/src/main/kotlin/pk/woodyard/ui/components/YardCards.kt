@@ -306,6 +306,7 @@ fun YardProgressBar(
             .height(12.dp)
             .clip(RoundedCornerShape(6.dp))
             .background(trackColor),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         segments.filter { it.fraction > 0f }.forEach { segment ->
             Box(
