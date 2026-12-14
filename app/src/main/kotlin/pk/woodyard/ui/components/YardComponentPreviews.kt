@@ -232,6 +232,27 @@ private fun YardComponentGalleryPreview() {
                     onClick = {},
                 )
             }
+            YardBottomActionBar {
+                YardPrimaryButton(
+                    text = "Receive payment",
+                    leadingIcon = YardIcon.WALLET,
+                    onClick = {},
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    YardSecondaryButton(
+                        text = "Share PDF",
+                        leadingIcon = YardIcon.SHARE,
+                        onClick = {},
+                        modifier = Modifier.weight(1f),
+                    )
+                    YardSecondaryButton(
+                        text = "Copy link",
+                        leadingIcon = YardIcon.COPY,
+                        onClick = {},
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
             YardBottomNavigation(
                 selected = YardTab.HOME,
                 onSelected = {},
