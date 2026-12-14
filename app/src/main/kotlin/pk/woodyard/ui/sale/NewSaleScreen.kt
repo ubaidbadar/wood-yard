@@ -58,7 +58,7 @@ fun NewSaleScreen(
     onSaveRequested: () -> Unit,
 ) {
     val quantityState = rememberTextFieldState(
-        initialText = state.selectedQuantityCft?.toPlainString().orEmpty(),
+        initialText = (state.selectedQuantityCft ?: state.measurementCft)?.toPlainString().orEmpty(),
     )
     val rateState = rememberTextFieldState(
         initialText = state.selectedRatePerCft?.toPlainString().orEmpty(),
