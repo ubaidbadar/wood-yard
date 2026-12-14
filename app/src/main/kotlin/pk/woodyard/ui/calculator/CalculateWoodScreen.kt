@@ -31,7 +31,6 @@ import pk.woodyard.domain.calculations.calculateNetWeightKg
 import pk.woodyard.domain.calculations.calculatePiecesCft
 import pk.woodyard.domain.calculations.calculateRoundLogCft
 import pk.woodyard.domain.calculations.calculateSawnCft
-import pk.woodyard.domain.calculations.kilogramsToMunn
 import pk.woodyard.domain.formatting.YardFormatters
 import pk.woodyard.ui.components.YardBottomActionBar
 import pk.woodyard.ui.components.YardCard
@@ -138,7 +137,7 @@ fun CalculateWoodScreen(
                         Column(horizontalAlignment = Alignment.End) {
                             Text("Munn", style = YardTypeScale.smallMedium, color = YardColors.Muted)
                             Text(
-                                String.format(java.util.Locale.US, "%.2f munn", kilogramsToMunn(netKg)),
+                                YardFormatters.weightInMunn(netKg.toLong()),
                                 style = YardTypeScale.headingBold,
                                 color = YardColors.Ink,
                             )
