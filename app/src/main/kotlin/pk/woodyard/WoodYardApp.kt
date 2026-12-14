@@ -151,6 +151,7 @@ fun WoodYardApp() {
                     onBack = { routeName = WoodYardRoute.HOME.name },
                     onChooseSupplier = { showMessage("Supplier records are not connected yet.") },
                     onChooseWood = { openCategories(WoodYardRoute.WOOD_IN) },
+                    onMeasureWood = { openCalculator(WoodYardRoute.WOOD_IN) },
                     onPhotoRequested = { showMessage("Photo upload is not configured yet.") },
                     onSaveRequested = {
                         showMessage("Purchase storage is not connected. Nothing was saved.")
