@@ -123,7 +123,7 @@ Shadow rendering is platform-dependent in Compose; the centralized colors and el
 - `ui/theme/WoodYardTheme.kt`: fixed light Material 3 theme.
 - `ui/icons/WoodYardIcons.kt`: typed 41-icon vector registry.
 - `ui/components/YardButtons.kt`: primary, secondary, icon and raised actions.
-- `ui/components/YardFields.kt`: controlled standard, compact and large-number fields.
+- `ui/components/YardFields.kt`: controlled standard, compact and large-number fields plus the exact 1fr/72dp/72dp input grid.
 - `ui/components/YardSelectionControls.kt`: chips, segmented control and avatar selector.
 - `ui/components/YardCards.kt`: cards, hero, metric tiles, section labels, tabular amount text, icon/initial list rows, pills, progress, notices and empty states.
 - `ui/components/YardNavigation.kt`: headers, five-place bottom bar, screen content and sticky action bar.
