@@ -1,13 +1,12 @@
 package pk.woodyard.ui.sale
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -25,16 +24,16 @@ import androidx.compose.ui.unit.dp
 import java.math.BigDecimal
 import pk.woodyard.domain.formatting.YardFormatters
 import pk.woodyard.ui.components.YardAmountRow
+import pk.woodyard.ui.components.YardAmountTone
 import pk.woodyard.ui.components.YardBottomActionBar
 import pk.woodyard.ui.components.YardCard
+import pk.woodyard.ui.components.YardDivider
 import pk.woodyard.ui.components.YardEmptyState
 import pk.woodyard.ui.components.YardIconTone
 import pk.woodyard.ui.components.YardInputField
 import pk.woodyard.ui.components.YardPrimaryButton
 import pk.woodyard.ui.components.YardScrollablePage
 import pk.woodyard.ui.components.YardSecondaryButton
-import pk.woodyard.ui.components.YardStatusPill
-import pk.woodyard.ui.components.YardStatusTone
 import pk.woodyard.ui.components.YardWoodArtwork
 import pk.woodyard.ui.components.YardWoodArtworkType
 import pk.woodyard.ui.icons.YardIcon
@@ -42,7 +41,6 @@ import pk.woodyard.ui.model.NewSaleScreenUiState
 import pk.woodyard.ui.model.SaleLineUiModel
 import pk.woodyard.ui.model.WoodCategoryUiModel
 import pk.woodyard.ui.theme.YardColors
-import pk.woodyard.ui.theme.YardDimensions
 import pk.woodyard.ui.theme.YardShapes
 import pk.woodyard.ui.theme.YardSpacing
 import pk.woodyard.ui.theme.YardTypeScale
@@ -52,6 +50,7 @@ fun NewSaleScreen(
     state: NewSaleScreenUiState,
     onBack: () -> Unit,
     onChooseCustomer: () -> Unit,
+    onOpenCategories: () -> Unit,
     onSelectCategory: (String) -> Unit,
     onOpenCalculator: () -> Unit,
     onSaveRequested: () -> Unit,
@@ -125,7 +124,9 @@ fun NewSaleScreen(
                         text = "Change",
                         style = YardTypeScale.bodySemibold,
                         color = YardColors.Primary,
-                        modifier = Modifier.padding(start = YardSpacing.xs),
+                        modifier = Modifier
+                            .padding(start = YardSpacing.xs)
+                            .clickable(onClick = onChooseCustomer),
                     )
                 }
             }
@@ -136,7 +137,7 @@ fun NewSaleScreen(
                 title = "No wood categories yet",
                 message = "Add your wood types and rates before creating a sale.",
                 actionText = "Categories",
-                onAction = onChooseCustomer,
+                onAction = onOpenCategories,
                 icon = YardIcon.LAYERS,
             )
         } else {
@@ -226,32 +227,28 @@ fun NewSaleScreen(
                 YardAmountRow(
                     label = "Discount",
                     value = YardFormatters.money(state.discount.negate()),
-                    tone = YardIconTone.AMBER.toAmountTone(),
+                    tone = YardAmountTone.AMBER,
                 )
             }
-            androidx.compose.foundation.layout.Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(1.dp)
-                    .padding(vertical = 0.dp),
+            YardDivider()
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(YardSpacing.sm),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                androidx.compose.foundation.layout.Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(1.dp)
-                        .padding(vertical = 0.dp)
-                        .then(Modifier),
+                Text(
+                    "Paid now (cash)",
+                    modifier = Modifier.weight(1f),
+                    style = YardTypeScale.bodySemibold,
+                    color = YardColors.Ink,
+                )
+                YardInputField(
+                    label = "Amount (Rs)",
+                    state = paidState,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    modifier = Modifier.weight(1f),
                 )
             }
-            YardAmountRow(
-                label = "Paid now (cash)",
-                value = state.cashPaid?.let(YardFormatters::money) ?: "—",
-            )
-            YardInputField(
-                label = "Cash received now (Rs)",
-                state = paidState,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-            )
             YardAmountRow(
                 label = "Goes to khata",
                 value = state.khataAmount?.let(YardFormatters::money) ?: "—",
@@ -325,7 +322,7 @@ private fun SaleLineCard(line: SaleLineUiModel) {
 
 private fun YardIconTone.toAmountTone() = when (this) {
     YardIconTone.POSITIVE -> pk.woodyard.ui.components.YardAmountTone.POSITIVE
-    YardIconTone.AMBER -> pk.woodyard.ui.components.YardAmountTone.NORMAL
+    YardIconTone.AMBER -> YardAmountTone.AMBER
     YardIconTone.NEUTRAL -> pk.woodyard.ui.components.YardAmountTone.NORMAL
     YardIconTone.DESTRUCTIVE -> pk.woodyard.ui.components.YardAmountTone.NEGATIVE
 }
@@ -379,6 +376,7 @@ private fun NewSaleScreenPreview() {
         ),
         onBack = {},
         onChooseCustomer = {},
+        onOpenCategories = {},
         onSelectCategory = {},
         onOpenCalculator = {},
         onSaveRequested = {},
