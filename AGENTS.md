@@ -16,6 +16,7 @@ Read the complete `.agent/skills/kotlin-android-excellence/SKILL.md` before Andr
 - `ui/icons`: typed vector icon registry and Compose wrapper.
 - `app/src/main/res/drawable/ic_*.xml`: supplied native VectorDrawable assets.
 - `app/src/main/res/font/inter_variable.ttf`: bundled Inter variable font.
+- `app/src/main/assets/fonts/Inter-OFL.txt`: bundled Inter SIL Open Font License.
 - `domain/formatting`: shared presentation formatters for money, wood weight, date and time.
 - Reserved feature packages: `ui/home`, `ui/entry`, `ui/sale`, `ui/calculator`, `ui/woodin`, `ui/stock` and `ui/categories`.
 - Reserved shared packages: `ui/components`, `ui/forms` and `ui/model`.

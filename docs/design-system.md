@@ -4,7 +4,7 @@ This document is the implementation contract for the supplied design-system HTML
 
 ## Typography
 
-**Inter only.** The app bundles the official Inter 4.1 variable TTF so text renders offline and does not depend on a network font request. The font is licensed under SIL Open Font License 1.1; its license is included in `app/src/main/res/raw/inter_ofl.txt`.
+**Inter only.** The app bundles the official Inter 4.1 variable TTF so text renders offline and does not depend on a network font request. The font is licensed under SIL Open Font License 1.1; its license is included in `app/src/main/assets/fonts/Inter-OFL.txt`.
 
 | Role | Size / line height | Weight |
 |---|---:|---:|

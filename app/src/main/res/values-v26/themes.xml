@@ -4,8 +4,8 @@
         <item name="android:fontFamily">@font/inter_variable</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:statusBarColor">#F4F1EA</item>
-        <item name="android:navigationBarColor">#F4F1EA</item>
-        <item name="android:windowLightNavigationBar">true</item>
+        <!-- Light navigation-bar icons require API 27; keep API 26 on the dark bar. -->
+        <item name="android:navigationBarColor">#14442E</item>
         <item name="android:windowActionModeOverlay">true</item>
     </style>
 </resources>

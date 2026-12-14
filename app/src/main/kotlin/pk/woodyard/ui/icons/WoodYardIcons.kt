@@ -70,8 +70,8 @@ enum class YardIconSize(val value: Dp) {
 @Composable
 fun WoodYardIcon(
     icon: YardIcon,
-    contentDescription: String? = icon.accessibilityLabel,
     modifier: Modifier = Modifier,
+    contentDescription: String? = icon.accessibilityLabel,
     size: YardIconSize = YardIconSize.STANDARD,
     tint: Color = LocalContentColor.current,
 ) {

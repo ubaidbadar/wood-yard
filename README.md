@@ -19,7 +19,7 @@ The repository has been reset to a clean scaffold. Previous feature screens, pro
 
 The supplied Lakri design-system HTML is the source of truth. See [docs/design-system.md](docs/design-system.md).
 
-- Bundled Inter 4.1 variable font (offline), with SIL OFL license included.
+- Bundled Inter 4.1 variable font (offline), with the SIL OFL license bundled in `app/src/main/assets/fonts/Inter-OFL.txt`.
 - Exact light color palette, type scale, tabular numerals, spacing, corner radii, component dimensions and shadows.
 - Centralized Compose Material 3 theme and design tokens.
 - Shared money, wood-weight, date and time formatting.
