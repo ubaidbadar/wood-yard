@@ -72,7 +72,7 @@ Routine spacing is limited to `4, 8, 12, 16, 24 dp`.
 | Avatar | 56dp circle, 4dp label gap; selected outline 2dp |
 | Bottom navigation | 84dp total, 24dp bottom inset, five places with a 56dp raised centre action |
 | Navigation item | 64dp width, 56dp content height, 24dp icon, 12sp label, 2dp icon/label gap |
-| Bottom action area | White, 1dp top border, 12dp top / 16dp horizontal / 24dp bottom inset, 8dp item gap |
+| Bottom action area | White, 1dp top border, 12dp top / 16dp horizontal / 24dp bottom inset, 8dp item gap; supports one or two secondary actions |
 | Home brand mark | 36dp square, 10dp radius |
 | Header | 44dp height, 8dp back/title gap |
 
