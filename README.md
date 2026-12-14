@@ -22,6 +22,8 @@ The supplied Lakri design-system HTML is the source of truth. See [docs/design-s
 - Bundled Inter 4.1 variable font (offline), with the SIL OFL license bundled in `app/src/main/assets/fonts/Inter-OFL.txt`.
 - Exact light color palette, type scale, tabular numerals, spacing, corner radii, component dimensions and shadows.
 - Centralized Compose Material 3 theme and design tokens.
+- Reusable Compose buttons, controlled fields, chips, segmented controls, avatar selectors, cards, list rows, status tags, progress, notices, empty states, headers, bottom navigation and sticky action bars.
+- A 390dp Compose Preview gallery for visual inspection of the shared components.
 - Shared money, wood-weight, date and time formatting.
 - 41 native Android VectorDrawable icons with a typed Compose registry.
 
@@ -32,7 +34,8 @@ The supplied Lakri design-system HTML is the source of truth. See [docs/design-s
 - `ui/icons`: typed vector icon registry and Compose wrapper.
 - `domain/formatting`: shared display formatters.
 - `ui/home`, `ui/entry`, `ui/sale`, `ui/calculator`, `ui/woodin`, `ui/stock`, `ui/categories`: reserved feature packages.
-- `ui/components`, `ui/forms`, `ui/model`: reserved shared UI infrastructure packages.
+- `ui/components`: canonical shared Compose component library.
+- `ui/forms`, `ui/model`: reserved shared infrastructure packages.
 - `app/src/test`: unit tests for shared design tokens and formatting rules.
 
 ## Build and verify
