@@ -66,6 +66,7 @@ data class SawnSizeInput(
 fun CalculateWoodScreen(
     onBack: () -> Unit,
     onUseInBill: (BigDecimal) -> Unit,
+    onUseWeightInBill: (Double) -> Unit,
     initialSawnSizes: List<SawnSizeInput> = listOf(SawnSizeInput()),
 ) {
     var selectedModeIndex by rememberSaveable { mutableIntStateOf(0) }
@@ -73,6 +74,9 @@ fun CalculateWoodScreen(
     val sizeCount = rememberSaveable { mutableIntStateOf(initialSawnSizes.size.coerceAtLeast(1)) }
     val sizeResults = remember { mutableStateListOf<Float>().apply {
         repeat(initialSawnSizes.size.coerceAtLeast(1)) { add(0f) }
+    } }
+    val sizePieceCounts = remember { mutableStateListOf<Int>().apply {
+        repeat(initialSawnSizes.size.coerceAtLeast(1)) { add(0) }
     } }
 
     val roundLength = rememberTextFieldState()
@@ -110,7 +114,7 @@ fun CalculateWoodScreen(
         MeasureMode.PIECES -> piecesTotal
     }
     val totalPieces = when (mode) {
-        MeasureMode.SAWN -> sizeResults.size
+        MeasureMode.SAWN -> sizePieceCounts.sum()
         MeasureMode.ROUND_LOG -> roundPieces.text.toString().toIntOrNull() ?: 0
         MeasureMode.WEIGHT -> 0
         MeasureMode.PIECES -> piecesCount.text.toString().toIntOrNull() ?: 0
@@ -145,7 +149,7 @@ fun CalculateWoodScreen(
                     }
                     YardPrimaryButton(
                         text = "Use weight in bill",
-                        onClick = {},
+                        onClick = { onUseWeightInBill(netKg) },
                         enabled = netKg > 0.0,
                     )
                 } else {
@@ -195,8 +199,12 @@ fun CalculateWoodScreen(
                         index = index,
                         initial = initial,
                         onResult = { result ->
-                            while (sizeResults.size <= index) sizeResults.add(0f)
+                            while (sizeResults.size <= index) {
+                                sizeResults.add(0f)
+                                sizePieceCounts.add(0)
+                            }
                             sizeResults[index] = result.toFloat()
+                            sizePieceCounts[index] = pieceCount
                         },
                     )
                 }
@@ -205,6 +213,7 @@ fun CalculateWoodScreen(
                     onClick = {
                         sizeCount.intValue += 1
                         sizeResults.add(0f)
+                        sizePieceCounts.add(0)
                     },
                     leadingIcon = pk.woodyard.ui.icons.YardIcon.PLUS,
                 )
@@ -304,7 +313,7 @@ fun CalculateWoodScreen(
 private fun SawnSizeEditor(
     index: Int,
     initial: SawnSizeInput,
-    onResult: (Double) -> Unit,
+    onResult: (Double, Int) -> Unit,
 ) {
     val length = rememberTextFieldState(initialText = initial.lengthFeet)
     val width = rememberTextFieldState(initialText = initial.widthInches)
@@ -318,8 +327,9 @@ private fun SawnSizeEditor(
             pieces = pieces.text.toString().toIntOrNull() ?: 0,
         ),
     )
+    val pieceCount = pieces.text.toString().toIntOrNull() ?: 0
     LaunchedEffect(length.text, width.text, thickness.text, pieces.text) {
-        onResult(cft)
+        onResult(cft, pieceCount)
     }
 
     YardCard {
@@ -416,6 +426,7 @@ private fun CalculateWoodScreenPreview() {
     CalculateWoodScreen(
         onBack = {},
         onUseInBill = {},
+        onUseWeightInBill = {},
         initialSawnSizes = listOf(
             SawnSizeInput("8", "6", "2", "10"),
             SawnSizeInput("10", "8", "1.5", "12"),
