@@ -17,14 +17,14 @@ object YardFormatters {
     private val numberSymbols = DecimalFormatSymbols(Locale.US)
 
     fun money(amount: BigDecimal, includePositiveSign: Boolean = false): String {
+        val roundedAmount = amount.setScale(2, RoundingMode.HALF_UP).stripTrailingZeros()
         val sign = when {
-            amount.signum() < 0 -> "−"
-            includePositiveSign && amount.signum() > 0 -> "+"
+            roundedAmount.signum() < 0 -> "−"
+            includePositiveSign && roundedAmount.signum() > 0 -> "+"
             else -> ""
         }
-        val formatted = DecimalFormat("#,##0.##", numberSymbols).apply {
-            roundingMode = RoundingMode.HALF_UP
-        }.format(amount.abs())
+        val formatted = DecimalFormat("#,##0.##", numberSymbols)
+            .format(roundedAmount.abs())
         return "Rs $sign$formatted"
     }
 
@@ -33,18 +33,18 @@ object YardFormatters {
         require(totalKilograms >= 0) { "Weight cannot be negative." }
         val munn = totalKilograms / KILOGRAMS_PER_MUNN
         val kilograms = totalKilograms % KILOGRAMS_PER_MUNN
-        return if (kilograms == 0L) {
-            "$munn munn"
-        } else {
-            "$munn munn $kilograms kg"
+        return when {
+            munn == 0L -> "$kilograms kg"
+            kilograms == 0L -> "$munn munn"
+            else -> "$munn munn $kilograms kg"
         }
     }
 
-    /** e.g. 1,630 kg -> "40.75 munn". */
+    /** e.g. 1,630 kg -> "40.75 munn". Uses three decimal places to avoid losing kg precision. */
     fun weightInMunn(totalKilograms: Long): String {
         require(totalKilograms >= 0) { "Weight cannot be negative." }
         val munn = BigDecimal.valueOf(totalKilograms)
-            .divide(BigDecimal.valueOf(KILOGRAMS_PER_MUNN), 2, RoundingMode.HALF_UP)
+            .divide(BigDecimal.valueOf(KILOGRAMS_PER_MUNN), 3, RoundingMode.HALF_UP)
             .stripTrailingZeros()
         return "${munn.toPlainString()} munn"
     }
