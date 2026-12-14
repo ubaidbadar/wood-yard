@@ -6,8 +6,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 /**
- * The single source of truth for the Lakri / Wood Yard visual system.
- * Values mirror the supplied design-system specification exactly.
+ * The single source of truth for the supplied Lakri / Wood Yard references.
+ * Component values mirror the reference HTML/CSS; do not introduce screen-local variants.
  */
 object YardColors {
     val Background = Color(0xFFF4F1EA)
@@ -15,6 +15,8 @@ object YardColors {
     val Ink = Color(0xFF14201A)
     val Muted = Color(0xFF5E6B63)
     val Primary = Color(0xFF14442E)
+    val PrimaryPressed = Color(0xFF0E3322)
+    val PrimaryDisabled = Color(0xFFB9C4BD)
 
     val CardBorder = Color(0xFFECE8DE)
     val ControlBorder = Color(0xFFD5D0C3)
@@ -23,6 +25,7 @@ object YardColors {
 
     val PositiveContainer = Color(0xFFE1EDE5)
     val PositiveContent = Color(0xFF14442E)
+    val PositiveValue = Color(0xFF17694A)
 
     val WarningContainer = Color(0xFFFFF1D6)
     val WarningContent = Color(0xFF7A4300)
@@ -31,6 +34,8 @@ object YardColors {
 
     val NeutralContainer = Color(0xFFECE8DE)
     val NeutralContent = Color(0xFF14201A)
+    val ProgressTrack = Color(0xFFDAD5C8)
+    val HeroSupporting = Color(0xFFC4D8CB)
 
     val DestructiveContainer = Color(0xFFFADCD5)
     val DestructiveContent = Color(0xFF8A1F14)
@@ -51,15 +56,36 @@ object YardDimensions {
     val header = 44.dp
     val listIconCircle = 40.dp
     val field = 56.dp
+    val compactField = 48.dp
     val largeNumberField = 80.dp
     val otpDigit = 64.dp
     val tableCell = 48.dp
     val button = 56.dp
+    val buttonIcon = 20.dp
+    val icon = 24.dp
     val segmentedControl = 52.dp
     val avatar = 56.dp
+    val floatingAction = 56.dp
+    val floatingActionBorder = 4.dp
+    val navigationItemWidth = 64.dp
+    val navigationItemHeight = 56.dp
     val bottomTabBar = 84.dp
-    val pageHorizontalInset = 16.dp
-    val pageTopSpace = 52.dp
+    val bottomNavigationInset = 24.dp
+    val bottomNavigationContent = 60.dp
+    val bottomActionTopPadding = 12.dp
+    val bottomActionBottomPadding = 24.dp
+    val homeLogo = 36.dp
+    val heroPadding = 20.dp
+    val cardPadding = 16.dp
+    val fieldHorizontalPadding = 16.dp
+    val compactFieldHorizontalPadding = 12.dp
+    val focusedFieldBorder = 2.dp
+    val segmentedInset = 4.dp
+    val statusPillHorizontalPadding = 8.dp
+    val statusPillVerticalPadding = 2.dp
+    val avatarLabelGap = 4.dp
+    val navigationLabelGap = 2.dp
+    val metricTileGap = 4.dp
 }
 
 object YardRadii {
@@ -67,7 +93,13 @@ object YardRadii {
     val segment = 12.dp
     val control = 16.dp
     val card = 20.dp
+    val iconButton = 22.dp
+    val chip = 22.dp
+    val avatar = 28.dp
+    val floatingAction = 28.dp
     val hero = 24.dp
+    val notice = 16.dp
+    val toast = 16.dp
 }
 
 object YardShapes {
