@@ -100,7 +100,7 @@ fun YardHeroCard(
                 }
             }
             .padding(YardDimensions.heroPadding),
-        verticalArrangement = Arrangement.spacedBy(YardSpacing.xxs),
+        verticalArrangement = Arrangement.spacedBy(YardSpacing.sm),
     ) {
         Text(
             text = title,
@@ -228,12 +228,12 @@ fun YardListRow(
             if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier,
         ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(YardSpacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
     ) {
         YardIconBadge(icon = icon, tone = iconTone)
         Column(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(YardDimensions.navigationLabelGap),
+            verticalArrangement = Arrangement.spacedBy(0.dp),
         ) {
             Text(text = title, style = YardTypeScale.bodyMedium, color = YardColors.Ink)
             if (subtitle != null) {
@@ -445,6 +445,7 @@ fun YardEmptyState(
                 fillMaxWidth = false,
                 modifier = Modifier.widthIn(min = 120.dp),
                 leadingIcon = YardIcon.PLUS,
+                contentHorizontalPadding = 24.dp,
             )
         }
     }
