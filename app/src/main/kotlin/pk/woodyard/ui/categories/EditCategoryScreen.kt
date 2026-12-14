@@ -94,7 +94,7 @@ fun EditCategoryScreen(
                 )
             } else {
                 YardWoodArtwork(
-                    type = YardWoodArtworkType.SHEESHAM,
+                    type = YardWoodArtworkType.GENERIC,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(176.dp),
