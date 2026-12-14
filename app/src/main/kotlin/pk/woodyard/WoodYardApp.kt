@@ -173,7 +173,6 @@ fun WoodYardApp() {
 
                 WoodYardRoute.STOCK -> StockScreen(
                     state = StockScreenUiState(),
-                    onBack = { routeName = WoodYardRoute.HOME.name },
                     onCategorySelected = { openCategories(WoodYardRoute.STOCK) },
                     onOpenCategories = { openCategories(WoodYardRoute.STOCK) },
                     onRecordCutting = { openCalculator(WoodYardRoute.STOCK) },
