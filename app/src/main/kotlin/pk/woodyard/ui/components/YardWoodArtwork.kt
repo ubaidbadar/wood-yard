@@ -38,6 +38,7 @@ enum class YardWoodArtworkType {
     POPLAR,
     SAFEDA,
     SAWDUST,
+    GENERIC,
 }
 
 private data class WoodArtworkPalette(
@@ -53,6 +54,7 @@ private fun paletteFor(type: YardWoodArtworkType) = when (type) {
     YardWoodArtworkType.POPLAR -> WoodArtworkPalette(Color(0xFFE8D6AD), Color(0xFFB99C69), Color(0xFFF0E2C5))
     YardWoodArtworkType.SAFEDA -> WoodArtworkPalette(Color(0xFFCBAF96), Color(0xFF9B7D63), Color(0xFFDEC5AD))
     YardWoodArtworkType.SAWDUST -> WoodArtworkPalette(Color(0xFFD8B46C), Color(0xFFA57A37), Color(0xFFE6C98D))
+    YardWoodArtworkType.GENERIC -> WoodArtworkPalette(Color(0xFFE2D2B6), Color(0xFFB69B75), Color(0xFFF1E4CF))
 }
 
 /** Lightweight vector-style wood grain artwork; no raster thumbnails or image dependencies. */
