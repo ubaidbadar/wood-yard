@@ -24,6 +24,7 @@ on:
       - 'qa/**'
       - 'build-woodyard.txt'
       - '.github/workflows/ci.yml'
+      - '.github/workflows/play-store.yml'
   workflow_call:
   workflow_dispatch:
 
