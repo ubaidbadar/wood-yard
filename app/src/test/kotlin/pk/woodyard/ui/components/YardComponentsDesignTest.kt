@@ -22,6 +22,7 @@ class YardComponentsDesignTest {
         assertEquals(56f, YardDimensions.field.value, 0f)
         assertEquals(80f, YardDimensions.largeNumberField.value, 0f)
         assertEquals(48f, YardDimensions.compactField.value, 0f)
+        assertEquals(72f, YardDimensions.inputGridSideColumn.value, 0f)
         assertEquals(44f, YardDimensions.chip.value, 0f)
         assertEquals(52f, YardDimensions.segmentedControl.value, 0f)
     }
