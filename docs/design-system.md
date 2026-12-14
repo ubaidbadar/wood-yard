@@ -90,6 +90,7 @@ Only these shared spacing steps are allowed for routine gaps, padding and margin
 | Entry option minimum height | 136 dp |
 | Settings row minimum height | 64 dp |
 | Entry / empty-state icon container | 48 dp |
+| Responsive content maximum | 520 dp |
 | Page horizontal inset | 16 dp |
 | Page top space | 52 dp |
 

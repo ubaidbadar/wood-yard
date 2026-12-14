@@ -151,7 +151,7 @@ fun YardActionTile(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 4.dp, vertical = YardSpacing.sm),
+                .padding(horizontal = YardSpacing.xxs, vertical = YardSpacing.sm),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(YardSpacing.xs),
         ) {

@@ -32,7 +32,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import pk.woodyard.ui.components.YardBottomNavigation
 import pk.woodyard.ui.components.YardEntryOptionCard
 import pk.woodyard.ui.components.YardTab
@@ -172,7 +171,7 @@ private fun WoodYardApp() {
                         )
                     },
                     modifier = Modifier
-                        .widthIn(max = 520.dp)
+                        .widthIn(max = YardDimensions.contentMaxWidth)
                         .fillMaxSize(),
                 )
             }
