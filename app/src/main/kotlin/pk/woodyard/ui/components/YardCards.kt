@@ -81,6 +81,12 @@ fun YardHeroCard(
 ) {
     Column(
         modifier = modifier
+            .shadow(
+                elevation = YardShadows.cardElevation,
+                shape = YardShapes.hero,
+                ambientColor = YardShadows.cardColor,
+                spotColor = YardShadows.cardColor,
+            )
             .clip(YardShapes.hero)
             .drawBehind {
                 drawRoundRect(
@@ -216,12 +222,12 @@ fun YardIconBadge(
 @Composable
 fun YardListRow(
     title: String,
-    icon: YardIcon,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
+    icon: YardIcon? = null,
     iconTone: YardIconTone = YardIconTone.POSITIVE,
-    trailingContent: @Composable RowScope.() -> Unit = {},
     onClick: (() -> Unit)? = null,
+    trailingContent: @Composable RowScope.() -> Unit = {},
 ) {
     Row(
         modifier = modifier.then(
@@ -230,7 +236,9 @@ fun YardListRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
     ) {
-        YardIconBadge(icon = icon, tone = iconTone)
+        if (icon != null) {
+            YardIconBadge(icon = icon, tone = iconTone)
+        }
         Column(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(0.dp),
@@ -353,6 +361,8 @@ fun YardNotice(
     text: String,
     modifier: Modifier = Modifier,
     icon: YardIcon? = null,
+    emphasized: Boolean = false,
+    trailingContent: @Composable RowScope.() -> Unit = {},
 ) {
     Row(
         modifier = modifier
@@ -373,9 +383,10 @@ fun YardNotice(
         Text(
             text = text,
             modifier = Modifier.weight(1f),
-            style = YardTypeScale.small,
+            style = if (emphasized) YardTypeScale.smallMedium else YardTypeScale.small,
             color = YardColors.WarningContent,
         )
+        trailingContent()
     }
 }
 
