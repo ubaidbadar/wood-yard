@@ -147,7 +147,7 @@ fun YardSearchField(
         )
         if (state.text.isNotEmpty()) {
             androidx.compose.material3.Surface(
-                onClick = { state.edit { delete(0, length) } },
+                onClick = { state.edit { replace(0, length, "")} },
                 modifier = Modifier.size(44.dp),
                 enabled = enabled,
                 shape = CircleShape,
