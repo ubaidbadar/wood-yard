@@ -70,6 +70,7 @@ class YardDesignSystemTest {
         assertEquals(12f, YardTypeScale.label.fontSize.value, 0f)
         assertEquals(16f, YardTypeScale.label.lineHeight.value, 0f)
         assertEquals("tnum", YardTypeScale.body.fontFeatureSettings)
+        assertEquals(YardFontFamily, YardTypography.bodyLarge.fontFamily)
     }
 
     @Test
