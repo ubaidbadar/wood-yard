@@ -265,8 +265,8 @@ fun YardScrollablePage(
             val horizontalInset = if (maxWidth < 360.dp) 12.dp else YardDimensions.pageHorizontalInset
             Column(
                 modifier = Modifier
-                    .fillMaxWidth()
                     .widthIn(max = 840.dp)
+                    .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
                     .padding(
                         start = horizontalInset,
@@ -285,8 +285,8 @@ fun YardScrollablePage(
             ) {
                 Box(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .widthIn(max = 840.dp),
+                        .widthIn(max = 840.dp)
+                        .fillMaxWidth(),
                 ) {
                     bottomContent()
                 }
