@@ -83,6 +83,7 @@ fun YardInputField(
         YardTypeScale.title.copy(
             color = contentColor,
             lineHeight = 34.sp,
+            letterSpacing = 0.sp,
         )
     } else {
         YardTypeScale.bodySemibold.copy(color = contentColor)
