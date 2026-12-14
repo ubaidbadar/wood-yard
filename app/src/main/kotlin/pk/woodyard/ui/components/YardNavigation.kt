@@ -4,6 +4,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -11,9 +13,13 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -52,10 +59,13 @@ fun YardBottomNavigation(
     onCreate: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val fontScale = LocalDensity.current.fontScale
+    val itemHeight = maxOf(YardDimensions.navigationItemHeight, YardDimensions.navigationItemHeight * fontScale)
+    val barHeight = maxOf(YardDimensions.bottomTabBar, itemHeight + YardDimensions.bottomNavigationInset)
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(YardDimensions.bottomTabBar)
+            .height(barHeight)
             .background(YardColors.Surface)
             .drawBehind {
                 drawLine(
@@ -69,14 +79,14 @@ fun YardBottomNavigation(
         horizontalArrangement = Arrangement.SpaceAround,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        YardNavigationItem(YardTab.HOME, selected == YardTab.HOME, onSelected)
-        YardNavigationItem(YardTab.STOCK, selected == YardTab.STOCK, onSelected)
+        YardNavigationItem(YardTab.HOME, selected == YardTab.HOME, onSelected, itemHeight)
+        YardNavigationItem(YardTab.STOCK, selected == YardTab.STOCK, onSelected, itemHeight)
         YardFloatingActionButton(
             onClick = onCreate,
             modifier = Modifier.offset(y = (-28).dp),
         )
-        YardNavigationItem(YardTab.LEDGER, selected == YardTab.LEDGER, onSelected)
-        YardNavigationItem(YardTab.MORE, selected == YardTab.MORE, onSelected)
+        YardNavigationItem(YardTab.LEDGER, selected == YardTab.LEDGER, onSelected, itemHeight)
+        YardNavigationItem(YardTab.MORE, selected == YardTab.MORE, onSelected, itemHeight)
     }
 }
 
@@ -85,11 +95,12 @@ private fun RowScope.YardNavigationItem(
     tab: YardTab,
     selected: Boolean,
     onSelected: (YardTab) -> Unit,
+    itemHeight: androidx.compose.ui.unit.Dp,
 ) {
     Column(
         modifier = Modifier
             .width(YardDimensions.navigationItemWidth)
-            .height(YardDimensions.navigationItemHeight)
+            .height(itemHeight)
             .clickable { onSelected(tab) },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(
@@ -121,10 +132,11 @@ fun YardBackHeader(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val headerHeight = maxOf(YardDimensions.header, YardDimensions.header * LocalDensity.current.fontScale)
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(YardDimensions.header),
+            .height(headerHeight),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
     ) {
@@ -145,10 +157,11 @@ fun YardPageHeader(
     modifier: Modifier = Modifier,
     trailingContent: @Composable RowScope.() -> Unit = {},
 ) {
+    val headerHeight = maxOf(YardDimensions.header, YardDimensions.header * LocalDensity.current.fontScale)
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(YardDimensions.header),
+            .height(headerHeight),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
     ) {
@@ -170,10 +183,11 @@ fun YardHomeHeader(
     onNotifications: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val headerHeight = maxOf(YardDimensions.header, YardDimensions.header * LocalDensity.current.fontScale)
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(YardDimensions.header),
+            .height(headerHeight),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(YardSpacing.sm),
     ) {
@@ -227,6 +241,58 @@ fun YardScreenContent(
         verticalArrangement = Arrangement.spacedBy(YardSpacing.sm),
         content = content,
     )
+}
+
+/** Responsive scroll container with a sticky footer slot and a centered tablet content width. */
+@Composable
+fun YardScrollablePage(
+    modifier: Modifier = Modifier,
+    bottomContent: (@Composable () -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(YardColors.Background)
+            .imePadding(),
+    ) {
+        BoxWithConstraints(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            val horizontalInset = if (maxWidth < 360.dp) 12.dp else YardDimensions.pageHorizontalInset
+            Column(
+                modifier = Modifier
+                    .widthIn(max = 840.dp)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(
+                        start = horizontalInset,
+                        end = horizontalInset,
+                        top = YardDimensions.pageTopSpace,
+                        bottom = YardSpacing.md,
+                    ),
+                verticalArrangement = Arrangement.spacedBy(YardSpacing.sm),
+                content = content,
+            )
+        }
+        if (bottomContent != null) {
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.BottomCenter,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .widthIn(max = 840.dp)
+                        .fillMaxWidth(),
+                ) {
+                    bottomContent()
+                }
+            }
+        }
+    }
 }
 
 /** Sticky white action area used by purchase, cutting and payment forms. */
