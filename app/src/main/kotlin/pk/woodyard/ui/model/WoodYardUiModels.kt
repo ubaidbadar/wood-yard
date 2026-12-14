@@ -59,6 +59,7 @@ data class WoodInScreenUiState(
     val paidNow: BigDecimal? = null,
     val outstanding: BigDecimal? = null,
     val landedRatePerCft: BigDecimal? = null,
+    val canSubmit: Boolean = false,
 )
 
 data class SaleLineUiModel(
