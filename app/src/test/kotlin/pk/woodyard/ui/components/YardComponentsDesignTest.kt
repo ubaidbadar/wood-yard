@@ -29,6 +29,9 @@ class YardComponentsDesignTest {
     @Test
     fun cardAndNavigationGeometryMatchReference() {
         assertEquals(Color(0xFFECE8DE), YardColors.CardBorder)
+        assertEquals(Color(0xFFE8E4D9), YardColors.SegmentedTrack)
+        assertEquals(Color(0xFFD5D0C3), YardColors.ControlBorder)
+        assertEquals(Color(0xFFDAD5C8), YardColors.ProgressTrack)
         assertEquals(20f, YardRadii.card.value, 0f)
         assertEquals(24f, YardRadii.hero.value, 0f)
         assertEquals(16f, YardDimensions.cardPadding.value, 0f)
@@ -50,6 +53,9 @@ class YardComponentsDesignTest {
         assertEquals(16f, YardRadii.notice.value, 0f)
         assertEquals(16f, YardRadii.toast.value, 0f)
         assertEquals(64f, YardDimensions.navigationItemWidth.value, 0f)
+        assertEquals(56f, YardDimensions.navigationItemHeight.value, 0f)
+        assertEquals(2f, YardDimensions.navigationLabelGap.value, 0f)
+        assertEquals(60f, YardDimensions.bottomNavigationContent.value, 0f)
         assertEquals(84f, YardDimensions.bottomTabBar.value, 0f)
         assertEquals(24f, YardDimensions.bottomNavigationInset.value, 0f)
     }
