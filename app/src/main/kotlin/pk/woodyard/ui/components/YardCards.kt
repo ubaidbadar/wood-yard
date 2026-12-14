@@ -193,6 +193,7 @@ fun YardAmountRow(
     val valueColor = when (tone) {
         YardAmountTone.NORMAL -> YardColors.Ink
         YardAmountTone.POSITIVE -> YardColors.PositiveValue
+        YardAmountTone.AMBER -> YardColors.AmberContent
         YardAmountTone.NEGATIVE -> YardColors.DestructiveContent
     }
     Row(
