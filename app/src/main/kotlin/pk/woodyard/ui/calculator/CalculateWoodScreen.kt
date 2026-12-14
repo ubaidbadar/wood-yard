@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
@@ -34,7 +33,6 @@ import pk.woodyard.domain.calculations.calculateRoundLogCft
 import pk.woodyard.domain.calculations.calculateSawnCft
 import pk.woodyard.domain.calculations.kilogramsToMunn
 import pk.woodyard.domain.formatting.YardFormatters
-import pk.woodyard.ui.components.YardAmountTone
 import pk.woodyard.ui.components.YardBottomActionBar
 import pk.woodyard.ui.components.YardCard
 import pk.woodyard.ui.components.YardInputField
@@ -43,7 +41,6 @@ import pk.woodyard.ui.components.YardScrollablePage
 import pk.woodyard.ui.components.YardSegmentedControl
 import pk.woodyard.ui.components.YardSecondaryButton
 import pk.woodyard.ui.components.YardTypeScale
-import pk.woodyard.ui.components.YardAmountText
 import pk.woodyard.ui.components.YardDivider
 import pk.woodyard.ui.theme.YardColors
 import pk.woodyard.ui.theme.YardSpacing
