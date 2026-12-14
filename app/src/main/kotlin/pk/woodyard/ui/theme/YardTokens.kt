@@ -76,6 +76,7 @@ object YardDimensions {
     val bottomActionTopPadding = 12.dp
     val bottomActionBottomPadding = 24.dp
     val homeLogo = 36.dp
+    val pageTopSpace = 52.dp
     val heroPadding = 20.dp
     val cardPadding = 16.dp
     val fieldHorizontalPadding = 16.dp
