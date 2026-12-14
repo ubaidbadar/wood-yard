@@ -2,6 +2,7 @@ package pk.woodyard.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -115,11 +117,7 @@ fun YardIconButton(
                 .size(YardDimensions.iconButton)
                 .clip(YardShapes.control)
                 .background(YardColors.Surface)
-                .then(
-                    Modifier
-                        .clip(YardShapes.control)
-                        .background(YardColors.Surface),
-                ),
+                .border(1.dp, YardColors.FieldBorder, YardShapes.control),
             contentAlignment = Alignment.Center,
         ) {
             WoodYardIcon(
@@ -265,7 +263,7 @@ fun YardSettingsRow(
         )
         Column(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+            verticalArrangement = Arrangement.spacedBy(YardSpacing.xxs),
         ) {
             Text(text = title, style = YardTypeScale.bodyMedium, color = YardColors.Ink)
             Text(text = subtitle, style = YardTypeScale.small, color = YardColors.Muted)
@@ -353,9 +351,9 @@ fun YardBottomNavigation(
                 FloatingActionButton(
                     onClick = onAddSelected,
                     modifier = Modifier
+                        .offset(y = (-8).dp)
                         .size(56.dp)
-                        .then(Modifier.padding(0.dp))
-                        .clip(CircleShape),
+                        .border(4.dp, YardColors.Surface, CircleShape),
                     shape = CircleShape,
                     containerColor = YardColors.Primary,
                     contentColor = YardColors.Surface,

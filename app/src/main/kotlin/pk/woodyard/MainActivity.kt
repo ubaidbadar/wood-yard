@@ -94,8 +94,8 @@ private enum class EntryOption(
         "Receive money",
         "Customer pays you",
         YardIcon.DOWN,
-        Color(0xFFE3EDF7),
-        Color(0xFF285F8A),
+        YardColors.NeutralContainer,
+        YardColors.NeutralContent,
     ),
     PAY_MONEY(
         "Pay money",
@@ -115,8 +115,8 @@ private enum class EntryOption(
         "Calculate wood",
         "Without a bill",
         YardIcon.SCALE,
-        Color(0xFFECE7F6),
-        Color(0xFF66509A),
+        YardColors.NeutralContainer,
+        YardColors.NeutralContent,
     ),
 )
 
