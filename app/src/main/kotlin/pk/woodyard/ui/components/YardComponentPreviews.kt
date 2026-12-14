@@ -95,6 +95,9 @@ private fun YardComponentGalleryPreview() {
                     title = "Sale · Kikar planks",
                     subtitle = "Invoice sent · 4:12 pm",
                     icon = YardIcon.UP,
+                    trailingContent = {
+                        YardAmountText("+ Rs 75,000", tone = YardAmountTone.POSITIVE)
+                    },
                 )
                 YardDivider()
                 YardListRow(
