@@ -17,7 +17,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import java.math.BigDecimal
 import kotlinx.coroutines.launch
 import pk.woodyard.ui.calculator.CalculateWoodScreen
 import pk.woodyard.ui.categories.CategoriesScreen
@@ -79,15 +78,19 @@ fun WoodYardApp() {
         }
     }
 
+    fun openCalculator(from: WoodYardRoute) {
+        previousRouteName = from.name
+        routeName = WoodYardRoute.CALCULATOR.name
+    }
+
     fun handleEntryAction(action: EntryActionId) {
         when (action) {
             EntryActionId.NEW_SALE -> routeName = WoodYardRoute.NEW_SALE.name
             EntryActionId.WOOD_IN -> routeName = WoodYardRoute.WOOD_IN.name
-            EntryActionId.CALCULATE_WOOD -> routeName = WoodYardRoute.CALCULATOR.name
+            EntryActionId.CALCULATE_WOOD -> openCalculator(route)
             EntryActionId.RECEIVE_MONEY,
             EntryActionId.PAY_MONEY,
-            EntryActionId.EXPENSE,
-            -> showMessage("This entry screen has not been implemented yet.")
+            EntryActionId.EXPENSE -> showMessage("This entry screen has not been implemented yet.")
         }
     }
 
@@ -118,9 +121,8 @@ fun WoodYardApp() {
                             HomeActionId.WOOD_IN -> routeName = WoodYardRoute.WOOD_IN.name
                             HomeActionId.RECEIVE_MONEY,
                             HomeActionId.LABOUR,
-                            HomeActionId.CLOSE_DAY,
-                            -> showMessage("This screen has not been implemented yet.")
-                            HomeActionId.CALCULATE_WOOD -> routeName = WoodYardRoute.CALCULATOR.name
+                            HomeActionId.CLOSE_DAY -> showMessage("This screen has not been implemented yet.")
+                            HomeActionId.CALCULATE_WOOD -> openCalculator(WoodYardRoute.HOME)
                             HomeActionId.STOCK -> routeName = WoodYardRoute.STOCK.name
                             HomeActionId.CATEGORIES -> openCategories(WoodYardRoute.HOME)
                         }
@@ -138,7 +140,7 @@ fun WoodYardApp() {
                     onChooseCustomer = { showMessage("Customer records are not connected yet.") },
                     onOpenCategories = { openCategories(WoodYardRoute.NEW_SALE) },
                     onSelectCategory = {},
-                    onOpenCalculator = { routeName = WoodYardRoute.CALCULATOR.name },
+                    onOpenCalculator = { openCalculator(WoodYardRoute.NEW_SALE) },
                     onSaveRequested = {
                         showMessage("Sales storage is not connected. Nothing was saved.")
                     },
@@ -156,7 +158,7 @@ fun WoodYardApp() {
                 )
 
                 WoodYardRoute.CALCULATOR -> CalculateWoodScreen(
-                    onBack = { routeName = WoodYardRoute.HOME.name },
+                    onBack = { routeName = previousRoute.name },
                     onUseInBill = { cft ->
                         pendingCft = cft.toPlainString()
                         routeName = WoodYardRoute.NEW_SALE.name
@@ -169,7 +171,7 @@ fun WoodYardApp() {
                     onBack = { routeName = WoodYardRoute.HOME.name },
                     onCategorySelected = { openCategories(WoodYardRoute.STOCK) },
                     onOpenCategories = { openCategories(WoodYardRoute.STOCK) },
-                    onRecordCutting = { routeName = WoodYardRoute.CALCULATOR.name },
+                    onRecordCutting = { openCalculator(WoodYardRoute.STOCK) },
                     onAdjustStock = { showMessage("Stock adjustments require a connected stock record.") },
                     onTabSelected = ::handleTab,
                     onCreate = { entrySheetOpen = true },
