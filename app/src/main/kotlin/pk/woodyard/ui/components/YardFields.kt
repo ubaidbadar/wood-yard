@@ -283,6 +283,7 @@ fun YardInputField(
                 if (onTrailingIconClick != null) {
                     androidx.compose.material3.Surface(
                         onClick = onTrailingIconClick,
+                        modifier = Modifier.size(44.dp),
                         enabled = enabled,
                         shape = RoundedCornerShape(4.dp),
                         color = androidx.compose.ui.graphics.Color.Transparent,
