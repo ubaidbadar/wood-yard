@@ -53,6 +53,9 @@ jobs:
       # setup-gradle caches dependencies, wrapper distributions and the local build cache.
       # org.gradle.caching, configuration-cache and parallel execution are enabled in gradle.properties.
       - uses: gradle/actions/setup-gradle@v6
+        with:
+          # PRs restore the shared dev/main cache read-only; trusted dev pushes refresh it.
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
 
       - name: Verify pull request changes
         if: github.event_name == 'pull_request'
