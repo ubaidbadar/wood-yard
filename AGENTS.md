@@ -6,8 +6,9 @@ Read the complete `.agent/skills/kotlin-android-excellence/SKILL.md` before Andr
 
 - Single-module Kotlin / Jetpack Compose Android scaffold in `:app`.
 - Application namespace and package: `pk.woodyard`.
-- Previous feature screens, prototype data, business calculations and feature tests were intentionally removed.
-- The app currently launches a themed empty Compose surface. Do not assume business workflows are implemented.
+- Previous feature screens and prototype data were intentionally removed before the rebuild.
+- The current branch contains the nine supplied Compose screen implementations, a lightweight screen router and pure wood measurement calculations.
+- Runtime business data and persistence are not connected. Use empty states in runtime routes; keep sample fixture values inside Compose previews only. Do not claim local-only saves.
 
 ## Project structure
 
@@ -18,8 +19,9 @@ Read the complete `.agent/skills/kotlin-android-excellence/SKILL.md` before Andr
 - `app/src/main/res/font/inter_variable.ttf`: bundled Inter variable font.
 - `app/src/main/assets/fonts/Inter-OFL.txt`: bundled Inter SIL Open Font License.
 - `domain/formatting`: shared presentation formatters for money, wood weight, date and time.
-- Reserved feature packages: `ui/home`, `ui/entry`, `ui/sale`, `ui/calculator`, `ui/woodin`, `ui/stock` and `ui/categories`.
-- Reserved shared packages: `ui/components`, `ui/forms` and `ui/model`.
+- Feature screens: `ui/home`, `ui/entry`, `ui/sale`, `ui/calculator`, `ui/woodin`, `ui/stock` and `ui/categories`.
+- Shared UI packages: `ui/components`, `ui/forms` and `ui/model`.
+- `WoodYardApp.kt`: small route owner for the supplied screens; do not add a second navigation system.
 - Preserve the original Gradle setup, CI/CD workflows, Android configuration and `.agent/skills` unless a task explicitly requires changing them.
 
 ## Mandatory visual system
@@ -38,6 +40,9 @@ The supplied [Lakri design system](docs/design-system.md) is the single source o
 - Reuse `YardHomeHeader`, `YardBackHeader`, `YardPageHeader`, `YardBottomNavigation`, `YardScreenContent` and `YardBottomActionBar` for navigation and page layout.
 - Do not use raw Material 3 controls directly in feature screens when a matching Yard component exists. Extend the canonical component rather than creating screen-specific copies.
 - Keep form values controlled by the feature owner; shared fields own focus/visual state only.
+- Use `YardScrollablePage` for scrollable content with a sticky bottom slot, `YardAdaptiveFieldPair` for two-column forms, and `YardSearchField` for search. Extend these canonical components rather than adding screen-local copies.
+- Use dp for geometry and sp for typography. Do not multiply every dimension by screen width or scale the entire UI as a bitmap. Adapt layouts at width breakpoints, cap large-screen content width, and let text wrap.
+- Keep a 320dp preview and a 1.3x font-scale preview for every new or materially changed screen.
 
 ## Product boundaries
 

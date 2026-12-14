@@ -1,14 +1,18 @@
 package pk.woodyard.ui.components
 
+import androidx.compose.foundation.shape.CircleShape
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -25,7 +29,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
@@ -60,6 +66,108 @@ fun YardInputGrid(
     }
 }
 
+/** Two-field form row that stacks automatically when the available width is too narrow. */
+@Composable
+fun YardAdaptiveFieldPair(
+    first: @Composable () -> Unit,
+    second: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    minimumColumnWidth: Dp = 152.dp,
+) {
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        val shouldStack = maxWidth < minimumColumnWidth * 2f + YardSpacing.xs
+        if (shouldStack) {
+            Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
+                first()
+                second()
+            }
+        } else {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
+            ) {
+                Box(modifier = Modifier.weight(1f)) { first() }
+                Box(modifier = Modifier.weight(1f)) { second() }
+            }
+        }
+    }
+}
+
+/** Search field sharing the standard control geometry and focus treatment. */
+@Composable
+fun YardSearchField(
+    state: TextFieldState,
+    placeholder: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    var isFocused by remember { mutableStateOf(false) }
+    val borderColor = if (isFocused) YardColors.Primary else YardColors.ControlBorder
+    val borderWidth = if (isFocused) YardDimensions.focusedFieldBorder else 1.dp
+    val fieldHeight = maxOf(
+        YardDimensions.field,
+        YardDimensions.field * LocalDensity.current.fontScale,
+    )
+
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(fieldHeight)
+            .background(YardColors.Surface, YardShapes.control)
+            .border(borderWidth, borderColor, YardShapes.control)
+            .padding(horizontal = YardDimensions.fieldHorizontalPadding),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(YardSpacing.sm),
+    ) {
+        WoodYardIcon(
+            icon = YardIcon.SEARCH,
+            contentDescription = "Search",
+            tint = YardColors.Muted,
+        )
+        BasicTextField(
+            state = state,
+            modifier = Modifier
+                .weight(1f)
+                .onFocusChanged { isFocused = it.isFocused },
+            enabled = enabled,
+            textStyle = YardTypeScale.body.copy(color = YardColors.Ink),
+            lineLimits = TextFieldLineLimits.SingleLine,
+            cursorBrush = SolidColor(YardColors.Primary),
+            decorator = { innerTextField ->
+                Box {
+                    if (state.text.isEmpty()) {
+                        Text(
+                            text = placeholder,
+                            style = YardTypeScale.body.copy(color = YardColors.Muted),
+                        )
+                    }
+                    innerTextField()
+                }
+            },
+        )
+        if (state.text.isNotEmpty()) {
+            androidx.compose.material3.Surface(
+                onClick = { state.edit { replace(0, length, "")} },
+                modifier = Modifier.size(44.dp),
+                enabled = enabled,
+                shape = CircleShape,
+                color = androidx.compose.ui.graphics.Color.Transparent,
+                contentColor = YardColors.Muted,
+                shadowElevation = 0.dp,
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    WoodYardIcon(
+                        icon = YardIcon.CLOSE,
+                        contentDescription = "Clear search",
+                        size = YardIconSize.BUTTON,
+                        tint = YardColors.Muted,
+                    )
+                }
+            }
+        }
+    }
+}
+
 /**
  * State-based field matching DS_Controls. The feature owns and hoists TextFieldState;
  * this component owns only focus, dimensions and visual presentation.
@@ -83,11 +191,13 @@ fun YardInputField(
     outputTransformation: OutputTransformation? = null,
 ) {
     var isFocused by remember { mutableStateOf(false) }
-    val fieldHeight = when {
+    val baseFieldHeight = when {
         largeNumber -> YardDimensions.largeNumberField
         compact -> YardDimensions.compactField
         else -> YardDimensions.field
     }
+    val fontScale = LocalDensity.current.fontScale
+    val fieldHeight = maxOf(baseFieldHeight, baseFieldHeight * fontScale)
     val horizontalPadding = if (compact) {
         YardDimensions.compactFieldHorizontalPadding
     } else {
@@ -173,6 +283,7 @@ fun YardInputField(
                 if (onTrailingIconClick != null) {
                     androidx.compose.material3.Surface(
                         onClick = onTrailingIconClick,
+                        modifier = Modifier.size(44.dp),
                         enabled = enabled,
                         shape = RoundedCornerShape(4.dp),
                         color = androidx.compose.ui.graphics.Color.Transparent,

@@ -18,6 +18,14 @@ class YardFormattersTest {
     }
 
     @Test
+    fun formatsCubicFeetAndPlainQuantitiesWithoutCurrencySymbols() {
+        assertEquals("20.67 CFT", YardFormatters.cubicFeet(BigDecimal("20.666")))
+        assertEquals("1,200 CFT", YardFormatters.cubicFeet(BigDecimal("1200")))
+        assertEquals("40.75", YardFormatters.quantity(BigDecimal("40.750")))
+        assertEquals("1,630", YardFormatters.quantity(BigDecimal("1630")))
+    }
+
+    @Test
     fun formatsWoodWeightInAllReferenceRepresentations() {
         assertEquals("40 munn 30 kg", YardFormatters.weightParts(1630))
         assertEquals("40.75 munn", YardFormatters.weightInMunn(1630))

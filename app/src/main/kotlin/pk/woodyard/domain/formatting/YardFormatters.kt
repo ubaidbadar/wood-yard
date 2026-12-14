@@ -28,6 +28,19 @@ object YardFormatters {
         return "Rs $sign$formatted"
     }
 
+    /** Formats a count or quantity without adding a currency symbol. */
+    fun quantity(value: BigDecimal): String {
+        val rounded = value.setScale(2, RoundingMode.HALF_UP).stripTrailingZeros()
+        return DecimalFormat("#,##0.##", numberSymbols).format(rounded)
+    }
+
+    /** e.g. 20.67 -> "20.67 CFT". */
+    fun cubicFeet(value: BigDecimal): String {
+        val rounded = value.setScale(2, RoundingMode.HALF_UP).stripTrailingZeros()
+        val formatted = DecimalFormat("#,##0.##", numberSymbols).format(rounded)
+        return "$formatted CFT"
+    }
+
     /** 1 munn = 40 kg; e.g. 1,630 kg -> "40 munn 30 kg". */
     fun weightParts(totalKilograms: Long): String {
         require(totalKilograms >= 0) { "Weight cannot be negative." }
