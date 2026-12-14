@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -13,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
@@ -39,10 +39,10 @@ import pk.woodyard.ui.components.YardPrimaryButton
 import pk.woodyard.ui.components.YardScrollablePage
 import pk.woodyard.ui.components.YardSegmentedControl
 import pk.woodyard.ui.components.YardSecondaryButton
-import pk.woodyard.ui.components.YardTypeScale
 import pk.woodyard.ui.components.YardDivider
 import pk.woodyard.ui.theme.YardColors
 import pk.woodyard.ui.theme.YardSpacing
+import pk.woodyard.ui.theme.YardTypeScale
 
 private enum class MeasureMode(val label: String) {
     SAWN("Sawn"),
@@ -208,7 +208,7 @@ fun CalculateWoodScreen(
                     text = "Add another size",
                     onClick = {
                         sizeCount.intValue += 1
-                        sizeResults.add(0f)
+                        sizeResults.add(0.0)
                         sizePieceCounts.add(0)
                     },
                     leadingIcon = pk.woodyard.ui.icons.YardIcon.PLUS,
