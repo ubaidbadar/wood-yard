@@ -28,6 +28,12 @@ object YardFormatters {
         return "Rs $sign$formatted"
     }
 
+    /** Formats a count or quantity without adding a currency symbol. */
+    fun quantity(value: BigDecimal): String {
+        val rounded = value.setScale(2, RoundingMode.HALF_UP).stripTrailingZeros()
+        return DecimalFormat("#,##0.##", numberSymbols).format(rounded)
+    }
+
     /** e.g. 20.67 -> "20.67 CFT". */
     fun cubicFeet(value: BigDecimal): String {
         val rounded = value.setScale(2, RoundingMode.HALF_UP).stripTrailingZeros()
