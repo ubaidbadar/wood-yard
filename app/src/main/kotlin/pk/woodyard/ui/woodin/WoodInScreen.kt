@@ -71,6 +71,12 @@ fun WoodInScreen(
             title = "Wood in",
             onBack = onBack,
         )
+        if (state.quantityCft != null) {
+            YardInfoBanner(
+                text = "Measurement ready: " + YardFormatters.cubicFeet(state.quantityCft),
+                icon = YardIcon.SCALE,
+            )
+        }
 
         YardCard {
             if (state.supplierName == null) {
