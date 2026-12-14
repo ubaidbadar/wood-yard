@@ -25,6 +25,7 @@ import java.math.BigDecimal
 import pk.woodyard.domain.formatting.YardFormatters
 import pk.woodyard.ui.components.YardAmountRow
 import pk.woodyard.ui.components.YardAmountTone
+import pk.woodyard.ui.components.YardAdaptiveFieldPair
 import pk.woodyard.ui.components.YardBottomActionBar
 import pk.woodyard.ui.components.YardCard
 import pk.woodyard.ui.components.YardDivider
@@ -180,8 +181,8 @@ fun NewSaleScreen(
                         color = YardColors.Ink,
                     )
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
-                    Column(modifier = Modifier.weight(1f)) {
+                YardAdaptiveFieldPair(
+                    first = {
                         YardInputField(
                             label = "Quantity (measure)",
                             state = quantityState,
@@ -189,15 +190,15 @@ fun NewSaleScreen(
                             trailingIcon = YardIcon.SCALE,
                             onTrailingIconClick = onOpenCalculator,
                         )
-                    }
-                    Column(modifier = Modifier.weight(1f)) {
+                    },
+                    second = {
                         YardInputField(
                             label = "Rate per " + state.selectedCategory.unit,
                             state = rateState,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         )
-                    }
-                }
+                    },
+                )
                 Text(
                     text = "Last rate to this customer: " +
                         (state.previousRatePerCft?.let(YardFormatters::money) ?: "—") +
