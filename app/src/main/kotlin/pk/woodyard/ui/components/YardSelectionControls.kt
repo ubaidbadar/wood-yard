@@ -84,7 +84,7 @@ fun YardSegmentedControl(
         modifier = modifier
             .fillMaxWidth()
             .height(YardDimensions.segmentedControl)
-            .clip(YardShapesForSegment)
+            .clip(YardShapes.control)
             .background(YardColors.SegmentedTrack)
             .padding(YardDimensions.segmentedInset),
         verticalAlignment = Alignment.CenterVertically,
