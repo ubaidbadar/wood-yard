@@ -6,42 +6,46 @@ Read the complete `.agent/skills/kotlin-android-excellence/SKILL.md` before Andr
 
 - Single-module Kotlin / Jetpack Compose Android app in `:app`.
 - Application namespace and package: `pk.woodyard`.
-- Home and More screens are implemented using the supplied Lakri design system, with shared cards, action tiles, settings rows and bottom navigation.
-- The dashboard and settings are UI foundations only. No business API, database, persistence, authentication, transaction history, or saved business profile is connected.
-- Unavailable totals are shown as em dashes and activity lists use honest empty states. Do not add sample records or local-only success states that look persisted.
+- The app is intentionally reduced to a UI foundation preview.
+- The Home screen displays the retained shared components and all 41 supplied vector icons.
+- The existing bottom navigation remains visible as part of the preview.
+- Feature screens, feature-specific code and domain/business implementation have been removed.
+- No business API, database, persistence, authentication, transaction history or saved business profile is connected.
+- All showcased actions are visual only; they must not imply that a business record was created or saved.
 
 ## Project structure
 
-- `MainActivity.kt`: minimal Android entry point and app-level Home / More navigation.
+- `MainActivity.kt`: minimal app entry point, Home preview shell and bottom navigation.
 - `ui/theme`: canonical design tokens, typography and Material 3 theme.
 - `ui/icons`: typed vector icon registry and Compose wrapper.
 - `ui/components/YardComponents.kt`: shared cards, icon badges/buttons, action tiles, settings rows, empty states and bottom navigation.
-- `ui/home/HomeScreen.kt`: dashboard UI.
-- `ui/more/MoreScreen.kt`: business settings and utilities hub.
+- `ui/home/HomeScreen.kt`: UI foundation and component showcase.
 - `app/src/main/res/drawable/ic_*.xml`: supplied native VectorDrawable assets.
 - `app/src/main/res/font/inter_variable.ttf`: bundled Inter variable font.
 - `app/src/main/assets/fonts/Inter-OFL.txt`: bundled Inter SIL Open Font License.
-- `domain/formatting`: shared presentation formatters for money, wood weight, date and time.
-- Reserved feature packages: `ui/entry`, `ui/sale`, `ui/calculator`, `ui/woodin`, `ui/stock` and `ui/categories`.
-- Reserved shared packages: `ui/forms` and `ui/model`.
-- Preserve the original Gradle setup, CI/CD workflows, Android configuration and `.agent/skills` unless a task explicitly requires changing them.
+- `docs/design-system.md`: visual system contract.
+- `.agent/skills/kotlin-android-excellence`: Kotlin and Android engineering standards.
+- `app/src/test`: design-system and icon-registry checks.
+- Reserved feature packages remain empty scaffolding: `ui/entry`, `ui/sale`, `ui/calculator`, `ui/woodin`, `ui/stock` and `ui/categories`.
+- Reserved shared packages `ui/forms` and `ui/model` remain empty.
+
+Preserve the original Gradle setup, CI/CD workflows, Android configuration, icons, design system and skills unless a task explicitly requires changing them. Do not dispatch CI/CD workflows unless requested.
 
 ## Mandatory visual system
 
-The supplied [Lakri design system](docs/design-system.md) is the single source of truth. Do not approximate it with default Material 3 styling.
+The supplied Lakri design system in `docs/design-system.md` is the single source of truth. Do not approximate it with default Material 3 styling.
 
 - Use the bundled Inter family and `YardTypography`; no additional font families.
 - Use `YardColors`, `YardSpacing`, `YardDimensions`, `YardRadii`, `YardShapes` and `YardShadows`; do not hard-code colors or routine dimensions in screens.
 - Keep tabular figures for numeric values.
 - The reference defines a light palette only. Do not add dynamic colors or invent a dark theme.
-- Use `YardFormatters` for money, weight, date and time display.
 - Use `WoodYardIcon` and the 41 supplied VectorDrawable resources; do not use emoji, PNG icon replacements or a second icon library.
 - Keep standalone icon accessibility labels; pass null only for decorative icons or icons duplicated by adjacent text.
 
 ## Product boundaries
 
 - Do not copy Qist authentication, device-locker behavior, backend URLs, Firebase configuration, credentials or product logic into Wood Yard.
-- Do not add fake APIs, sample records or local-only success states that look persisted.
+- Do not add fake APIs, sample records or local-only success states.
 - Do not claim purchases, sales, payments, stock, invoices or category changes are saved until a real data source and persistence contract are implemented.
 - Photo upload, QR verification, WhatsApp delivery, printing, cutting and stock adjustment remain unimplemented until their requirements and integrations are defined.
 
@@ -51,5 +55,5 @@ The supplied [Lakri design system](docs/design-system.md) is the single source o
 - Reuse the design system and existing components before creating new variants.
 - Keep mutable state ownership clear and business rules in pure Kotlin where practical.
 - Avoid deprecated APIs, speculative dependencies and unnecessary abstractions.
-- Verify build, unit tests, lint and relevant device behavior; report checks accurately.
+- Verify build, unit tests, lint and relevant device behavior when requested; report checks accurately.
 - Never commit signing keys, service-account JSON, credentials or secrets.

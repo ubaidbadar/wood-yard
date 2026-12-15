@@ -106,6 +106,8 @@ The equivalent Compose shadow colors and elevations are centralized in `YardShad
 
 ## Writing and number formatting
 
+These are the display conventions for future feature screens. A shared formatter implementation is not included in the UI-only foundation.
+
 - Money: `Rs 75,000`; group thousands with commas.
 - Negative and positive signs: use the true minus sign `−` and plus sign `+`, not a hyphen.
 - Wood weight: `40 munn 30 kg`; decimal equivalent `40.75 munn`; metric equivalent `1,630 kg`. The display conversion uses 40 kg per munn.
@@ -113,7 +115,7 @@ The equivalent Compose shadow colors and elevations are centralized in `YardShad
 - Times: `4:12 pm`.
 - Action labels describe the outcome, e.g. `Save & send invoice`; avoid vague labels such as `Submit` when the action can be named precisely.
 
-Use `YardFormatters` for shared money, weight, date and time formatting. Keep calculation and persistence rules in their real domain owners.
+When domain features are reintroduced, implement shared formatters once and keep calculations in their real domain owners.
 
 ## Iconography
 
@@ -128,7 +130,8 @@ Use `YardFormatters` for shared money, weight, date and time formatting. Keep ca
 - `ui/theme/YardTokens.kt`: exact colors, spacing, dimensions, radii, shapes and shadow tokens.
 - `ui/theme/YardTypography.kt`: bundled Inter family, exact type scale and Material 3 typography mapping.
 - `ui/theme/WoodYardTheme.kt`: fixed light Material 3 color scheme and shape mapping.
-- `domain/formatting/YardFormatters.kt`: shared writing/number formatting.
 - `ui/icons/WoodYardIcons.kt`: typed vector icon registry and Compose wrapper.
+- `ui/components/YardComponents.kt`: reusable UI components and bottom navigation.
+- `ui/home/HomeScreen.kt`: component and icon showcase for the retained UI foundation.
 
-Every screen and shared component must consume these centralized tokens. Do not hard-code new colors, fonts, radii or routine spacing in feature screens.
+Every screen and shared component must consume these centralized tokens. Do not add feature-specific code to the showcase screen.
