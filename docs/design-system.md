@@ -1,6 +1,6 @@
 # Lakri / Wood Yard design system
 
-This document is the implementation contract for the supplied `DS_Type.dc.html`. Its CSS and inline styles are the source of truth. Reproduce the values in native components rather than copying the HTML into the Android app.
+This document is the implementation contract for the supplied `DS_Type.dc.html` and `DS_Controls.dc.html`. Their CSS and inline styles are the source of truth. Reproduce the values in native components rather than copying the HTML into the Android app.
 
 ## Typography
 
@@ -37,6 +37,8 @@ This document is the implementation contract for the supplied `DS_Type.dc.html`.
 | Ink | `#14201A` | Main text |
 | Muted | `#5E6B63` | Supporting text |
 | Primary | `#14442E` | Primary actions and selected states |
+| Primary pressed | `#0E3322` | Pressed primary button |
+| Primary disabled | `#B9C4BD` | Disabled primary button |
 | Card border | `#ECE8DE` | Card outlines and separators |
 | Control border | `#D5D0C3` | Secondary controls and chips |
 | Field border | `#E3DED2` | Inputs and icon buttons |
@@ -85,6 +87,7 @@ Additional source-specific layout gaps are 2dp between navigation icon and label
 | Chip / icon button / header | 44 dp |
 | List icon circle | 40 dp |
 | Standard field | 56 dp |
+| Focus / error field outline | 2 dp total visible outline |
 | Large-number field | 80 dp |
 | OTP digit | 64 dp |
 | Table-cell field | 48 dp |
@@ -94,7 +97,10 @@ Additional source-specific layout gaps are 2dp between navigation icon and label
 | Bottom navigation total | 84 dp at a 24dp navigation inset |
 | Bottom navigation content | 59 dp |
 | Navigation tab item | 64 × 56 dp |
-| Floating navigation action | 56 × 56 dp |
+| Floating navigation action / standalone FAB | 56 × 56 dp |
+| Switch track | 52 × 32 dp |
+| Switch thumb | 24 × 24 dp |
+| Switch thumb inset | 4 dp |
 | Raised action lift | 14 dp |
 | Action tile minimum height | 104 dp |
 | Entry option minimum height | 136 dp |
@@ -124,17 +130,40 @@ The five navigation children are four 64×56 tab items and one 56×56 FAB, arran
 
 The Compose components use `Modifier.dropShadow` with the reference blur radius, offset, color and component shape: 24dp / (0, 8dp) for cards, 20dp / (0, 8dp) for the raised action and 3dp / (0, 1dp) for the selected segmented item. No extra spread is applied. The parameters are represented directly in `YardShadows`; Skia and browser CSS can still rasterize blur edges slightly differently, but the geometry and color inputs now match.
 
+## Buttons and fields
+
+The controls reference is the source of truth for button and field states.
+
+- **Primary button:** 56dp high, 16dp radius, full width, 16/22sp semibold label, 20dp icon and 8dp icon-to-label gap. Default `#14442E`; pressed `#0E3322`; disabled `#B9C4BD` with white label.
+- **Secondary button:** 56dp high, white fill, 1dp `#D5D0C3` border, 16dp radius, primary-colored label and the same icon/text geometry. The reference only specifies its default state; the implementation uses a neutral surface while pressed and disabled.
+- **Standard input:** 56dp high, 16dp horizontal padding, 16dp radius, white fill, 1dp `#E3DED2` border. Label sits inside at 12/16.8sp regular; value is 16/20.8sp semibold.
+- **Focused input:** primary border plus a 1dp outer focus ring, represented by a 2dp visible outline.
+- **Error input:** destructive `#8A1F14` border plus the same 1dp outer ring. Optional helper text is 14/19.6sp in destructive text.
+- **Disabled input:** `#ECE8DE` fill with `#5E6B63` value text.
+- **Trailing field icon:** 20dp; use the existing trailing-content slot so date, navigation and action affordances are not duplicated.
+- **Large-number input:** 80dp high, 16dp horizontal padding, 28/33.6sp bold value.
+- **Table-cell input:** 48dp high, 12dp horizontal padding; the grid's two fixed columns are 72dp.
+- **Icon button:** 44dp circular visual, 1dp `#E3DED2` border, 24dp icon, hosted in a 48dp Android touch target.
+- **Floating action button:** 56dp circle, 4dp white border, 28dp icon and the shared `0 8px 20px rgba(20,68,46,0.35)` shadow.
+- **Switch:** 52×32dp track with 16dp radius, 24dp white thumb and 4dp inset. On uses primary green; off uses `#D5D0C3`.
+- **Chips:** 44dp high, 22dp radius, 12dp horizontal padding, 14/19.6sp medium, 1dp `#D5D0C3` border; selected state uses primary fill and white text.
+- **Segmented control:** 52dp high, `#E8E4D9` track, 16dp track radius, 4dp inner padding, 12dp selected radius, 14/19.6sp medium and 700 selected. Selected item uses white fill and the supplied 1/3px shadow.
+- **Selectable avatar:** 56dp circle, 20/28sp initials, 14/19.6sp label with 4dp gap. Selected state uses `#E1EDE5` fill, 2dp primary border and primary initials/label.
+
+The HTML mockup supplies button default/pressed/disabled states and input default/focus/error/disabled states. Only those source-defined values are treated as exact. The secondary pressed/disabled fills are a subdued implementation fallback because those states are not shown in the source.
 ## Reusable components
 
 The shared component library contains:
 
-- **Buttons:** primary and secondary, 56dp high, 16dp radius, 16/22 semibold text, 8dp icon gap.
-- **Fields:** standard 56dp, large-number 80dp and table-cell 48dp; white background, 1dp field border, 16dp standard horizontal padding, 12dp table-cell padding.
-- **Chips:** 44dp high, fully rounded, 12dp horizontal padding, 14/19.6 medium.
+- **Buttons:** reusable primary and secondary controls with pressed/disabled state handling, 56dp high, 16dp radius, 16/22 semibold text, 20dp icons and 8dp icon gap.
+- **Fields:** controlled standard 56dp, large-number 80dp and table-cell 48dp inputs; focus/error/disabled states, optional inline helper text and a trailing-content slot.
+- **Chips:** 44dp high, fully rounded, 12dp horizontal padding, optional 18dp leading icon and 14/19.6 medium.
 - **Segmented control:** 52dp high, 16dp track radius, 4dp inner padding, 12dp selected-item radius, 14/19.6 text.
 - **Status tags:** 8dp radius, 12/16.8 semibold, 2dp vertical and 8dp horizontal padding.
 - **Warning notice:** 16dp radius, 12dp padding, 14/19.6 text.
 - **Avatar:** 56dp circle with 2dp selection border, 20/28 initials and 14/19.6 label with 4dp gap.
+- **Switch:** controlled 52×32dp switch with a 24dp thumb and 4dp inset.
+- **Floating action button:** shared standalone 56dp circular action, also reused by bottom navigation.
 - **Page header:** 44dp high, 28/36 title and 8dp action gap.
 - **Bottom action bar:** surface background, 1dp top divider, 12dp top and 16dp horizontal padding; the Android navigation inset replaces the reference 24px safe-area padding.
 - **Cards, metric cards, action tiles, entry option cards, settings rows, empty states, icon badges/buttons and bottom navigation.**

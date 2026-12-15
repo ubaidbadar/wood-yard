@@ -33,12 +33,16 @@ Preserve the Gradle setup, CI/CD workflows, Android configuration, icons, design
 
 ## Mandatory visual system
 
-The supplied `DS_Type.dc.html` is the source of truth for type, spacing, shape, component dimensions and shadow values. Do not approximate its token values with default Material 3 styling.
+The supplied `DS_Type.dc.html` and `DS_Controls.dc.html` are the source of truth for type, spacing, shape, component dimensions, button/input states and shadows. Do not approximate their values with default Material 3 styling.
 
 - Use the bundled Inter family and `YardTypography`; no additional font families.
 - The web reference exposes the Inter weight axis. The bundled TTF also contains optical sizing, so keep it fixed at optical-size axis value 14 to avoid optical-size changes that are absent from the reference.
 - Use `YardColors`, `YardSpacing`, `YardDimensions`, `YardRadii`, `YardShapes` and `YardShadows`; do not hard-code colors or routine dimensions in screens.
 - Use `Modifier.dropShadow` with the shared `YardShadows` values for cards, the raised action and selected segmented items; do not replace these with default Material elevation.
+- Use `YardPrimaryButton` and `YardSecondaryButton` for actions. Preserve the reference primary default/pressed/disabled colors and secondary border/shape/typography.
+- Use `YardTextField`, `YardLargeNumberField` and `YardTableCellField` for labeled inputs. Preserve the 56/80/48dp heights, inline labels, focus/error/disabled visuals, keyboard options and trailing-content slot.
+- Use `YardSwitch` for the 52×32dp switch, `YardChip` for 44dp selection chips, `YardSegmentedControl` for segmented choices, `YardIconButton` for 44dp circular icon controls and `YardFloatingActionButton` for the 56dp raised action.
+- Do not copy CSS/HTML into production screens; port the design values into shared Kotlin tokens and Compose components.
 - Preserve tabular figures for numeric values.
 - The reference defines a light palette only. Do not add dynamic colors or invent a dark theme.
 - Use `WoodYardIcon` and the 41 supplied VectorDrawable resources; do not use emoji, PNG icon replacements or a second icon library.

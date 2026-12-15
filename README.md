@@ -11,7 +11,7 @@ The app intentionally opens a design-system gallery, not a product screen. The g
 - Original Lakri color palette, Inter typography, spacing, dimensions, radii and shadow specifications.
 - All 41 native VectorDrawable icons and launcher artwork.
 - Existing reusable cards, metric cards, action tiles, entry option cards, settings rows, empty states and bottom navigation.
-- Reusable primary/secondary buttons, labeled fields, large-number fields, table-cell fields, chips, segmented controls, status tags, warning notices, avatars, page headers and bottom action bar.
+- Reusable primary/secondary buttons with pressed/disabled states; labeled fields with focus/error/disabled states; large-number and table-cell fields; chips, segmented controls, switches, icon buttons, floating action buttons, status tags, warning notices, avatars, page headers and bottom action bar.
 - Shared money, weight, date and time display formatters with regression tests.
 - Bundled Inter variable font and its license.
 - Gradle configuration, Android manifest, Kotlin Android excellence skill, project instructions and CI/CD definitions.
@@ -36,7 +36,7 @@ The app intentionally opens a design-system gallery, not a product screen. The g
 - Do not restore old product screens, feature routes, modal sheets or business logic.
 - Keep the UI state in the component/screen that owns it; do not introduce fake persistence.
 - Use the supplied Inter family. The bundled TTF has an extra optical-size axis fixed at optical-size axis value 14 to match the reference web font's default optical sizing.
-- The Android shadow renderer uses native elevation with the exact reference colors and elevation levels. CSS blur and offset values remain centralized as reference metadata; Android's platform shadow shape is not pixel-identical to browser CSS.
+- Cards, raised actions and selected segmented items use `Modifier.dropShadow` with the reference blur radii, offsets and colors. Browser and Android rasterizers may still differ slightly at blur edges.
 
 ## Local verification
 
