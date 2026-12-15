@@ -21,7 +21,7 @@ The app intentionally opens a design-system gallery, not a product screen. The g
 - `MainActivity.kt`: minimal app shell, gallery and bottom navigation.
 - `ui/theme`: canonical colors, typography, dimensions, spacing, shapes and shadow tokens.
 - `ui/icons`: typed registry for the supplied vector icons.
-- `ui/components/YardComponents.kt`: cards, icon controls, reusable tiles, settings/empty states and bottom navigation.
+- `ui/components/YardComponents.kt`: cards, icon controls, standalone floating action button, reusable tiles, settings/empty states and bottom navigation.
 - `ui/components/YardFormComponents.kt`: buttons, fields, chips, segmented control, tags, notices, avatars, page header and sticky action footer.
 - `ui/preview/DesignSystemPreview.kt`: temporary component gallery only.
 - `domain/formatting/YardFormatters.kt`: shared display formatting only.

@@ -18,7 +18,7 @@ Read the complete `.agent/skills/kotlin-android-excellence/SKILL.md` before Andr
 - `MainActivity.kt`: minimal entry point, preview shell and bottom navigation.
 - `ui/theme`: canonical colors, typography, dimensions, spacing, shapes and shadow tokens.
 - `ui/icons`: typed vector icon registry and Compose wrapper.
-- `ui/components/YardComponents.kt`: cards, icon controls, tiles, settings/empty states and bottom navigation.
+- `ui/components/YardComponents.kt`: cards, icon controls, standalone floating action button, tiles, settings/empty states and bottom navigation.
 - `ui/components/YardFormComponents.kt`: reusable buttons, fields, chips, segmented controls, tags, notices, avatars, headers and sticky action footer.
 - `ui/preview/DesignSystemPreview.kt`: temporary component and icon gallery; never treat it as a product screen.
 - `domain/formatting/YardFormatters.kt`: shared display formatting only.

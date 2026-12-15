@@ -12,6 +12,8 @@ object YardColors {
     val Ink = Color(0xFF14201A)
     val Muted = Color(0xFF5E6B63)
     val Primary = Color(0xFF14442E)
+    val PrimaryPressed = Color(0xFF0E3322)
+    val PrimaryDisabled = Color(0xFFB9C4BD)
 
     val CardBorder = Color(0xFFECE8DE)
     val ControlBorder = Color(0xFFD5D0C3)
@@ -46,6 +48,11 @@ object YardDimensions {
     val header = 44.dp
     val listIconCircle = 40.dp
     val field = 56.dp
+    val fieldStateBorder = 2.dp
+    val switchTrackWidth = 52.dp
+    val switchTrackHeight = 32.dp
+    val switchThumb = 24.dp
+    val switchInset = 4.dp
     val largeNumberField = 80.dp
     val otpDigit = 64.dp
     val tableCell = 48.dp

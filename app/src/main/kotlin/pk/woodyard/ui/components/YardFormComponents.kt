@@ -3,6 +3,9 @@ package pk.woodyard.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,24 +13,38 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.error
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.graphics.shadow.Shadow
@@ -98,6 +115,9 @@ fun YardPrimaryButton(
         containerColor = YardColors.Primary,
         contentColor = YardColors.Surface,
         borderColor = null,
+        pressedContainerColor = YardColors.PrimaryPressed,
+        disabledContainerColor = YardColors.PrimaryDisabled,
+        disabledContentColor = YardColors.Surface,
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,
         enabled = enabled,
@@ -120,6 +140,9 @@ fun YardSecondaryButton(
         containerColor = YardColors.Surface,
         contentColor = YardColors.Primary,
         borderColor = YardColors.ControlBorder,
+        pressedContainerColor = YardColors.NeutralContainer,
+        disabledContainerColor = YardColors.NeutralContainer,
+        disabledContentColor = YardColors.Muted,
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,
         enabled = enabled,
@@ -134,22 +157,36 @@ private fun YardButton(
     containerColor: Color,
     contentColor: Color,
     borderColor: Color?,
+    pressedContainerColor: Color,
+    disabledContainerColor: Color,
+    disabledContentColor: Color,
     leadingIcon: YardIcon?,
     trailingIcon: YardIcon?,
     enabled: Boolean,
 ) {
     val shape = YardShapes.control
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val resolvedContainer = when {
+        !enabled -> disabledContainerColor
+        pressed -> pressedContainerColor
+        else -> containerColor
+    }
+    val resolvedContent = if (enabled) contentColor else disabledContentColor
+
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(YardDimensions.button)
             .clip(shape)
-            .background(containerColor)
+            .background(resolvedContainer)
             .then(
                 if (borderColor != null) Modifier.border(YardDimensions.hairlineBorder, borderColor, shape)
                 else Modifier,
             )
             .clickable(
+                interactionSource = interactionSource,
+                indication = null,
                 enabled = enabled,
                 role = Role.Button,
                 onClick = onClick,
@@ -164,16 +201,16 @@ private fun YardButton(
                 WoodYardIcon(
                     icon = leadingIcon,
                     contentDescription = null,
-                    tint = contentColor,
+                    tint = resolvedContent,
                     size = YardIconSize.BUTTON,
                 )
             }
-            Text(text = text, style = YardTypeScale.button, color = contentColor)
+            Text(text = text, style = YardTypeScale.button, color = resolvedContent)
             if (trailingIcon != null) {
                 WoodYardIcon(
                     icon = trailingIcon,
                     contentDescription = null,
-                    tint = contentColor,
+                    tint = resolvedContent,
                     size = YardIconSize.BUTTON,
                 )
             }
@@ -191,6 +228,8 @@ fun YardTextField(
     enabled: Boolean = true,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     trailingContent: (@Composable RowScope.() -> Unit)? = null,
+    isError: Boolean = false,
+    errorMessage: String? = null,
 ) {
     YardLabeledField(
         label = label,
@@ -204,6 +243,8 @@ fun YardTextField(
         horizontalPadding = YardSpacing.md,
         valueStyle = YardTypeScale.fieldValue,
         trailingContent = trailingContent,
+        isError = isError || errorMessage != null,
+        errorMessage = errorMessage,
     )
 }
 
@@ -217,6 +258,8 @@ fun YardLargeNumberField(
     enabled: Boolean = true,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     trailingContent: (@Composable RowScope.() -> Unit)? = null,
+    isError: Boolean = false,
+    errorMessage: String? = null,
 ) {
     YardLabeledField(
         label = label,
@@ -230,6 +273,8 @@ fun YardLargeNumberField(
         horizontalPadding = YardSpacing.md,
         valueStyle = YardTypeScale.largeNumberFieldValue,
         trailingContent = trailingContent,
+        isError = isError || errorMessage != null,
+        errorMessage = errorMessage,
     )
 }
 
@@ -242,6 +287,8 @@ fun YardTableCellField(
     placeholder: String? = null,
     enabled: Boolean = true,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    isError: Boolean = false,
+    errorMessage: String? = null,
 ) {
     YardLabeledField(
         label = label,
@@ -255,6 +302,8 @@ fun YardTableCellField(
         horizontalPadding = YardSpacing.sm,
         valueStyle = YardTypeScale.fieldValue,
         trailingContent = null,
+        isError = isError || errorMessage != null,
+        errorMessage = errorMessage,
     )
 }
 
@@ -271,48 +320,93 @@ private fun YardLabeledField(
     horizontalPadding: Dp,
     valueStyle: TextStyle,
     trailingContent: (@Composable RowScope.() -> Unit)?,
+    isError: Boolean,
+    errorMessage: String?,
 ) {
+    var isFocused by remember { mutableStateOf(false) }
+    val focusRequester = remember { FocusRequester() }
     val shape = YardShapes.control
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(height)
-            .clip(shape)
-            .background(YardColors.Surface)
-            .border(YardDimensions.hairlineBorder, YardColors.FieldBorder, shape)
-            .padding(horizontal = horizontalPadding),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
+    val borderColor = when {
+        isError -> YardColors.DestructiveContent
+        isFocused -> YardColors.Primary
+        else -> YardColors.FieldBorder
+    }
+    val borderWidth = if (isError || isFocused) {
+        YardDimensions.fieldStateBorder
+    } else {
+        YardDimensions.hairlineBorder
+    }
+
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(
+            if (errorMessage != null) YardSpacing.sm else 0.dp,
+        ),
     ) {
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(0.dp),
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(height)
+                .clip(shape)
+                .background(if (enabled) YardColors.Surface else YardColors.NeutralContainer)
+                .border(borderWidth, borderColor, shape)
+                .padding(horizontal = horizontalPadding),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
         ) {
-            Text(text = label, style = YardTypeScale.fieldLabel, color = YardColors.Muted)
-            BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
-                modifier = Modifier.fillMaxWidth(),
-                enabled = enabled,
-                singleLine = true,
-                textStyle = valueStyle.copy(color = YardColors.Ink),
-                keyboardOptions = keyboardOptions,
-                cursorBrush = SolidColor(YardColors.Primary),
-                decorationBox = { innerTextField ->
-                    Box {
-                        if (value.isEmpty() && placeholder != null) {
-                            Text(
-                                text = placeholder,
-                                style = valueStyle.copy(color = YardColors.Muted),
-                                maxLines = 1,
-                            )
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(0.dp),
+            ) {
+                Text(
+                    text = label,
+                    modifier = Modifier.clickable(
+                        interactionSource = null,
+                        indication = null,
+                        enabled = enabled,
+                        onClick = { focusRequester.requestFocus() },
+                    ),
+                    style = YardTypeScale.fieldLabel,
+                    color = YardColors.Muted,
+                )
+                BasicTextField(
+                    value = value,
+                    onValueChange = onValueChange,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focusRequester)
+                        .onFocusChanged { isFocused = it.isFocused }
+                        .semantics { if (errorMessage != null) error(errorMessage) },
+                    enabled = enabled,
+                    singleLine = true,
+                    textStyle = valueStyle.copy(
+                        color = if (enabled) YardColors.Ink else YardColors.Muted,
+                    ),
+                    keyboardOptions = keyboardOptions,
+                    cursorBrush = SolidColor(YardColors.Primary),
+                    decorationBox = { innerTextField ->
+                        Box {
+                            if (value.isEmpty() && placeholder != null) {
+                                Text(
+                                    text = placeholder,
+                                    style = valueStyle.copy(color = YardColors.Muted),
+                                    maxLines = 1,
+                                )
+                            }
+                            innerTextField()
                         }
-                        innerTextField()
-                    }
-                },
+                    },
+                )
+            }
+            trailingContent?.invoke(this)
+        }
+        if (errorMessage != null) {
+            Text(
+                text = errorMessage,
+                style = YardTypeScale.notice,
+                color = YardColors.DestructiveContent,
             )
         }
-        trailingContent?.invoke(this)
     }
 }
 
@@ -323,6 +417,7 @@ fun YardChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    leadingIcon: YardIcon? = null,
 ) {
     val container = if (selected) YardColors.Primary else YardColors.Surface
     val content = if (selected) YardColors.Surface else YardColors.Ink
@@ -335,10 +430,24 @@ fun YardChip(
             .background(container)
             .border(YardDimensions.hairlineBorder, border, CircleShape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .semantics { this.selected = selected }
             .padding(horizontal = YardSpacing.sm),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text = text, style = YardTypeScale.chip, color = content)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
+        ) {
+            if (leadingIcon != null) {
+                WoodYardIcon(
+                    icon = leadingIcon,
+                    contentDescription = null,
+                    tint = content,
+                    size = YardIconSize.CHIP,
+                )
+            }
+            Text(text = text, style = YardTypeScale.chip, color = content)
+        }
     }
 }
 
@@ -383,7 +492,8 @@ fun YardSegmentedControl(
                     )
                     .clip(YardShapes.segment)
                     .background(if (selected) YardColors.Surface else Color.Transparent)
-                    .clickable(role = Role.Button) { onOptionSelected(option) },
+                    .clickable(role = Role.Button) { onOptionSelected(option) }
+                    .semantics { this.selected = selected },
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -394,6 +504,49 @@ fun YardSegmentedControl(
                 )
             }
         }
+    }
+}
+
+/**
+ * Reference switch: 52×32dp track, 24dp white thumb and 4dp inset.
+ * The caller owns the boolean value; the component owns only its visual mechanics.
+ */
+@Composable
+fun YardSwitch(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    contentDescription: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    val trackColor = if (checked) YardColors.Primary else YardColors.ControlBorder
+    val thumbOffset = if (checked) {
+        YardDimensions.switchTrackWidth - YardDimensions.switchThumb - YardDimensions.switchInset
+    } else {
+        YardDimensions.switchInset
+    }
+
+    Box(
+        modifier = modifier
+            .width(YardDimensions.switchTrackWidth)
+            .height(YardDimensions.switchTrackHeight)
+            .clip(CircleShape)
+            .background(trackColor)
+            .toggleable(
+                value = checked,
+                enabled = enabled,
+                role = Role.Switch,
+                onValueChange = onCheckedChange,
+            )
+            .semantics { this.contentDescription = listOf(contentDescription) },
+    ) {
+        Box(
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .offset(x = thumbOffset)
+                .size(YardDimensions.switchThumb)
+                .background(YardColors.Surface, CircleShape),
+        )
     }
 }
 
@@ -453,7 +606,9 @@ fun YardAvatar(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier.clickable(role = Role.Button, onClick = onClick),
+        modifier = modifier
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { this.selected = selected },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(YardSpacing.xxs),
     ) {

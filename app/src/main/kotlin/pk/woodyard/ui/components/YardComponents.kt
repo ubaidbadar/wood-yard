@@ -135,6 +135,47 @@ fun YardIconButton(
     }
 }
 
+/**
+ * Reusable raised circular action from the controls reference.
+ * The same component is used by bottom navigation to keep FAB styling canonical.
+ */
+@Composable
+fun YardFloatingActionButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: YardIcon = YardIcon.PLUS,
+    contentDescription: String = icon.accessibilityLabel,
+) {
+    FloatingActionButton(
+        onClick = onClick,
+        modifier = modifier
+            .size(YardDimensions.bottomNavFab)
+            .dropShadow(
+                shape = CircleShape,
+                shadow = Shadow(
+                    radius = YardShadows.raisedActionBlurRadius,
+                    color = YardShadows.raisedActionColor,
+                    offset = DpOffset(
+                        YardShadows.raisedActionOffsetX,
+                        YardShadows.raisedActionOffsetY,
+                    ),
+                ),
+            )
+            .border(YardDimensions.bottomNavFabBorder, YardColors.Surface, CircleShape),
+        shape = CircleShape,
+        containerColor = YardColors.Primary,
+        contentColor = YardColors.Surface,
+        elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 0.dp),
+    ) {
+        WoodYardIcon(
+            icon = icon,
+            contentDescription = contentDescription,
+            tint = YardColors.Surface,
+            size = YardIconSize.FLOATING_ACTION,
+        )
+    }
+}
+
 @Composable
 fun YardActionTile(
     title: String,
@@ -355,35 +396,11 @@ fun YardBottomNavigation(
                 modifier = Modifier.size(YardDimensions.bottomNavActionSlot),
                 contentAlignment = Alignment.Center,
             ) {
-                FloatingActionButton(
+                YardFloatingActionButton(
                     onClick = onAddSelected,
-                    modifier = Modifier
-                        .offset(y = -YardDimensions.bottomNavFabLift)
-                        .size(YardDimensions.bottomNavFab)
-                        .dropShadow(
-                            shape = CircleShape,
-                            shadow = Shadow(
-                                radius = YardShadows.raisedActionBlurRadius,
-                                color = YardShadows.raisedActionColor,
-                                offset = DpOffset(
-                                    YardShadows.raisedActionOffsetX,
-                                    YardShadows.raisedActionOffsetY,
-                                ),
-                            ),
-                        )
-                        .border(YardDimensions.bottomNavFabBorder, YardColors.Surface, CircleShape),
-                    shape = CircleShape,
-                    containerColor = YardColors.Primary,
-                    contentColor = YardColors.Surface,
-                    elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 0.dp),
-                ) {
-                    WoodYardIcon(
-                        icon = YardIcon.PLUS,
-                        contentDescription = "Add",
-                        tint = YardColors.Surface,
-                        size = YardIconSize.FLOATING_ACTION,
-                    )
-                }
+                    contentDescription = "Add",
+                    modifier = Modifier.offset(y = -YardDimensions.bottomNavFabLift),
+                )
             }
             BottomTabItem(
                 label = "Ledger",

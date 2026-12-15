@@ -152,7 +152,7 @@ The shared component library contains:
 - `ui/theme/YardTypography.kt`: Inter family, type roles and Material 3 mapping.
 - `ui/theme/WoodYardTheme.kt`: fixed light Material 3 scheme and shape mapping.
 - `ui/icons/WoodYardIcons.kt`: typed vector icon registry and Compose wrapper.
-- `ui/components/YardComponents.kt`: cards, tiles, settings/empty states and bottom navigation.
+- `ui/components/YardComponents.kt`: cards, icon buttons, floating action button, tiles, settings/empty states and bottom navigation.
 - `ui/components/YardFormComponents.kt`: fields, buttons, chips, segmented control, tags, notices, avatars and footer.
 - `ui/preview/DesignSystemPreview.kt`: temporary component gallery only.
 - `domain/formatting/YardFormatters.kt`: shared money, weight, date and time display formatting.

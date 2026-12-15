@@ -27,6 +27,7 @@ import pk.woodyard.ui.components.YardEmptyState
 import pk.woodyard.ui.components.YardEntryOptionCard
 import pk.woodyard.ui.components.YardIconBadge
 import pk.woodyard.ui.components.YardIconButton
+import pk.woodyard.ui.components.YardFloatingActionButton
 import pk.woodyard.ui.components.YardLargeNumberField
 import pk.woodyard.ui.components.YardMetricCard
 import pk.woodyard.ui.components.YardPageHeader
@@ -37,11 +38,14 @@ import pk.woodyard.ui.components.YardSegmentedControl
 import pk.woodyard.ui.components.YardSettingsRow
 import pk.woodyard.ui.components.YardStatusTag
 import pk.woodyard.ui.components.YardSurfaceCard
+import pk.woodyard.ui.components.YardSwitch
 import pk.woodyard.ui.components.YardTagTone
 import pk.woodyard.ui.components.YardTextField
 import pk.woodyard.ui.components.YardTableCellField
 import pk.woodyard.ui.components.YardWarningNotice
 import pk.woodyard.ui.icons.YardIcon
+import pk.woodyard.ui.icons.YardIconSize
+import pk.woodyard.ui.icons.WoodYardIcon
 import pk.woodyard.ui.theme.YardColors
 import pk.woodyard.ui.theme.YardDimensions
 import pk.woodyard.ui.theme.YardSpacing
@@ -51,11 +55,15 @@ import pk.woodyard.ui.theme.YardTypeScale
 fun DesignSystemPreview(
     modifier: Modifier = Modifier,
 ) {
-    var standardValue by rememberSaveable { mutableStateOf("Example value") }
-    var largeValue by rememberSaveable { mutableStateOf("123") }
-    var selectedSegment by rememberSaveable { mutableStateOf("Day") }
-    var selectedChip by rememberSaveable { mutableStateOf("All") }
-    var selectedAvatar by rememberSaveable { mutableStateOf("AB") }
+    var supplierValue by rememberSaveable { mutableStateOf("Chaudhry Timber Mart") }
+    var rateValue by rememberSaveable { mutableStateOf("1,850") }
+    var kgValue by rememberSaveable { mutableStateOf("0") }
+    var largeValue by rememberSaveable { mutableStateOf("40") }
+    var selectedSegment by rememberSaveable { mutableStateOf("Munn + kg") }
+    var selectedChip by rememberSaveable { mutableStateOf("Kikar") }
+    var switchOn by rememberSaveable { mutableStateOf(true) }
+    var switchOff by rememberSaveable { mutableStateOf(false) }
+    var selectedAvatar by rememberSaveable { mutableStateOf("Imran") }
 
     Column(
         modifier = modifier
@@ -90,40 +98,83 @@ fun DesignSystemPreview(
         Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
             YardSectionLabel("Buttons")
             YardSurfaceCard {
+                Text(
+                    text = "Primary · press and hold to preview pressed state",
+                    style = YardTypeScale.small,
+                    color = YardColors.Muted,
+                )
                 YardPrimaryButton(
-                    text = "Primary action",
-                    leadingIcon = YardIcon.CHECK,
+                    text = "Save & send invoice",
+                    leadingIcon = YardIcon.SEND,
                     onClick = {},
                 )
+                YardPrimaryButton(
+                    text = "Save & send invoice",
+                    leadingIcon = YardIcon.SEND,
+                    onClick = {},
+                    enabled = false,
+                )
                 YardSecondaryButton(
-                    text = "Secondary action",
-                    trailingIcon = YardIcon.CHEVRON,
+                    text = "Share PDF",
+                    leadingIcon = YardIcon.SHARE,
                     onClick = {},
                 )
             }
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
-            YardSectionLabel("Fields")
+            YardSectionLabel("Inputs")
             YardSurfaceCard {
                 YardTextField(
-                    label = "Standard field",
-                    value = standardValue,
-                    onValueChange = { standardValue = it },
-                    placeholder = "Enter a value",
+                    label = "Supplier",
+                    value = supplierValue,
+                    onValueChange = { supplierValue = it },
+                )
+                YardTextField(
+                    label = "Rate per munn (Rs)",
+                    value = rateValue,
+                    onValueChange = { rateValue = it },
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                        keyboardType = androidx.compose.ui.text.input.KeyboardType.Number,
+                    ),
+                )
+                YardTextField(
+                    label = "Kg",
+                    value = kgValue,
+                    onValueChange = { kgValue = it },
+                    isError = true,
+                    errorMessage = "Enter a weight above 0",
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                        keyboardType = androidx.compose.ui.text.input.KeyboardType.Number,
+                    ),
+                )
+                YardTextField(
+                    label = "Customer",
+                    value = "Malik Furniture House",
+                    onValueChange = {},
+                    enabled = false,
+                )
+                YardTextField(
+                    label = "Date",
+                    value = "Today, 13 Dec",
+                    onValueChange = {},
                     trailingContent = {
-                        YardIconButton(
-                            icon = YardIcon.CLOSE,
-                            contentDescription = "Clear preview field",
-                            onClick = { standardValue = "" },
+                        WoodYardIcon(
+                            icon = YardIcon.CHEVRON,
+                            contentDescription = null,
+                            tint = YardColors.Ink,
+                            size = YardIconSize.BUTTON,
                         )
                     },
                 )
                 YardLargeNumberField(
-                    label = "Large number field",
+                    label = "Munn",
                     value = largeValue,
                     onValueChange = { largeValue = it },
                     placeholder = "0",
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                        keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal,
+                    ),
                 )
             }
             YardSurfaceCard {
@@ -132,20 +183,20 @@ fun DesignSystemPreview(
                     horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
                 ) {
                     YardTableCellField(
-                        label = "A",
-                        value = "01",
+                        label = "Munn",
+                        value = "40",
                         onValueChange = {},
                         modifier = Modifier.weight(1f),
                     )
                     YardTableCellField(
-                        label = "B",
-                        value = "02",
+                        label = "Kg",
+                        value = "30",
                         onValueChange = {},
                         modifier = Modifier.width(YardDimensions.tableColumnWidth),
                     )
                     YardTableCellField(
-                        label = "C",
-                        value = "03",
+                        label = "Rate",
+                        value = "1,850",
                         onValueChange = {},
                         modifier = Modifier.width(YardDimensions.tableColumnWidth),
                     )
@@ -154,10 +205,15 @@ fun DesignSystemPreview(
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
-            YardSectionLabel("Chips and segmented control")
+            YardSectionLabel("Choosing")
             YardSurfaceCard {
+                YardSegmentedControl(
+                    options = listOf("Munn + kg", "Decimal munn", "Kg"),
+                    selectedOption = selectedSegment,
+                    onOptionSelected = { selectedSegment = it },
+                )
                 Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
-                    listOf("All", "Active", "Archived").forEach { option ->
+                    listOf("Kikar", "Sheesham", "Poplar").forEach { option ->
                         YardChip(
                             text = option,
                             selected = selectedChip == option,
@@ -165,11 +221,55 @@ fun DesignSystemPreview(
                         )
                     }
                 }
-                YardSegmentedControl(
-                    options = listOf("Day", "Week", "Month"),
-                    selectedOption = selectedSegment,
-                    onOptionSelected = { selectedSegment = it },
+            }
+        }
+
+        Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
+            YardSectionLabel("Icon buttons, floating action and switch")
+            YardSurfaceCard {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
+                ) {
+                    YardIconButton(
+                        icon = YardIcon.BACK,
+                        contentDescription = "Back",
+                        onClick = {},
+                    )
+                    YardIconButton(
+                        icon = YardIcon.BELL,
+                        contentDescription = "Notifications",
+                        onClick = {},
+                    )
+                    Spacer(modifier = Modifier.weight(1f))
+                    YardFloatingActionButton(
+                        onClick = {},
+                        contentDescription = "New",
+                    )
+                }
+                YardChip(
+                    text = "Log cutting",
+                    selected = true,
+                    leadingIcon = YardIcon.LOG,
+                    onClick = {},
                 )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(YardSpacing.lg),
+                ) {
+                    YardSwitch(
+                        checked = switchOn,
+                        contentDescription = "Switch on preview",
+                        onCheckedChange = { switchOn = it },
+                    )
+                    YardSwitch(
+                        checked = switchOff,
+                        contentDescription = "Switch off preview",
+                        onCheckedChange = { switchOff = it },
+                    )
+                }
             }
         }
 
@@ -194,12 +294,12 @@ fun DesignSystemPreview(
             YardSectionLabel("Avatars")
             YardSurfaceCard {
                 Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.md)) {
-                    listOf("AB" to "Example", "CD" to "Member", "EF" to "Staff").forEach { (initials, label) ->
+                    listOf("I" to "Imran", "B" to "Bilal").forEach { (initials, label) ->
                         YardAvatar(
                             initials = initials,
                             label = label,
-                            selected = selectedAvatar == initials,
-                            onClick = { selectedAvatar = initials },
+                            selected = selectedAvatar == label,
+                            onClick = { selectedAvatar = label },
                         )
                     }
                 }
