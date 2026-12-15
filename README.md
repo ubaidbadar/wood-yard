@@ -1,56 +1,28 @@
 # Wood Yard
 
-Kotlin and Jetpack Compose Android UI foundation for the Wood Yard app.
+Clean Kotlin / Jetpack Compose foundation for building a new app with the existing Lakri design system.
 
-## Current state
+## Retained foundation
 
-The repository is intentionally reduced to a UI foundation preview.
+- The December 14 design system: all 41 vector icons, launcher artwork, bundled Inter, exact color and typography tokens, spacing, shapes, dimensions and shadows.
+- Existing reusable UI components and bottom navigation; no change to their visual implementation.
+- Shared display formatters for money, weight, date and time, and their regression tests.
+- Android application shell, Gradle configuration, manifest, release tooling and Kotlin Android excellence skill.
 
-- The Home screen is a component showcase for the retained design system.
-- All 41 supplied vector icons are displayed on the Home screen.
-- Shared cards, action tiles, entry option cards, settings rows, empty states and icon buttons remain available.
-- The existing bottom navigation remains visible at the bottom of the Home screen.
-- Feature screens and feature-specific/domain implementation have been removed.
-- The preview is visual only. Navigation and component actions do not create or save business records.
+There are no product screens, feature routes, dialogs, modal sheets, business state, authentication, APIs or persistence. The app opens one temporary, non-product design-system gallery so the shared components can be inspected. Its controls do not execute workflows.
 
-No backend, database, authentication, transaction persistence, invoice delivery or live business workflow is connected.
+## Source layout
 
-## Preserved foundation
+- `MainActivity.kt`: minimal application shell and preview navigation.
+- `ui/theme`: visual tokens, Inter typography and Compose theme.
+- `ui/icons`: typed vector icon registry.
+- `ui/components/YardComponents.kt`: existing reusable components and bottom navigation.
+- `ui/preview/DesignSystemPreview.kt`: temporary neutral component and icon gallery; not a product screen.
+- `domain/formatting/YardFormatters.kt`: shared display formatting only.
+- `app/src/test`: design-system and formatter regression tests.
+- `docs/design-system.md`: design system contract.
+- `.agent/skills/kotlin-android-excellence/SKILL.md`: engineering standards.
 
-- Single-module Android project (`:app`) using Kotlin and Jetpack Compose.
-- Application ID and namespace: `pk.woodyard`.
-- Existing Gradle wrapper, version catalog, Android manifest and platform resources.
-- Centralized Lakri design tokens, light theme, shapes, dimensions and Inter typography.
-- Shared UI components and bottom navigation in `YardComponents.kt`.
-- Typed icon registry and 41 native Android VectorDrawable assets.
-- Bundled Inter 4.1 variable font and SIL Open Font License.
-- Kotlin Android excellence skill and repository instructions under `.agent/skills` and `AGENTS.md`.
-- Design-system tests and the existing GitHub Actions workflow definitions.
+Build locally when required with `./gradlew :app:assembleDebug`. Existing CI/CD workflows are preserved. This cleanup deliberately skips CI/CD and does not publish to Play.
 
-## Project layout
-
-- `MainActivity.kt`: minimal app shell, Home preview and bottom navigation.
-- `ui/theme`: centralized design tokens, typography and Material 3 theme.
-- `ui/icons`: typed vector icon registry and Compose wrapper.
-- `ui/components/YardComponents.kt`: shared cards, badges, icon buttons, action tiles, settings rows, empty states and bottom navigation.
-- `ui/home/HomeScreen.kt`: visual showcase of the retained UI foundation.
-- `app/src/main/res/drawable`: supplied native vector icons and launcher artwork.
-- `.agent/skills/kotlin-android-excellence`: Android engineering guidance.
-
-Reserved feature package folders are kept as empty scaffolding for future implementation.
-
-## Build and verify
-
-Use the existing Gradle tasks when you are ready to build:
-
-```bash
-./gradlew :app:assembleDebug
-./gradlew :app:testDebugUnitTest
-./gradlew :app:lintDebug
-```
-
-CI/CD workflow files were preserved and were not run as part of this UI cleanup.
-
-## Product boundaries
-
-Do not add business screens, backend calls, authentication, database persistence, sample transactions or local-only success states unless explicitly requested. Do not copy Qist credentials, APIs, authentication or device-locker behavior into Wood Yard.
+Add new features only from the new app's requirements. Reuse the existing foundation; do not restore previous screens, speculative modals or legacy product logic.

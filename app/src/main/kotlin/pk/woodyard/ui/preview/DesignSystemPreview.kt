@@ -1,4 +1,4 @@
-package pk.woodyard.ui.home
+package pk.woodyard.ui.preview
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -35,7 +35,7 @@ import pk.woodyard.ui.theme.YardSpacing
 import pk.woodyard.ui.theme.YardTypeScale
 
 @Composable
-fun HomeScreen(
+fun DesignSystemPreview(
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -65,7 +65,7 @@ fun HomeScreen(
                     color = YardColors.Ink,
                 )
                 Text(
-                    text = "UI foundation preview",
+                    text = "Design system preview",
                     style = YardTypeScale.small,
                     color = YardColors.Muted,
                 )
@@ -74,17 +74,17 @@ fun HomeScreen(
 
         Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xxs)) {
             Text(
-                text = "COMPONENT SHOWCASE",
+                text = "DESIGN SYSTEM",
                 style = YardTypeScale.label,
                 color = YardColors.Muted,
             )
             Text(
-                text = "Reusable UI pieces",
+                text = "Components",
                 style = YardTypeScale.title,
                 color = YardColors.Ink,
             )
             Text(
-                text = "Feature screens have been cleared. This page previews the retained components, icons and navigation.",
+                text = "Visual reference only. These examples do not represent app features or data.",
                 style = YardTypeScale.small,
                 color = YardColors.Muted,
             )
@@ -123,12 +123,12 @@ fun HomeScreen(
             )
             Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
                 YardMetricCard(
-                    label = "Sales today",
+                    label = "Example metric",
                     value = "—",
                     modifier = Modifier.weight(1f),
                 )
                 YardMetricCard(
-                    label = "Stock balance",
+                    label = "Example total",
                     value = "—",
                     modifier = Modifier.weight(1f),
                 )
@@ -143,7 +143,7 @@ fun HomeScreen(
             )
             Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
                 YardActionTile(
-                    title = "Wood in",
+                    title = "Primary tile",
                     icon = YardIcon.TRUCK,
                     iconBackground = YardColors.PositiveContainer,
                     iconTint = YardColors.PositiveContent,
@@ -151,7 +151,7 @@ fun HomeScreen(
                     modifier = Modifier.weight(1f),
                 )
                 YardActionTile(
-                    title = "New sale",
+                    title = "Amber tile",
                     icon = YardIcon.TAG,
                     iconBackground = YardColors.AmberContainer,
                     iconTint = YardColors.AmberContent,
@@ -161,7 +161,7 @@ fun HomeScreen(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
                 YardActionTile(
-                    title = "Pay labour",
+                    title = "Positive tile",
                     icon = YardIcon.USERS,
                     iconBackground = YardColors.PositiveContainer,
                     iconTint = YardColors.PositiveContent,
@@ -169,7 +169,7 @@ fun HomeScreen(
                     modifier = Modifier.weight(1f),
                 )
                 YardActionTile(
-                    title = "Expense",
+                    title = "Neutral tile",
                     icon = YardIcon.WALLET,
                     iconBackground = YardColors.NeutralContainer,
                     iconTint = YardColors.NeutralContent,
@@ -187,8 +187,8 @@ fun HomeScreen(
             )
             Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
                 YardEntryOptionCard(
-                    title = "Wood purchase",
-                    description = "Supplier, weight and rate",
+                    title = "Primary card",
+                    description = "Example description",
                     icon = YardIcon.TRUCK,
                     containerColor = YardColors.PositiveContainer,
                     iconTint = YardColors.PositiveContent,
@@ -196,8 +196,8 @@ fun HomeScreen(
                     modifier = Modifier.weight(1f),
                 )
                 YardEntryOptionCard(
-                    title = "Wood calculation",
-                    description = "Munn and kilogram conversion",
+                    title = "Neutral card",
+                    description = "Example description",
                     icon = YardIcon.SCALE,
                     containerColor = YardColors.NeutralContainer,
                     iconTint = YardColors.NeutralContent,
@@ -215,15 +215,15 @@ fun HomeScreen(
             )
             YardSurfaceCard(contentGap = YardSpacing.xs) {
                 YardSettingsRow(
-                    title = "Business profile",
-                    subtitle = "Name, phone and logo",
+                    title = "Example row",
+                    subtitle = "Supporting text",
                     icon = YardIcon.USER,
                     onClick = {},
                 )
                 HorizontalDivider(color = YardColors.CardBorder)
                 YardSettingsRow(
-                    title = "Invoices & receipts",
-                    subtitle = "Print style and paper size",
+                    title = "Another row",
+                    subtitle = "Supporting text",
                     icon = YardIcon.FILE,
                     onClick = {},
                 )
@@ -288,7 +288,7 @@ fun HomeScreen(
         }
 
         Text(
-            text = "Preview only · navigation and component actions do not create or save business records.",
+            text = "Preview only · no feature navigation or data operations.",
             style = YardTypeScale.small,
             color = YardColors.Muted,
             textAlign = TextAlign.Center,

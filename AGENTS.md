@@ -7,27 +7,27 @@ Read the complete `.agent/skills/kotlin-android-excellence/SKILL.md` before Andr
 - Single-module Kotlin / Jetpack Compose Android app in `:app`.
 - Application namespace and package: `pk.woodyard`.
 - The app is intentionally reduced to a UI foundation preview.
-- The Home screen displays the retained shared components and all 41 supplied vector icons.
+- The temporary design-system gallery displays the retained shared components and all 41 supplied vector icons; it is not a product screen.
 - The existing bottom navigation remains visible as part of the preview.
-- Feature screens, feature-specific code and domain/business implementation have been removed.
+- All feature screens, modal sheets, dialogs, product routes and feature-specific business implementation have been removed. The original shared display formatters remain.
 - No business API, database, persistence, authentication, transaction history or saved business profile is connected.
 - All showcased actions are visual only; they must not imply that a business record was created or saved.
 
 ## Project structure
 
-- `MainActivity.kt`: minimal app entry point, Home preview shell and bottom navigation.
+- `MainActivity.kt`: minimal app entry point, design-system preview shell and bottom navigation.
 - `ui/theme`: canonical design tokens, typography and Material 3 theme.
 - `ui/icons`: typed vector icon registry and Compose wrapper.
 - `ui/components/YardComponents.kt`: shared cards, icon badges/buttons, action tiles, settings rows, empty states and bottom navigation.
-- `ui/home/HomeScreen.kt`: UI foundation and component showcase.
+- `ui/preview/DesignSystemPreview.kt`: temporary neutral component and icon gallery, not a product screen.
 - `app/src/main/res/drawable/ic_*.xml`: supplied native VectorDrawable assets.
 - `app/src/main/res/font/inter_variable.ttf`: bundled Inter variable font.
 - `app/src/main/assets/fonts/Inter-OFL.txt`: bundled Inter SIL Open Font License.
 - `docs/design-system.md`: visual system contract.
 - `.agent/skills/kotlin-android-excellence`: Kotlin and Android engineering standards.
-- `app/src/test`: design-system and icon-registry checks.
-- Reserved feature packages remain empty scaffolding: `ui/entry`, `ui/sale`, `ui/calculator`, `ui/woodin`, `ui/stock` and `ui/categories`.
-- Reserved shared packages `ui/forms` and `ui/model` remain empty.
+- `domain/formatting/YardFormatters.kt`: original shared display formatters; no persistence or feature state.
+- `app/src/test`: design-system, icon-registry and formatter checks.
+- Do not restore old feature packages, navigation destinations or modal implementations. Add new feature code only from new requirements.
 
 Preserve the original Gradle setup, CI/CD workflows, Android configuration, icons, design system and skills unless a task explicitly requires changing them. Do not dispatch CI/CD workflows unless requested.
 
@@ -37,7 +37,7 @@ The supplied Lakri design system in `docs/design-system.md` is the single source
 
 - Use the bundled Inter family and `YardTypography`; no additional font families.
 - Use `YardColors`, `YardSpacing`, `YardDimensions`, `YardRadii`, `YardShapes` and `YardShadows`; do not hard-code colors or routine dimensions in screens.
-- Keep tabular figures for numeric values.
+- Keep tabular figures for numeric values. Use `YardFormatters` for shared money, weight, date and time display.
 - The reference defines a light palette only. Do not add dynamic colors or invent a dark theme.
 - Use `WoodYardIcon` and the 41 supplied VectorDrawable resources; do not use emoji, PNG icon replacements or a second icon library.
 - Keep standalone icon accessibility labels; pass null only for decorative icons or icons duplicated by adjacent text.

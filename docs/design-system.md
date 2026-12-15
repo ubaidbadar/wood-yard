@@ -106,7 +106,7 @@ The equivalent Compose shadow colors and elevations are centralized in `YardShad
 
 ## Writing and number formatting
 
-These are the display conventions for future feature screens. A shared formatter implementation is not included in the UI-only foundation.
+These are the display conventions implemented by the original shared display formatters.
 
 - Money: `Rs 75,000`; group thousands with commas.
 - Negative and positive signs: use the true minus sign `−` and plus sign `+`, not a hyphen.
@@ -115,7 +115,7 @@ These are the display conventions for future feature screens. A shared formatter
 - Times: `4:12 pm`.
 - Action labels describe the outcome, e.g. `Save & send invoice`; avoid vague labels such as `Submit` when the action can be named precisely.
 
-When domain features are reintroduced, implement shared formatters once and keep calculations in their real domain owners.
+Use `YardFormatters` for shared money, weight, date and time display. Keep business calculations and persistence in their actual owners.
 
 ## Iconography
 
@@ -132,6 +132,7 @@ When domain features are reintroduced, implement shared formatters once and keep
 - `ui/theme/WoodYardTheme.kt`: fixed light Material 3 color scheme and shape mapping.
 - `ui/icons/WoodYardIcons.kt`: typed vector icon registry and Compose wrapper.
 - `ui/components/YardComponents.kt`: reusable UI components and bottom navigation.
-- `ui/home/HomeScreen.kt`: component and icon showcase for the retained UI foundation.
+- `domain/formatting/YardFormatters.kt`: shared display formatting.
+- `ui/preview/DesignSystemPreview.kt`: temporary component and icon gallery; not a product screen.
 
 Every screen and shared component must consume these centralized tokens. Do not add feature-specific code to the showcase screen.
