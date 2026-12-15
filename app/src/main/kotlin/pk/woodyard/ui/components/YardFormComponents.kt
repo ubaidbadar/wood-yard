@@ -1,5 +1,6 @@
 package pk.woodyard.ui.components
 
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,6 +17,8 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -47,6 +50,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
@@ -71,7 +75,7 @@ fun YardPageHeader(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(YardDimensions.header),
+            .heightIn(min = YardDimensions.header),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
     ) {
@@ -81,6 +85,7 @@ fun YardPageHeader(
             style = YardTypeScale.title,
             color = YardColors.Ink,
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
         actions()
     }
@@ -177,7 +182,7 @@ private fun YardButton(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(YardDimensions.button)
+            .heightIn(min = YardDimensions.button)
             .clip(shape)
             .background(resolvedContainer)
             .then(
@@ -186,11 +191,12 @@ private fun YardButton(
             )
             .clickable(
                 interactionSource = interactionSource,
-                indication = null,
+                indication = LocalIndication.current,
                 enabled = enabled,
                 role = Role.Button,
                 onClick = onClick,
-            ),
+            )
+            .padding(vertical = YardSpacing.xxs),
         contentAlignment = Alignment.Center,
     ) {
         Row(
@@ -346,7 +352,7 @@ private fun YardLabeledField(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(height)
+                .heightIn(min = height)
                 .clip(shape)
                 .background(if (enabled) YardColors.Surface else YardColors.NeutralContainer)
                 .border(borderWidth, borderColor, shape)
@@ -425,16 +431,19 @@ fun YardChip(
 
     Box(
         modifier = modifier
-            .height(YardDimensions.chip)
+            .heightIn(min = YardDimensions.interactiveTarget)
             .clip(CircleShape)
-            .background(container)
-            .border(YardDimensions.hairlineBorder, border, CircleShape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .semantics { this.selected = selected }
-            .padding(horizontal = YardSpacing.sm),
+            .semantics { this.selected = selected },
         contentAlignment = Alignment.Center,
     ) {
         Row(
+            modifier = Modifier
+                .heightIn(min = YardDimensions.chip)
+                .clip(CircleShape)
+                .background(container)
+                .border(YardDimensions.hairlineBorder, border, CircleShape)
+                .padding(horizontal = YardSpacing.sm),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
         ) {
@@ -461,7 +470,7 @@ fun YardSegmentedControl(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(YardDimensions.segmentedControl)
+            .heightIn(min = YardDimensions.segmentedControl)
             .clip(YardShapes.control)
             .background(YardColors.SegmentedTrack)
             .padding(YardSpacing.xxs),
@@ -472,7 +481,7 @@ fun YardSegmentedControl(
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxHeight()
+                    .heightIn(min = YardDimensions.segmentedItemMinHeight)
                     .then(
                         if (selected) {
                             Modifier.dropShadow(
@@ -500,7 +509,7 @@ fun YardSegmentedControl(
                     text = option,
                     style = if (selected) YardTypeScale.segmentedSelected else YardTypeScale.segmented,
                     color = YardColors.Ink,
-                    maxLines = 1,
+                    maxLines = 2,
                 )
             }
         }
@@ -528,10 +537,10 @@ fun YardSwitch(
 
     Box(
         modifier = modifier
-            .width(YardDimensions.switchTrackWidth)
-            .height(YardDimensions.switchTrackHeight)
-            .clip(CircleShape)
-            .background(trackColor)
+            .sizeIn(
+                minWidth = YardDimensions.switchTrackWidth,
+                minHeight = YardDimensions.interactiveTarget,
+            )
             .toggleable(
                 value = checked,
                 enabled = enabled,
@@ -539,14 +548,23 @@ fun YardSwitch(
                 onValueChange = onCheckedChange,
             )
             .semantics { this.contentDescription = listOf(contentDescription) },
+        contentAlignment = Alignment.Center,
     ) {
         Box(
             modifier = Modifier
-                .align(Alignment.CenterStart)
-                .offset(x = thumbOffset)
-                .size(YardDimensions.switchThumb)
-                .background(YardColors.Surface, CircleShape),
-        )
+                .width(YardDimensions.switchTrackWidth)
+                .height(YardDimensions.switchTrackHeight)
+                .clip(CircleShape)
+                .background(trackColor),
+        ) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.CenterStart)
+                    .offset(x = thumbOffset)
+                    .size(YardDimensions.switchThumb)
+                    .background(YardColors.Surface, CircleShape),
+            )
+        }
     }
 }
 
@@ -555,15 +573,11 @@ fun YardWarningNotice(
     text: String,
     modifier: Modifier = Modifier,
 ) {
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(YardShapes.control)
-            .background(YardColors.WarningContainer)
-            .padding(YardSpacing.sm),
-    ) {
-        Text(text = text, style = YardTypeScale.notice, color = YardColors.WarningContent)
-    }
+    YardMessageBanner(
+        text = text,
+        tone = YardMessageTone.WARNING,
+        modifier = modifier,
+    )
 }
 
 enum class YardTagTone {

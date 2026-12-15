@@ -15,8 +15,8 @@ private val YardLightColorScheme = lightColorScheme(
     onSecondary = YardColors.Surface,
     secondaryContainer = YardColors.NeutralContainer,
     onSecondaryContainer = YardColors.NeutralContent,
-    tertiary = YardColors.WarningContent,
-    onTertiary = YardColors.Surface,
+    tertiary = YardColors.Accent,
+    onTertiary = YardColors.Ink,
     tertiaryContainer = YardColors.AmberContainer,
     onTertiaryContainer = YardColors.AmberContent,
     background = YardColors.Background,
@@ -66,8 +66,9 @@ private val YardMaterialShapes = Shapes(
 )
 
 /**
- * Wood Yard uses the supplied light Lakri design system.
- * Dynamic color and an invented dark palette are intentionally not enabled.
+ * Wood Yard uses the supplied light Lakri design system. The proposed dark palette is kept
+ * as tokens only; the product remains light-theme-only until dark mode is explicitly requested.
+ * Dynamic color is intentionally disabled so device wallpaper cannot alter the brand.
  */
 @Composable
 fun WoodYardTheme(content: @Composable () -> Unit) {

@@ -1,11 +1,16 @@
 package pk.woodyard.ui.preview
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -19,7 +24,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import pk.woodyard.ui.components.YardActionTile
+import pk.woodyard.ui.components.YardAdaptiveGrid
 import pk.woodyard.ui.components.YardBottomActionBar
 import pk.woodyard.ui.components.YardAvatar
 import pk.woodyard.ui.components.YardChip
@@ -28,6 +35,13 @@ import pk.woodyard.ui.components.YardEntryOptionCard
 import pk.woodyard.ui.components.YardIconBadge
 import pk.woodyard.ui.components.YardIconButton
 import pk.woodyard.ui.components.YardFloatingActionButton
+import pk.woodyard.ui.components.YardHeroCard
+import pk.woodyard.ui.components.YardListRow
+import pk.woodyard.ui.components.YardMessageBanner
+import pk.woodyard.ui.components.YardMessageTone
+import pk.woodyard.ui.components.YardProgressLegendRow
+import pk.woodyard.ui.components.YardProgressSegment
+import pk.woodyard.ui.components.YardSegmentedProgressBar
 import pk.woodyard.ui.components.YardLargeNumberField
 import pk.woodyard.ui.components.YardMetricCard
 import pk.woodyard.ui.components.YardPageHeader
@@ -50,10 +64,14 @@ import pk.woodyard.ui.theme.YardColors
 import pk.woodyard.ui.theme.YardDimensions
 import pk.woodyard.ui.theme.YardSpacing
 import pk.woodyard.ui.theme.YardTypeScale
+import pk.woodyard.ui.theme.YardResponsiveLayout
+import pk.woodyard.ui.theme.YardResponsiveSpec
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DesignSystemPreview(
     modifier: Modifier = Modifier,
+    layout: YardResponsiveSpec = YardResponsiveLayout.compact,
 ) {
     var supplierValue by rememberSaveable { mutableStateOf("Chaudhry Timber Mart") }
     var rateValue by rememberSaveable { mutableStateOf("1,850") }
@@ -65,14 +83,19 @@ fun DesignSystemPreview(
     var switchOff by rememberSaveable { mutableStateOf(false) }
     var selectedAvatar by rememberSaveable { mutableStateOf("Imran") }
 
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = YardDimensions.pageHorizontalInset)
-            .padding(top = YardDimensions.pageTopSpace, bottom = YardSpacing.lg),
-        verticalArrangement = Arrangement.spacedBy(YardSpacing.lg),
+    Box(
+        modifier = modifier.fillMaxWidth(),
+        contentAlignment = Alignment.TopCenter,
     ) {
+        Column(
+            modifier = Modifier
+                .widthIn(max = layout.contentMaxWidth)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = layout.pageHorizontalInset)
+                .padding(top = layout.pageTopInset, bottom = layout.sectionSpacing),
+            verticalArrangement = Arrangement.spacedBy(layout.sectionSpacing),
+        ) {
         YardPageHeader(title = "Wood Yard") {
             YardIconButton(
                 icon = YardIcon.SEARCH,
@@ -97,7 +120,11 @@ fun DesignSystemPreview(
 
         Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
             YardSectionLabel("Buttons")
-            YardSurfaceCard {
+            YardSurfaceCard(
+                modifier = Modifier
+                    .widthIn(max = layout.formMaxWidth)
+                    .align(Alignment.CenterHorizontally),
+            ) {
                 Text(
                     text = "Primary · press and hold to preview pressed state",
                     style = YardTypeScale.small,
@@ -124,7 +151,11 @@ fun DesignSystemPreview(
 
         Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
             YardSectionLabel("Inputs")
-            YardSurfaceCard {
+            YardSurfaceCard(
+                modifier = Modifier
+                    .widthIn(max = layout.formMaxWidth)
+                    .align(Alignment.CenterHorizontally),
+            ) {
                 YardTextField(
                     label = "Supplier",
                     value = supplierValue,
@@ -177,28 +208,33 @@ fun DesignSystemPreview(
                     ),
                 )
             }
-            YardSurfaceCard {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
-                ) {
+            YardSurfaceCard(
+                modifier = Modifier
+                    .widthIn(max = layout.formMaxWidth)
+                    .align(Alignment.CenterHorizontally),
+            ) {
+                YardAdaptiveGrid(
+                    minItemWidth = YardDimensions.tableColumnWidth,
+                    maxColumns = 3,
+                    horizontalSpacing = YardSpacing.xs,
+                ) { itemWidth ->
                     YardTableCellField(
                         label = "Munn",
                         value = "40",
                         onValueChange = {},
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.width(itemWidth),
                     )
                     YardTableCellField(
                         label = "Kg",
                         value = "30",
                         onValueChange = {},
-                        modifier = Modifier.width(YardDimensions.tableColumnWidth),
+                        modifier = Modifier.width(itemWidth),
                     )
                     YardTableCellField(
                         label = "Rate",
                         value = "1,850",
                         onValueChange = {},
-                        modifier = Modifier.width(YardDimensions.tableColumnWidth),
+                        modifier = Modifier.width(itemWidth),
                     )
                 }
             }
@@ -212,7 +248,7 @@ fun DesignSystemPreview(
                     selectedOption = selectedSegment,
                     onOptionSelected = { selectedSegment = it },
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
                     listOf("Kikar", "Sheesham", "Poplar").forEach { option ->
                         YardChip(
                             text = option,
@@ -276,11 +312,11 @@ fun DesignSystemPreview(
         Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
             YardSectionLabel("Tags and notices")
             YardSurfaceCard {
-                Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
                     YardStatusTag("Positive", YardTagTone.POSITIVE)
                     YardStatusTag("Warning", YardTagTone.AMBER)
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
                     YardStatusTag("Neutral", YardTagTone.NEUTRAL)
                     YardStatusTag("Error", YardTagTone.DESTRUCTIVE)
                 }
@@ -307,31 +343,185 @@ fun DesignSystemPreview(
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
+            YardSectionLabel("Cards, lists and messages")
+            YardAdaptiveGrid(
+                minItemWidth = YardDimensions.contentCardMinWidth,
+                maxColumns = 2,
+                horizontalSpacing = YardSpacing.xl,
+                verticalSpacing = layout.gridSpacing,
+            ) { itemWidth ->
+                Column(
+                    modifier = Modifier.width(itemWidth),
+                    verticalArrangement = Arrangement.spacedBy(layout.gridSpacing),
+                ) {
+                    YardHeroCard(
+                        label = "Profit today",
+                        value = "Rs 122,200",
+                    )
+                    YardSurfaceCard(contentGap = 0.dp) {
+                        YardListRow(
+                            title = "Sale · Kikar planks",
+                            subtitle = "Invoice sent · 4:12 pm",
+                            leadingContent = {
+                                YardIconBadge(
+                                    icon = YardIcon.TRUCK,
+                                    containerColor = YardColors.PositiveContainer,
+                                    contentColor = YardColors.PositiveContent,
+                                )
+                            },
+                        ) {
+                            Text(
+                                text = "+ Rs 75,000",
+                                style = YardTypeScale.bodySemibold,
+                                color = YardColors.Positive,
+                            )
+                        }
+                        HorizontalDivider(color = YardColors.CardBorder)
+                        YardListRow(
+                            title = "Malik Furniture House",
+                            subtitle = "Last sale 13 Dec",
+                            leadingContent = {
+                                YardIconBadge(
+                                    icon = YardIcon.USER,
+                                    containerColor = YardColors.NeutralContainer,
+                                    contentColor = YardColors.NeutralContent,
+                                )
+                            },
+                            trailingContent = {
+                                Column(horizontalAlignment = Alignment.End) {
+                                    Text("Rs 25,000", style = YardTypeScale.bodySemibold, color = YardColors.Ink)
+                                    YardStatusTag("Partly paid", YardTagTone.AMBER)
+                                }
+                            },
+                        )
+                        HorizontalDivider(color = YardColors.CardBorder)
+                        YardListRow(
+                            title = "Staff & access",
+                            subtitle = "Who can see profit",
+                            leadingContent = {
+                                YardIconBadge(
+                                    icon = YardIcon.SHIELD,
+                                    containerColor = YardColors.NeutralContainer,
+                                    contentColor = YardColors.NeutralContent,
+                                )
+                            },
+                        ) {
+                            WoodYardIcon(
+                                icon = YardIcon.CHEVRON,
+                                contentDescription = null,
+                                tint = YardColors.Muted,
+                                size = YardIconSize.CHIP,
+                            )
+                        }
+                        HorizontalDivider(color = YardColors.CardBorder)
+                        YardListRow(
+                            title = "Kikar beam 4×6",
+                            subtitle = "12 munn 10 kg × Rs 2,300",
+                        ) {
+                            Text("28,175", style = YardTypeScale.bodySemibold, color = YardColors.Ink)
+                        }
+                    }
+                }
+                Column(
+                    modifier = Modifier.width(itemWidth),
+                    verticalArrangement = Arrangement.spacedBy(layout.gridSpacing),
+                ) {
+                    YardSurfaceCard {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text("Kikar log · 2 Dec", style = YardTypeScale.bodySemibold, color = YardColors.Ink)
+                            Spacer(modifier = Modifier.weight(1f))
+                            Text("1,630 kg", style = YardTypeScale.small, color = YardColors.Muted)
+                        }
+                        YardSegmentedProgressBar(
+                            segments = listOf(
+                                YardProgressSegment(600f, YardColors.Primary),
+                                YardProgressSegment(700f, YardColors.Accent),
+                                YardProgressSegment(330f, YardColors.Track),
+                            ),
+                        )
+                        YardProgressLegendRow("Recorded cutting", "600 kg", YardColors.Primary)
+                        YardProgressLegendRow("Estimated from sales", "700 kg", YardColors.Accent)
+                    }
+                    YardMessageBanner(
+                        text = "Note: Firewood not cut yet, taken from oldest log.",
+                        tone = YardMessageTone.WARNING,
+                        leadingIcon = YardIcon.ALERT,
+                    )
+                    YardMessageBanner(
+                        text = "3 customers overdue · Rs 96,000",
+                        tone = YardMessageTone.WARNING,
+                        leadingIcon = YardIcon.ALERT,
+                        trailingIcon = YardIcon.CHEVRON,
+                        onClick = {},
+                    )
+                    YardMessageBanner(
+                        text = "Invoice sent on WhatsApp",
+                        tone = YardMessageTone.SUCCESS,
+                        leadingIcon = YardIcon.CHECK,
+                    )
+                    YardSurfaceCard(
+                        contentPadding = PaddingValues(YardDimensions.emptyStatePadding),
+                        contentGap = YardSpacing.sm,
+                    ) {
+                        YardEmptyState(
+                            title = "No sales yet",
+                            description = "Your first invoice will show here.",
+                            icon = YardIcon.FILE,
+                        )
+                        YardPrimaryButton(
+                            text = "New sale",
+                            onClick = {},
+                            modifier = Modifier.widthIn(max = YardDimensions.emptyStateActionMaxWidth),
+                        )
+                    }
+                }
+            }
+        }
+
+        Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
             YardSectionLabel("Cards and metrics")
-            Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
+            YardAdaptiveGrid(
+                minItemWidth = YardDimensions.metricCardMinWidth,
+                maxColumns = 3,
+                horizontalSpacing = layout.gridSpacing,
+                verticalSpacing = layout.gridSpacing,
+            ) { itemWidth ->
                 YardMetricCard(
-                    label = "Metric label",
-                    value = "—",
-                    modifier = Modifier.weight(1f),
+                    label = "To receive",
+                    value = "Rs 312,000",
+                    modifier = Modifier.width(itemWidth),
                 )
                 YardMetricCard(
-                    label = "Another metric",
-                    value = "—",
-                    modifier = Modifier.weight(1f),
+                    label = "Labor due",
+                    value = "Rs 48,500",
+                    modifier = Modifier.width(itemWidth),
+                )
+                YardMetricCard(
+                    label = "Total stock",
+                    value = "1,630 kg",
+                    modifier = Modifier.width(itemWidth),
                 )
             }
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
             YardSectionLabel("Action tiles")
-            Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
+            YardAdaptiveGrid(
+                minItemWidth = YardDimensions.actionTileMinWidth,
+                maxColumns = 4,
+                horizontalSpacing = layout.gridSpacing,
+                verticalSpacing = layout.gridSpacing,
+            ) { itemWidth ->
                 YardActionTile(
                     title = "Primary tile",
                     icon = YardIcon.TRUCK,
                     iconBackground = YardColors.PositiveContainer,
                     iconTint = YardColors.PositiveContent,
                     onClick = {},
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.width(itemWidth),
                 )
                 YardActionTile(
                     title = "Secondary tile",
@@ -339,17 +529,15 @@ fun DesignSystemPreview(
                     iconBackground = YardColors.AmberContainer,
                     iconTint = YardColors.AmberContent,
                     onClick = {},
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.width(itemWidth),
                 )
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
                 YardActionTile(
                     title = "People tile",
                     icon = YardIcon.USERS,
                     iconBackground = YardColors.PositiveContainer,
                     iconTint = YardColors.PositiveContent,
                     onClick = {},
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.width(itemWidth),
                 )
                 YardActionTile(
                     title = "Neutral tile",
@@ -357,14 +545,19 @@ fun DesignSystemPreview(
                     iconBackground = YardColors.NeutralContainer,
                     iconTint = YardColors.NeutralContent,
                     onClick = {},
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.width(itemWidth),
                 )
             }
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
             YardSectionLabel("Entry option cards")
-            Row(horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
+            YardAdaptiveGrid(
+                minItemWidth = YardDimensions.entryOptionMinWidth,
+                maxColumns = 3,
+                horizontalSpacing = layout.gridSpacing,
+                verticalSpacing = layout.gridSpacing,
+            ) { itemWidth ->
                 YardEntryOptionCard(
                     title = "Option title",
                     description = "Supporting description",
@@ -372,7 +565,7 @@ fun DesignSystemPreview(
                     containerColor = YardColors.PositiveContainer,
                     iconTint = YardColors.PositiveContent,
                     onClick = {},
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.width(itemWidth),
                 )
                 YardEntryOptionCard(
                     title = "Another option",
@@ -381,7 +574,16 @@ fun DesignSystemPreview(
                     containerColor = YardColors.NeutralContainer,
                     iconTint = YardColors.NeutralContent,
                     onClick = {},
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.width(itemWidth),
+                )
+                YardEntryOptionCard(
+                    title = "Third option",
+                    description = "Supporting description",
+                    icon = YardIcon.FILE,
+                    containerColor = YardColors.AmberContainer,
+                    iconTint = YardColors.AmberContent,
+                    onClick = {},
+                    modifier = Modifier.width(itemWidth),
                 )
             }
         }
@@ -415,35 +617,32 @@ fun DesignSystemPreview(
         Column(verticalArrangement = Arrangement.spacedBy(YardSpacing.xs)) {
             YardSectionLabel("Icon library · ${YardIcon.entries.size} icons")
             YardSurfaceCard(contentGap = YardSpacing.xs) {
-                YardIcon.entries.toList().chunked(4).forEach { iconRow ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
-                    ) {
-                        iconRow.forEach { icon ->
-                            Column(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .padding(vertical = YardSpacing.xs),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(YardSpacing.xxs),
-                            ) {
-                                YardIconBadge(
-                                    icon = icon,
-                                    containerColor = YardColors.NeutralContainer,
-                                    contentColor = YardColors.Ink,
-                                )
-                                Text(
-                                    text = icon.accessibilityLabel,
-                                    style = YardTypeScale.labelRegular,
-                                    color = YardColors.Muted,
-                                    textAlign = TextAlign.Center,
-                                    maxLines = 2,
-                                )
-                            }
-                        }
-                        repeat(4 - iconRow.size) {
-                            Spacer(modifier = Modifier.weight(1f))
+                YardAdaptiveGrid(
+                    minItemWidth = YardDimensions.iconGalleryMinCellWidth,
+                    maxColumns = 6,
+                    horizontalSpacing = layout.gridSpacing,
+                    verticalSpacing = layout.gridSpacing,
+                ) { itemWidth ->
+                    YardIcon.entries.forEach { icon ->
+                        Column(
+                            modifier = Modifier
+                                .width(itemWidth)
+                                .padding(vertical = YardSpacing.xs),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(YardSpacing.xxs),
+                        ) {
+                            YardIconBadge(
+                                icon = icon,
+                                containerColor = YardColors.NeutralContainer,
+                                contentColor = YardColors.Ink,
+                            )
+                            Text(
+                                text = icon.accessibilityLabel,
+                                style = YardTypeScale.labelRegular,
+                                color = YardColors.Muted,
+                                textAlign = TextAlign.Center,
+                                maxLines = 2,
+                            )
                         }
                     }
                 }
@@ -457,5 +656,6 @@ fun DesignSystemPreview(
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(top = YardSpacing.xs),
         )
+        }
     }
 }

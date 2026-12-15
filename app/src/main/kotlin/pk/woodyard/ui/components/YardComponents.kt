@@ -5,6 +5,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -13,27 +16,34 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.style.TextAlign
@@ -49,6 +59,7 @@ import pk.woodyard.ui.theme.YardDimensions
 import pk.woodyard.ui.theme.YardShadows
 import pk.woodyard.ui.theme.YardShapes
 import pk.woodyard.ui.theme.YardSpacing
+import pk.woodyard.ui.theme.YardResponsiveGrid
 import pk.woodyard.ui.theme.YardTypeScale
 
 enum class YardTab {
@@ -78,6 +89,33 @@ fun YardSurfaceCard(
             verticalArrangement = Arrangement.spacedBy(contentGap),
             content = content,
         )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun YardAdaptiveGrid(
+    minItemWidth: Dp,
+    maxColumns: Int,
+    modifier: Modifier = Modifier,
+    horizontalSpacing: Dp = YardSpacing.md,
+    verticalSpacing: Dp = horizontalSpacing,
+    content: @Composable (itemWidth: Dp) -> Unit,
+) {
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val columns = YardResponsiveGrid.columnsFor(maxWidth, minItemWidth, horizontalSpacing, maxColumns)
+        val itemWidth = with(LocalDensity.current) {
+            ((maxWidth.roundToPx() - horizontalSpacing.roundToPx() * (columns - 1))
+                / columns).coerceAtLeast(0).toDp()
+        }
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            maxItemsInEachRow = columns,
+            horizontalArrangement = Arrangement.spacedBy(horizontalSpacing),
+            verticalArrangement = Arrangement.spacedBy(verticalSpacing),
+        ) {
+            content(itemWidth)
+        }
     }
 }
 
@@ -275,7 +313,7 @@ fun YardMetricCard(
 ) {
     YardSurfaceCard(
         modifier = modifier,
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(YardSpacing.sm),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(YardSpacing.md),
         contentGap = YardSpacing.xxs,
     ) {
         Text(text = label, style = YardTypeScale.small, color = YardColors.Muted)
@@ -283,7 +321,7 @@ fun YardMetricCard(
             text = value,
             style = YardTypeScale.headingBold,
             color = YardColors.Ink,
-            maxLines = 1,
+            maxLines = 2,
         )
     }
 }
@@ -335,9 +373,7 @@ fun YardEmptyState(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(vertical = YardSpacing.sm),
+        modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(YardSpacing.xs),
     ) {
@@ -345,7 +381,7 @@ fun YardEmptyState(
             icon = icon,
             containerColor = YardColors.NeutralContainer,
             contentColor = YardColors.Muted,
-            size = YardDimensions.entryIcon,
+            size = YardDimensions.emptyStateIcon,
         )
         Text(text = title, style = YardTypeScale.bodyMedium, color = YardColors.Ink)
         Text(
@@ -376,8 +412,8 @@ fun YardBottomNavigation(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(YardDimensions.bottomTabContentHeight),
-            horizontalArrangement = Arrangement.SpaceAround,
+                .heightIn(min = YardDimensions.bottomTabContentHeight),
+            horizontalArrangement = Arrangement.spacedBy(0.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             BottomTabItem(
@@ -393,7 +429,7 @@ fun YardBottomNavigation(
                 onClick = onStockSelected,
             )
             Box(
-                modifier = Modifier.size(YardDimensions.bottomNavActionSlot),
+                modifier = Modifier.weight(1f).heightIn(min = YardDimensions.bottomNavActionSlot),
                 contentAlignment = Alignment.Center,
             ) {
                 YardFloatingActionButton(
@@ -426,11 +462,36 @@ private fun RowScope.BottomTabItem(
     selected: Boolean,
     onClick: () -> Unit,
 ) {
-    Column(
+    Box(
         modifier = Modifier
-            .width(YardDimensions.bottomNavItemWidth)
-            .height(YardDimensions.bottomNavItemHeight)
-            .clickable(onClick = onClick)
+            .weight(1f)
+            .heightIn(min = YardDimensions.bottomNavItemHeight),
+        contentAlignment = Alignment.Center,
+    ) {
+        YardNavigationItem(
+            label = label,
+            icon = icon,
+            selected = selected,
+            onClick = onClick,
+            modifier = Modifier
+                .widthIn(max = YardDimensions.bottomNavItemWidth)
+                .fillMaxWidth()
+                .heightIn(min = YardDimensions.bottomNavItemHeight),
+        )
+    }
+}
+
+@Composable
+private fun YardNavigationItem(
+    label: String,
+    icon: YardIcon,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier
+            .clickable(role = Role.Button, onClick = onClick)
             .semantics { this.selected = selected },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(
@@ -440,7 +501,7 @@ private fun RowScope.BottomTabItem(
     ) {
         WoodYardIcon(
             icon = icon,
-            contentDescription = label,
+            contentDescription = null,
             tint = if (selected) YardColors.Primary else YardColors.Muted,
             size = YardIconSize.STANDARD,
         )
@@ -452,8 +513,85 @@ private fun RowScope.BottomTabItem(
     }
 }
 
-private fun Modifier.yardCardShadow(): Modifier = dropShadow(
-    shape = YardShapes.card,
+@Composable
+fun YardNavigationRail(
+    selectedTab: YardTab,
+    onHomeSelected: () -> Unit,
+    onStockSelected: () -> Unit,
+    onLedgerSelected: () -> Unit,
+    onMoreSelected: () -> Unit,
+    onAddSelected: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier
+            .width(YardDimensions.navigationRailWidth)
+            .fillMaxHeight()
+            .background(YardColors.Surface),
+    ) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight()
+                .verticalScroll(rememberScrollState())
+                .padding(vertical = YardSpacing.md),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(YardSpacing.sm),
+        ) {
+            YardFloatingActionButton(
+                onClick = onAddSelected,
+                contentDescription = "Add",
+            )
+            Spacer(modifier = Modifier.height(YardSpacing.xs))
+            YardNavigationItem(
+                label = "Home",
+                icon = YardIcon.HOME,
+                selected = selectedTab == YardTab.HOME,
+                onClick = onHomeSelected,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = YardDimensions.navigationRailItemMinHeight)
+                    .padding(horizontal = YardSpacing.xs),
+            )
+            YardNavigationItem(
+                label = "Stock",
+                icon = YardIcon.LAYERS,
+                selected = selectedTab == YardTab.STOCK,
+                onClick = onStockSelected,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = YardDimensions.navigationRailItemMinHeight)
+                    .padding(horizontal = YardSpacing.xs),
+            )
+            YardNavigationItem(
+                label = "Ledger",
+                icon = YardIcon.BOOK,
+                selected = selectedTab == YardTab.LEDGER,
+                onClick = onLedgerSelected,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = YardDimensions.navigationRailItemMinHeight)
+                    .padding(horizontal = YardSpacing.xs),
+            )
+            YardNavigationItem(
+                label = "More",
+                icon = YardIcon.GRID,
+                selected = selectedTab == YardTab.MORE,
+                onClick = onMoreSelected,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = YardDimensions.navigationRailItemMinHeight)
+                    .padding(horizontal = YardSpacing.xs),
+            )
+        }
+        VerticalDivider(color = YardColors.CardBorder, thickness = YardDimensions.hairlineBorder)
+    }
+}
+
+internal fun Modifier.yardCardShadow(
+    shape: androidx.compose.ui.graphics.Shape = YardShapes.card,
+): Modifier = dropShadow(
+    shape = shape,
     shadow = Shadow(
         radius = YardShadows.cardBlurRadius,
         color = YardShadows.cardColor,
