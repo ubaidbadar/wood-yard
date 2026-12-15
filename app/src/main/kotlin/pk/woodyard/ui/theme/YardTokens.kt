@@ -5,10 +5,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-/**
- * The single source of truth for the Lakri / Wood Yard visual system.
- * Values mirror the supplied design-system specification exactly.
- */
+/** The single source of truth for the supplied Lakri / Wood Yard visual system. */
 object YardColors {
     val Background = Color(0xFFF4F1EA)
     val Surface = Color(0xFFFFFFFF)
@@ -23,15 +20,12 @@ object YardColors {
 
     val PositiveContainer = Color(0xFFE1EDE5)
     val PositiveContent = Color(0xFF14442E)
-
     val WarningContainer = Color(0xFFFFF1D6)
     val WarningContent = Color(0xFF7A4300)
     val AmberContainer = Color(0xFFFBE8C8)
     val AmberContent = Color(0xFF7A4300)
-
     val NeutralContainer = Color(0xFFECE8DE)
     val NeutralContent = Color(0xFF14201A)
-
     val DestructiveContainer = Color(0xFFFADCD5)
     val DestructiveContent = Color(0xFF8A1F14)
 }
@@ -59,15 +53,28 @@ object YardDimensions {
     val actionTileMinHeight = 104.dp
     val entryOptionMinHeight = 136.dp
     val settingsRowMinHeight = 64.dp
-    val bottomTabContentHeight = 60.dp
-    val bottomNavActionSlot = 64.dp
     val entryIcon = 48.dp
-    val contentMaxWidth = 520.dp
     val segmentedControl = 52.dp
     val avatar = 56.dp
-    val bottomTabBar = 84.dp
     val pageHorizontalInset = 16.dp
     val pageTopSpace = 52.dp
+    val contentMaxWidth = 520.dp
+    val tableColumnWidth = 72.dp
+    val hairlineBorder = 1.dp
+    val avatarSelectionBorder = 2.dp
+    val bottomNavFabBorder = 4.dp
+    val statusTagVerticalPadding = 2.dp
+    val bottomActionSafeArea = 24.dp
+
+    // The reference bottom bar is 84px high: 1px divider + 59px content + 24px safe area.
+    val bottomTabBar = 84.dp
+    val bottomTabContentHeight = 59.dp
+    val bottomNavItemWidth = 64.dp
+    val bottomNavItemHeight = 56.dp
+    val bottomNavItemGap = 2.dp
+    val bottomNavActionSlot = 56.dp
+    val bottomNavFab = 56.dp
+    val bottomNavFabLift = 14.dp
 }
 
 object YardRadii {
@@ -80,23 +87,29 @@ object YardRadii {
 
 object YardShapes {
     val tag: CornerBasedShape = RoundedCornerShape(YardRadii.tag)
+    val pill: CornerBasedShape = tag
     val segment: CornerBasedShape = RoundedCornerShape(YardRadii.segment)
     val control: CornerBasedShape = RoundedCornerShape(YardRadii.control)
     val card: CornerBasedShape = RoundedCornerShape(YardRadii.card)
     val hero: CornerBasedShape = RoundedCornerShape(YardRadii.hero)
-    val pill: CornerBasedShape = RoundedCornerShape(50)
 }
 
 object YardShadows {
-    // CSS: 0 8px 24px rgba(20, 32, 26, 0.05)
+    // CSS reference: 0 8px 24px rgba(20, 32, 26, 0.05).
     val cardColor = Color(0x0D14201A)
-    val cardElevation = 8.dp
+    val cardOffsetX = 0.dp
+    val cardOffsetY = 8.dp
+    val cardBlurRadius = 24.dp
 
-    // CSS: 0 8px 20px rgba(20, 68, 46, 0.35)
+    // CSS reference: 0 8px 20px rgba(20, 68, 46, 0.35).
     val raisedActionColor = Color(0x5914442E)
-    val raisedActionElevation = 8.dp
+    val raisedActionOffsetX = 0.dp
+    val raisedActionOffsetY = 8.dp
+    val raisedActionBlurRadius = 20.dp
 
-    // CSS: 0 1px 3px rgba(20, 32, 26, 0.15)
+    // CSS reference: 0 1px 3px rgba(20, 32, 26, 0.15).
     val segmentedKnobColor = Color(0x2614201A)
-    val segmentedKnobElevation = 1.dp
+    val segmentedKnobOffsetX = 0.dp
+    val segmentedKnobOffsetY = 1.dp
+    val segmentedKnobBlurRadius = 3.dp
 }

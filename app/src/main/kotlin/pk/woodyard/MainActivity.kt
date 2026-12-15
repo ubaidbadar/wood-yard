@@ -58,11 +58,12 @@ private fun WoodYardApp() {
                 .fillMaxWidth(),
         )
 
-        // Keep the existing navigation visible as part of the UI preview.
-        // Selection only demonstrates the navigation appearance; no destinations exist.
+        // Navigation is showcased as a reusable component; destinations are intentionally absent.
         YardBottomNavigation(
             selectedTab = selectedTab,
             onHomeSelected = { selectedTab = YardTab.HOME },
+            onStockSelected = { selectedTab = YardTab.STOCK },
+            onLedgerSelected = { selectedTab = YardTab.LEDGER },
             onMoreSelected = { selectedTab = YardTab.MORE },
             onAddSelected = {},
         )

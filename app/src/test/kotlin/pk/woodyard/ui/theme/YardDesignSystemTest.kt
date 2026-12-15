@@ -20,9 +20,13 @@ class YardDesignSystemTest {
         assertEquals(Color(0xFFE3DED2), YardColors.FieldBorder)
         assertEquals(Color(0xFFE8E4D9), YardColors.SegmentedTrack)
         assertEquals(Color(0xFFE1EDE5), YardColors.PositiveContainer)
+        assertEquals(Color(0xFF14442E), YardColors.PositiveContent)
         assertEquals(Color(0xFFFFF1D6), YardColors.WarningContainer)
         assertEquals(Color(0xFF7A4300), YardColors.WarningContent)
         assertEquals(Color(0xFFFBE8C8), YardColors.AmberContainer)
+        assertEquals(Color(0xFF7A4300), YardColors.AmberContent)
+        assertEquals(Color(0xFFECE8DE), YardColors.NeutralContainer)
+        assertEquals(Color(0xFF14201A), YardColors.NeutralContent)
         assertEquals(Color(0xFFFADCD5), YardColors.DestructiveContainer)
         assertEquals(Color(0xFF8A1F14), YardColors.DestructiveContent)
     }
@@ -36,6 +40,10 @@ class YardDesignSystemTest {
         assertEquals(24f, YardSpacing.lg.value, 0f)
 
         assertEquals(44f, YardDimensions.minimumTouchTarget.value, 0f)
+        assertEquals(48f, YardDimensions.interactiveTarget.value, 0f)
+        assertEquals(44f, YardDimensions.chip.value, 0f)
+        assertEquals(44f, YardDimensions.iconButton.value, 0f)
+        assertEquals(44f, YardDimensions.header.value, 0f)
         assertEquals(40f, YardDimensions.listIconCircle.value, 0f)
         assertEquals(56f, YardDimensions.field.value, 0f)
         assertEquals(80f, YardDimensions.largeNumberField.value, 0f)
@@ -44,19 +52,70 @@ class YardDesignSystemTest {
         assertEquals(56f, YardDimensions.button.value, 0f)
         assertEquals(52f, YardDimensions.segmentedControl.value, 0f)
         assertEquals(56f, YardDimensions.avatar.value, 0f)
+        assertEquals(48f, YardDimensions.entryIcon.value, 0f)
+        assertEquals(104f, YardDimensions.actionTileMinHeight.value, 0f)
+        assertEquals(136f, YardDimensions.entryOptionMinHeight.value, 0f)
+        assertEquals(64f, YardDimensions.settingsRowMinHeight.value, 0f)
+        assertEquals(520f, YardDimensions.contentMaxWidth.value, 0f)
         assertEquals(84f, YardDimensions.bottomTabBar.value, 0f)
+        assertEquals(
+            YardDimensions.bottomTabBar.value,
+            YardDimensions.hairlineBorder.value + YardDimensions.bottomTabContentHeight.value +
+                YardDimensions.bottomActionSafeArea.value,
+            0f,
+        )
+        assertEquals(59f, YardDimensions.bottomTabContentHeight.value, 0f)
+        assertEquals(64f, YardDimensions.bottomNavItemWidth.value, 0f)
+        assertEquals(56f, YardDimensions.bottomNavItemHeight.value, 0f)
+        assertEquals(2f, YardDimensions.bottomNavItemGap.value, 0f)
+        assertEquals(56f, YardDimensions.bottomNavActionSlot.value, 0f)
+        assertEquals(56f, YardDimensions.bottomNavFab.value, 0f)
+        assertEquals(14f, YardDimensions.bottomNavFabLift.value, 0f)
         assertEquals(16f, YardDimensions.pageHorizontalInset.value, 0f)
         assertEquals(52f, YardDimensions.pageTopSpace.value, 0f)
+        assertEquals(72f, YardDimensions.tableColumnWidth.value, 0f)
+        assertEquals(1f, YardDimensions.hairlineBorder.value, 0f)
+        assertEquals(2f, YardDimensions.avatarSelectionBorder.value, 0f)
+        assertEquals(4f, YardDimensions.bottomNavFabBorder.value, 0f)
+        assertEquals(2f, YardDimensions.statusTagVerticalPadding.value, 0f)
+        assertEquals(24f, YardDimensions.bottomActionSafeArea.value, 0f)
+    }
+
+    @Test
+    fun radiiMatchReference() {
+        assertEquals(8f, YardRadii.tag.value, 0f)
+        assertEquals(12f, YardRadii.segment.value, 0f)
+        assertEquals(16f, YardRadii.control.value, 0f)
+        assertEquals(20f, YardRadii.card.value, 0f)
+        assertEquals(24f, YardRadii.hero.value, 0f)
+    }
+
+    @Test
+    fun shadowTokensMatchReferenceGeometryAndAlpha() {
+        assertEquals(Color(0x0D14201A), YardShadows.cardColor)
+        assertEquals(0f, YardShadows.cardOffsetX.value, 0f)
+        assertEquals(8f, YardShadows.cardOffsetY.value, 0f)
+        assertEquals(24f, YardShadows.cardBlurRadius.value, 0f)
+        assertEquals(Color(0x5914442E), YardShadows.raisedActionColor)
+        assertEquals(0f, YardShadows.raisedActionOffsetX.value, 0f)
+        assertEquals(8f, YardShadows.raisedActionOffsetY.value, 0f)
+        assertEquals(20f, YardShadows.raisedActionBlurRadius.value, 0f)
+        assertEquals(Color(0x2614201A), YardShadows.segmentedKnobColor)
+        assertEquals(0f, YardShadows.segmentedKnobOffsetX.value, 0f)
+        assertEquals(1f, YardShadows.segmentedKnobOffsetY.value, 0f)
+        assertEquals(3f, YardShadows.segmentedKnobBlurRadius.value, 0f)
     }
 
     @Test
     fun typographyMatchesReferenceScale() {
         assertEquals(36f, YardTypeScale.display.fontSize.value, 0f)
         assertEquals(44f, YardTypeScale.display.lineHeight.value, 0f)
+        assertEquals(0f, YardTypeScale.display.letterSpacing.value, 0f)
         assertEquals(FontWeight.Bold, YardTypeScale.display.fontWeight)
 
         assertEquals(28f, YardTypeScale.title.fontSize.value, 0f)
         assertEquals(36f, YardTypeScale.title.lineHeight.value, 0f)
+        assertEquals(-0.56f, YardTypeScale.title.letterSpacing.value, 0f)
         assertEquals(FontWeight.Bold, YardTypeScale.title.fontWeight)
 
         assertEquals(20f, YardTypeScale.heading.fontSize.value, 0f)
@@ -68,7 +127,23 @@ class YardDesignSystemTest {
         assertEquals(14f, YardTypeScale.small.fontSize.value, 0f)
         assertEquals(20f, YardTypeScale.small.lineHeight.value, 0f)
         assertEquals(12f, YardTypeScale.label.fontSize.value, 0f)
+        assertEquals(16.8f, YardTypeScale.statusTag.lineHeight.value, 0f)
         assertEquals(16f, YardTypeScale.label.lineHeight.value, 0f)
+        assertEquals(16.8f, YardTypeScale.sectionLabel.lineHeight.value, 0f)
+        assertEquals(16.8f, YardTypeScale.navigation.lineHeight.value, 0f)
+        assertEquals(16.8f, YardTypeScale.fieldLabel.lineHeight.value, 0f)
+        assertEquals(20.8f, YardTypeScale.fieldValue.lineHeight.value, 0f)
+        assertEquals(33.6f, YardTypeScale.largeNumberFieldValue.lineHeight.value, 0f)
+        assertEquals(19.6f, YardTypeScale.chip.lineHeight.value, 0f)
+        assertEquals(19.6f, YardTypeScale.segmented.lineHeight.value, 0f)
+        assertEquals(19.6f, YardTypeScale.avatarLabel.lineHeight.value, 0f)
+        assertEquals(19.6f, YardTypeScale.notice.lineHeight.value, 0f)
+        assertEquals(0.72f, YardTypeScale.sectionLabel.letterSpacing.value, 0f)
+        assertEquals(FontWeight.Medium, YardTypeScale.navigation.fontWeight)
+        assertEquals(FontWeight.Bold, YardTypeScale.navigationSelected.fontWeight)
+        assertEquals(FontWeight.Normal, YardTypeScale.fieldLabel.fontWeight)
+        assertEquals(FontWeight.SemiBold, YardTypeScale.fieldValue.fontWeight)
+        assertEquals(FontWeight.Bold, YardTypeScale.largeNumberFieldValue.fontWeight)
         assertEquals("tnum", YardTypeScale.body.fontFeatureSettings)
         assertEquals(YardFontFamily, YardTypography.bodyLarge.fontFamily)
     }

@@ -1,28 +1,34 @@
 # Lakri / Wood Yard design system
 
-This document is the implementation contract for the supplied design-system HTML. Do not approximate these values with default Material 3 tokens or add a second visual language.
+This document is the implementation contract for the supplied `DS_Type.dc.html`. Its CSS and inline styles are the source of truth. Reproduce the values in native components rather than copying the HTML into the Android app.
 
 ## Typography
 
-**Inter only.** The app bundles the official Inter 4.1 variable TTF so text renders offline and does not depend on a network font request. The font is licensed under SIL Open Font License 1.1; its license is included in `app/src/main/assets/fonts/Inter-OFL.txt`.
+**Inter only**, with the CSS fallback to system sans-serif on Android versions that cannot load the bundled variable font.
 
-| Role | Size / line height | Weight |
-|---|---:|---:|
-| Display | 36 / 44 sp | 700 |
-| Title | 28 / 36 sp | 700 |
-| Heading | 20 / 28 sp | 600 or 700 |
-| Body | 16 / 22 sp | 400, 500 or 600 |
-| Small | 14 / 20 sp | 400 or 500 |
-| Label | 12 / 16 sp | 600 |
-| Button label | 16 / 22 sp | 600 |
+| Role | Size / line height | Weight | Tracking |
+|---|---:|---:|---:|
+| Display | 36 / 44 sp | 700 | 0 |
+| Page title | 28 / 36 sp | 700 | -0.02em (-0.56sp) |
+| Heading | 20 / 28 sp | 600 or 700 | 0 |
+| Body | 16 / 22 sp | 400, 500 or 600 | 0 |
+| Small | 14 / 20 sp | 400 or 500 | 0 |
+| Label | 12 / 16 sp | 600 | 0 |
+| Section label | 12 / 16.8 sp | 600 | 0.06em (0.72sp) |
+| Button | 16 / 22 sp | 600 | 0 |
+| Navigation | 12 / 16.8 sp | 500; selected 700 | 0 |
+| Field label | 12 / 16.8 sp | 400 | 0 |
+| Field value | 16 / 20.8 sp | 600 | 0 |
+| Large number field | 28 / 33.6 sp | 700 | 0 |
+| Chip / segmented | 14 / 19.6 sp | 500; selected segment 700 | 0 |
 
-- Use tabular figures (`tnum`) for numeric alignment.
-- Display and title use the reference's -0.02em tracking.
-- Variable Inter weights 400, 500, 600 and 700 are explicitly registered.
-- Android 8.0+ uses bundled Inter. API 24–25 use the platform sans-serif fallback because Android variable-font support starts at API 26; minSdk is intentionally not raised just to change font behavior on those older devices.
-- Do not add another font family or use system Roboto for Compose text.
+- Use tabular figures for numeric values.
+- The title tracking comes from `letter-spacing: -0.02em`; the 36px display sample has no tracking.
+- The HTML font files are Inter 4.001 with the `wght` axis. The bundled Android TTF is also Inter 4.001 and has an additional `opsz` axis; the app pins `opsz` to axis value 14 so it does not automatically optically resize large text.
+- The source font build and bundled TTF build have different upstream git revision identifiers. They share the same Inter release version; exact binary identity is not claimed.
+- Android 8.0+ uses the bundled font. API 24–25 use the system sans-serif fallback, matching the CSS fallback behavior.
 
-## Color palette
+## Colors
 
 | Token | Hex | Usage |
 |---|---|---|
@@ -30,62 +36,66 @@ This document is the implementation contract for the supplied design-system HTML
 | Surface | `#FFFFFF` | Cards, fields and sheets |
 | Ink | `#14201A` | Main text |
 | Muted | `#5E6B63` | Supporting text |
-| Primary | `#14442E` | Primary actions and active states |
+| Primary | `#14442E` | Primary actions and selected states |
 | Card border | `#ECE8DE` | Card outlines and separators |
 | Control border | `#D5D0C3` | Secondary controls and chips |
-| Field border | `#E3DED2` | Fields and icon buttons |
+| Field border | `#E3DED2` | Inputs and icon buttons |
 | Segmented track | `#E8E4D9` | Segmented-control background |
-| Positive surface | `#E1EDE5` | Positive/selected state |
+| Positive surface | `#E1EDE5` | Positive / selected state |
 | Warning surface | `#FFF1D6` | Warning notice |
 | Warning text | `#7A4300` | Warning content |
-| Amber surface | `#FBE8C8` | Amber category tag |
-| Neutral surface | `#ECE8DE` | Neutral category tag |
+| Amber surface | `#FBE8C8` | Amber tag |
+| Neutral surface | `#ECE8DE` | Neutral tag |
 | Destructive surface | `#FADCD5` | Destructive state |
 | Destructive text | `#8A1F14` | Destructive content |
 
-No dark palette or dynamic-color behavior is defined by the reference. Keep the app on this light palette unless a new design specification is supplied.
+No dark palette or dynamic-color behavior is defined.
 
-## Spacing scale
+## Spacing
 
-Only these shared spacing steps are allowed for routine gaps, padding and margins:
+Routine spacing values: **4, 8, 12, 16 and 24 dp**.
 
-`4, 8, 12, 16, 24 dp`
+| Token | Value |
+|---|---:|
+| XXS | 4 |
+| XS | 8 |
+| SM | 12 |
+| MD | 16 |
+| LG | 24 |
 
-- Page left/right inset: 16 dp.
-- Page top space: 52 dp.
-- Common card content gap: 12 dp.
-- Common horizontal groups: 8 dp.
-- Avoid arbitrary per-screen spacing values; extend the shared token set only when a real design requirement is approved.
+Additional source-specific layout gaps are 2dp between navigation icon and label, and 40dp between the two columns in the desktop design-system artboard. Use those only in the matching components/layouts.
 
-## Corner radius
+## Corner radii
 
 | Role | Radius |
 |---|---:|
-| Tag | 8 dp |
-| Segment | 12 dp |
-| Control | 16 dp |
+| Tag / status pill | 8 dp |
+| Segmented selected item | 12 dp |
+| Control / input / button / notice | 16 dp |
 | Card | 20 dp |
 | Hero | 24 dp |
-| Round | Full / circle |
+| Chip / avatar / circular icon button | Full circle |
 
-## Component dimensions
+## Dimensions
 
 | Component | Dimension |
 |---|---:|
-| Minimum touch target | 44 dp |
-| Interactive control target | 48 dp |
-| Chip, icon button, header | 44 dp |
+| Minimum visual touch target | 44 dp |
+| Android interactive touch target | 48 dp |
+| Chip / icon button / header | 44 dp |
 | List icon circle | 40 dp |
 | Standard field | 56 dp |
 | Large-number field | 80 dp |
 | OTP digit | 64 dp |
-| Table cell | 48 dp |
+| Table-cell field | 48 dp |
 | Primary / secondary button | 56 dp |
 | Segmented control | 52 dp |
 | Avatar | 56 dp |
-| Bottom tab bar | 84 dp |
-| Bottom tab content (excluding system inset) | 60 dp |
-| Bottom navigation action slot | 64 dp |
+| Bottom navigation total | 84 dp at a 24dp navigation inset |
+| Bottom navigation content | 59 dp |
+| Navigation tab item | 64 × 56 dp |
+| Floating navigation action | 56 × 56 dp |
+| Raised action lift | 14 dp |
 | Action tile minimum height | 104 dp |
 | Entry option minimum height | 136 dp |
 | Settings row minimum height | 64 dp |
@@ -93,46 +103,56 @@ Only these shared spacing steps are allowed for routine gaps, padding and margin
 | Responsive content maximum | 520 dp |
 | Page horizontal inset | 16 dp |
 | Page top space | 52 dp |
+| Table grid fixed columns | 72 dp |
+| Hairline border | 1 dp |
+| Avatar selection border | 2 dp |
+| Floating navigation button border | 4 dp |
+| Status-tag vertical padding | 2 dp |
+| Bottom action safe area | 24 dp |
+
+The navigation reference is `height:84px; padding-bottom:24px; border-top:1px`. Its inner content is therefore 59px. Android uses the actual navigation-bar inset instead of hard-coding 24dp, so the total bar height adapts to gesture and three-button navigation. With a 24dp inset, it totals 84dp.
+
+The five navigation children are four 64×56 tab items and one 56×56 FAB, arranged with `space-around`. The FAB is lifted 14dp relative to the navigation content's center. Navigation labels are 12/16.8, weight 500 normally and 700 when selected, with a 2dp icon-label gap.
 
 ## Shadows
 
-| Role | Shadow |
-|---|---|
-| Card | `0 8px 24px rgba(20,32,26,0.05)` |
-| Raised action | `0 8px 20px rgba(20,68,46,0.35)` |
-| Segmented selected knob | `0 1px 3px rgba(20,32,26,0.15)` |
+| Role | CSS reference | Color |
+|---|---|---|
+| Card | `0 8px 24px` | `rgba(20,32,26,0.05)` |
+| Raised action | `0 8px 20px` | `rgba(20,68,46,0.35)` |
+| Segmented selected item | `0 1px 3px` | `rgba(20,32,26,0.15)` |
 
-The equivalent Compose shadow colors and elevations are centralized in `YardShadows`. Responsive screens use a shared 520 dp content maximum and the page inset token.
+The Compose components use `Modifier.dropShadow` with the reference blur radius, offset, color and component shape: 24dp / (0, 8dp) for cards, 20dp / (0, 8dp) for the raised action and 3dp / (0, 1dp) for the selected segmented item. No extra spread is applied. The parameters are represented directly in `YardShadows`; Skia and browser CSS can still rasterize blur edges slightly differently, but the geometry and color inputs now match.
 
-## Writing and number formatting
+## Reusable components
 
-These are the display conventions implemented by the original shared display formatters.
+The shared component library contains:
 
-- Money: `Rs 75,000`; group thousands with commas.
-- Negative and positive signs: use the true minus sign `−` and plus sign `+`, not a hyphen.
-- Wood weight: `40 munn 30 kg`; decimal equivalent `40.75 munn`; metric equivalent `1,630 kg`. The display conversion uses 40 kg per munn.
-- Dates: `13 Dec 2026`.
-- Times: `4:12 pm`.
-- Action labels describe the outcome, e.g. `Save & send invoice`; avoid vague labels such as `Submit` when the action can be named precisely.
-
-Use `YardFormatters` for shared money, weight, date and time display. Keep business calculations and persistence in their actual owners.
+- **Buttons:** primary and secondary, 56dp high, 16dp radius, 16/22 semibold text, 8dp icon gap.
+- **Fields:** standard 56dp, large-number 80dp and table-cell 48dp; white background, 1dp field border, 16dp standard horizontal padding, 12dp table-cell padding.
+- **Chips:** 44dp high, fully rounded, 12dp horizontal padding, 14/19.6 medium.
+- **Segmented control:** 52dp high, 16dp track radius, 4dp inner padding, 12dp selected-item radius, 14/19.6 text.
+- **Status tags:** 8dp radius, 12/16.8 semibold, 2dp vertical and 8dp horizontal padding.
+- **Warning notice:** 16dp radius, 12dp padding, 14/19.6 text.
+- **Avatar:** 56dp circle with 2dp selection border, 20/28 initials and 14/19.6 label with 4dp gap.
+- **Page header:** 44dp high, 28/36 title and 8dp action gap.
+- **Bottom action bar:** surface background, 1dp top divider, 12dp top and 16dp horizontal padding; the Android navigation inset replaces the reference 24px safe-area padding.
+- **Cards, metric cards, action tiles, entry option cards, settings rows, empty states, icon badges/buttons and bottom navigation.**
 
 ## Iconography
 
-- Use the 41 supplied native VectorDrawable XML assets in `app/src/main/res/drawable`.
-- Use `WoodYardIcon` and `YardIcon`; do not introduce emoji, raster replacements, duplicate path drawings or a second icon library.
-- Preserve the 24 × 24 viewport, 1.75 px stroke, round caps/joins and transparent fill.
-- Use the shared icon size tokens (16, 18, 20, 24 and 28 dp).
-- Provide an accessible content description for standalone icons; use null only for decorative icons or when adjacent text already conveys the same meaning.
+- Use the 41 supplied native VectorDrawable assets and the typed `YardIcon` registry.
+- Preserve the 24×24 viewport, 1.75px stroke, round caps/joins and transparent fill.
+- Shared icon sizes: 16, 18, 20, 24 and 28dp.
+- Give standalone icons an accessibility description; use null only for decorative icons or when adjacent text conveys the same meaning.
 
 ## Implementation map
 
-- `ui/theme/YardTokens.kt`: exact colors, spacing, dimensions, radii, shapes and shadow tokens.
-- `ui/theme/YardTypography.kt`: bundled Inter family, exact type scale and Material 3 typography mapping.
-- `ui/theme/WoodYardTheme.kt`: fixed light Material 3 color scheme and shape mapping.
+- `ui/theme/YardTokens.kt`: palette, spacing, dimensions, radii, shapes and shadow specs.
+- `ui/theme/YardTypography.kt`: Inter family, type roles and Material 3 mapping.
+- `ui/theme/WoodYardTheme.kt`: fixed light Material 3 scheme and shape mapping.
 - `ui/icons/WoodYardIcons.kt`: typed vector icon registry and Compose wrapper.
-- `ui/components/YardComponents.kt`: reusable UI components and bottom navigation.
-- `domain/formatting/YardFormatters.kt`: shared display formatting.
-- `ui/preview/DesignSystemPreview.kt`: temporary component and icon gallery; not a product screen.
-
-Every screen and shared component must consume these centralized tokens. Do not add feature-specific code to the showcase screen.
+- `ui/components/YardComponents.kt`: cards, tiles, settings/empty states and bottom navigation.
+- `ui/components/YardFormComponents.kt`: fields, buttons, chips, segmented control, tags, notices, avatars and footer.
+- `ui/preview/DesignSystemPreview.kt`: temporary component gallery only.
+- `domain/formatting/YardFormatters.kt`: shared money, weight, date and time display formatting.

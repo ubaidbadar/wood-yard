@@ -6,38 +6,40 @@ Read the complete `.agent/skills/kotlin-android-excellence/SKILL.md` before Andr
 
 - Single-module Kotlin / Jetpack Compose Android app in `:app`.
 - Application namespace and package: `pk.woodyard`.
-- The app is intentionally reduced to a UI foundation preview.
-- The temporary design-system gallery displays the retained shared components and all 41 supplied vector icons; it is not a product screen.
-- The existing bottom navigation remains visible as part of the preview.
-- All feature screens, modal sheets, dialogs, product routes and feature-specific business implementation have been removed. The original shared display formatters remain.
-- No business API, database, persistence, authentication, transaction history or saved business profile is connected.
-- All showcased actions are visual only; they must not imply that a business record was created or saved.
+- The app is a clean foundation for a brand-new product.
+- The launcher opens a temporary design-system gallery, not a product screen.
+- The gallery previews the reusable components and all 41 supplied vector icons.
+- Bottom navigation is a reusable visual component; selecting a tab only changes its selected appearance.
+- There are no feature routes, business workflows, modal sheets, dialogs, backend calls, authentication or persistence.
+- The shared money, weight, date and time formatters are retained as display-only utilities.
 
 ## Project structure
 
-- `MainActivity.kt`: minimal app entry point, design-system preview shell and bottom navigation.
-- `ui/theme`: canonical design tokens, typography and Material 3 theme.
+- `MainActivity.kt`: minimal entry point, preview shell and bottom navigation.
+- `ui/theme`: canonical colors, typography, dimensions, spacing, shapes and shadow tokens.
 - `ui/icons`: typed vector icon registry and Compose wrapper.
-- `ui/components/YardComponents.kt`: shared cards, icon badges/buttons, action tiles, settings rows, empty states and bottom navigation.
-- `ui/preview/DesignSystemPreview.kt`: temporary neutral component and icon gallery, not a product screen.
-- `app/src/main/res/drawable/ic_*.xml`: supplied native VectorDrawable assets.
+- `ui/components/YardComponents.kt`: cards, icon controls, tiles, settings/empty states and bottom navigation.
+- `ui/components/YardFormComponents.kt`: reusable buttons, fields, chips, segmented controls, tags, notices, avatars, headers and sticky action footer.
+- `ui/preview/DesignSystemPreview.kt`: temporary component and icon gallery; never treat it as a product screen.
+- `domain/formatting/YardFormatters.kt`: shared display formatting only.
+- `app/src/main/res/drawable/ic_*.xml`: supplied native vector icons.
 - `app/src/main/res/font/inter_variable.ttf`: bundled Inter variable font.
-- `app/src/main/assets/fonts/Inter-OFL.txt`: bundled Inter SIL Open Font License.
-- `docs/design-system.md`: visual system contract.
+- `app/src/main/assets/fonts/Inter-OFL.txt`: Inter SIL Open Font License.
+- `docs/design-system.md`: reference contract.
 - `.agent/skills/kotlin-android-excellence`: Kotlin and Android engineering standards.
-- `domain/formatting/YardFormatters.kt`: original shared display formatters; no persistence or feature state.
-- `app/src/test`: design-system, icon-registry and formatter checks.
-- Do not restore old feature packages, navigation destinations or modal implementations. Add new feature code only from new requirements.
+- `app/src/test`: design-system and formatter regression tests.
 
-Preserve the original Gradle setup, CI/CD workflows, Android configuration, icons, design system and skills unless a task explicitly requires changing them. Do not dispatch CI/CD workflows unless requested.
+Preserve the Gradle setup, CI/CD workflows, Android configuration, icons, design system and skills unless a task explicitly requires changing them. Do not dispatch CI/CD workflows unless requested.
 
 ## Mandatory visual system
 
-The supplied Lakri design system in `docs/design-system.md` is the single source of truth. Do not approximate it with default Material 3 styling.
+The supplied `DS_Type.dc.html` is the source of truth for type, spacing, shape, component dimensions and shadow values. Do not approximate its token values with default Material 3 styling.
 
 - Use the bundled Inter family and `YardTypography`; no additional font families.
+- The web reference exposes the Inter weight axis. The bundled TTF also contains optical sizing, so keep it fixed at optical-size axis value 14 to avoid optical-size changes that are absent from the reference.
 - Use `YardColors`, `YardSpacing`, `YardDimensions`, `YardRadii`, `YardShapes` and `YardShadows`; do not hard-code colors or routine dimensions in screens.
-- Keep tabular figures for numeric values. Use `YardFormatters` for shared money, weight, date and time display.
+- Use `Modifier.dropShadow` with the shared `YardShadows` values for cards, the raised action and selected segmented items; do not replace these with default Material elevation.
+- Preserve tabular figures for numeric values.
 - The reference defines a light palette only. Do not add dynamic colors or invent a dark theme.
 - Use `WoodYardIcon` and the 41 supplied VectorDrawable resources; do not use emoji, PNG icon replacements or a second icon library.
 - Keep standalone icon accessibility labels; pass null only for decorative icons or icons duplicated by adjacent text.
@@ -47,7 +49,8 @@ The supplied Lakri design system in `docs/design-system.md` is the single source
 - Do not copy Qist authentication, device-locker behavior, backend URLs, Firebase configuration, credentials or product logic into Wood Yard.
 - Do not add fake APIs, sample records or local-only success states.
 - Do not claim purchases, sales, payments, stock, invoices or category changes are saved until a real data source and persistence contract are implemented.
-- Photo upload, QR verification, WhatsApp delivery, printing, cutting and stock adjustment remain unimplemented until their requirements and integrations are defined.
+- Do not restore old feature screens, modal sheets, dialogs or navigation destinations.
+- Add new app features only when the new product requirements are explicitly defined.
 
 ## Engineering expectations
 

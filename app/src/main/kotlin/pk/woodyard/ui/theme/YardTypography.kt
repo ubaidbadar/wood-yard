@@ -14,15 +14,19 @@ import pk.woodyard.R
 @OptIn(ExperimentalTextApi::class)
 private fun createInterFontFamily(): FontFamily {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-        // Android variable-font support starts at API 26. Keep the app compatible
-        // with minSdk 24; API 24-25 use the platform sans-serif fallback.
+        // The supplied CSS also falls back to system-ui when Inter variable fonts are unavailable.
         return FontFamily.SansSerif
     }
 
     fun face(weight: FontWeight, axisWeight: Int) = Font(
         R.font.inter_variable,
         weight = weight,
-        variationSettings = FontVariation.Settings(FontVariation.weight(axisWeight)),
+        variationSettings = FontVariation.Settings(
+            FontVariation.weight(axisWeight),
+            // The reference web font exposes only wght; pin the bundled TTF's extra opsz axis
+            // to its default so large text is not optically resized differently from the HTML.
+            FontVariation.Setting("opsz", 14f),
+        ),
     )
 
     return FontFamily(
@@ -33,14 +37,14 @@ private fun createInterFontFamily(): FontFamily {
     )
 }
 
-/** Bundled Inter 4.1 variable font; works offline on Android 8.0 and newer. */
+/** Bundled Inter Variable 4.001; available offline on Android 8.0 and newer. */
 val YardFontFamily: FontFamily by lazy(LazyThreadSafetyMode.PUBLICATION) {
     createInterFontFamily()
 }
 
 private fun yardTextStyle(
-    size: Int,
-    lineHeight: Int,
+    size: Float,
+    lineHeight: Float,
     weight: FontWeight,
     letterSpacing: Float = 0f,
 ): TextStyle = TextStyle(
@@ -49,29 +53,41 @@ private fun yardTextStyle(
     fontSize = size.sp,
     lineHeight = lineHeight.sp,
     letterSpacing = letterSpacing.sp,
-    // The reference uses tabular figures for aligned money and quantity columns.
     fontFeatureSettings = "tnum",
 )
 
 object YardTypeScale {
-    val display = yardTextStyle(36, 44, FontWeight.Bold, letterSpacing = -0.72f)
-    val title = yardTextStyle(28, 36, FontWeight.Bold, letterSpacing = -0.56f)
-    val heading = yardTextStyle(20, 28, FontWeight.SemiBold)
-    val headingBold = yardTextStyle(20, 28, FontWeight.Bold)
-    val body = yardTextStyle(16, 22, FontWeight.Normal)
-    val bodyMedium = yardTextStyle(16, 22, FontWeight.Medium)
-    val bodySemibold = yardTextStyle(16, 22, FontWeight.SemiBold)
-    val small = yardTextStyle(14, 20, FontWeight.Normal)
-    val smallMedium = yardTextStyle(14, 20, FontWeight.Medium)
-    val label = yardTextStyle(12, 16, FontWeight.SemiBold)
-    val labelRegular = yardTextStyle(12, 16, FontWeight.Normal)
-    val button = yardTextStyle(16, 22, FontWeight.SemiBold)
+    // CSS type scale. Display has no tracking; the 28px page title uses -0.02em.
+    val display = yardTextStyle(36f, 44f, FontWeight.Bold)
+    val title = yardTextStyle(28f, 36f, FontWeight.Bold, letterSpacing = -0.56f)
+    val heading = yardTextStyle(20f, 28f, FontWeight.SemiBold)
+    val headingBold = yardTextStyle(20f, 28f, FontWeight.Bold)
+    val body = yardTextStyle(16f, 22f, FontWeight.Normal)
+    val bodyMedium = yardTextStyle(16f, 22f, FontWeight.Medium)
+    val bodySemibold = yardTextStyle(16f, 22f, FontWeight.SemiBold)
+    val small = yardTextStyle(14f, 20f, FontWeight.Normal)
+    val smallMedium = yardTextStyle(14f, 20f, FontWeight.Medium)
+    val label = yardTextStyle(12f, 16f, FontWeight.SemiBold)
+    val statusTag = yardTextStyle(12f, 16.8f, FontWeight.SemiBold)
+    val notice = yardTextStyle(14f, 19.6f, FontWeight.Normal)
+    val labelRegular = yardTextStyle(12f, 16f, FontWeight.Normal)
+    val button = yardTextStyle(16f, 22f, FontWeight.SemiBold)
+
+    // Exact CSS component roles from DS_Type.dc.html.
+    val sectionLabel = yardTextStyle(12f, 16.8f, FontWeight.SemiBold, letterSpacing = 0.72f)
+    val navigation = yardTextStyle(12f, 16.8f, FontWeight.Medium)
+    val navigationSelected = yardTextStyle(12f, 16.8f, FontWeight.Bold)
+    val fieldLabel = yardTextStyle(12f, 16.8f, FontWeight.Normal)
+    val fieldValue = yardTextStyle(16f, 20.8f, FontWeight.SemiBold)
+    val largeNumberFieldValue = yardTextStyle(28f, 33.6f, FontWeight.Bold)
+    val chip = yardTextStyle(14f, 19.6f, FontWeight.Medium)
+    val segmented = yardTextStyle(14f, 19.6f, FontWeight.Medium)
+    val segmentedSelected = yardTextStyle(14f, 19.6f, FontWeight.Bold)
+    val avatarLabel = yardTextStyle(14f, 19.6f, FontWeight.Normal)
+    val avatarLabelSelected = yardTextStyle(14f, 19.6f, FontWeight.Bold)
 }
 
-/**
- * Material 3 component roles mapped to the six reference type roles.
- * Every role explicitly uses the same bundled Inter family.
- */
+/** Material 3 roles mapped to the same bundled Inter family and reference scale. */
 val YardTypography: Typography by lazy(LazyThreadSafetyMode.PUBLICATION) {
     Typography(
         displayLarge = YardTypeScale.display,

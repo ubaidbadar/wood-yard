@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -20,8 +19,8 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -34,10 +33,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import pk.woodyard.ui.icons.WoodYardIcon
 import pk.woodyard.ui.icons.YardIcon
@@ -51,6 +53,8 @@ import pk.woodyard.ui.theme.YardTypeScale
 
 enum class YardTab {
     HOME,
+    STOCK,
+    LEDGER,
     MORE,
 }
 
@@ -63,11 +67,11 @@ fun YardSurfaceCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Card(
-        modifier = modifier,
+        modifier = modifier.yardCardShadow(),
         shape = YardShapes.card,
         colors = CardDefaults.cardColors(containerColor = YardColors.Surface),
-        border = BorderStroke(1.dp, YardColors.CardBorder),
-        elevation = CardDefaults.cardElevation(defaultElevation = YardShadows.cardElevation),
+        border = BorderStroke(YardDimensions.hairlineBorder, YardColors.CardBorder),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Column(
             modifier = Modifier.padding(contentPadding),
@@ -101,6 +105,7 @@ fun YardIconBadge(
     }
 }
 
+/** A 44dp circular visual control inside a 48dp Android touch target. */
 @Composable
 fun YardIconButton(
     icon: YardIcon,
@@ -115,9 +120,9 @@ fun YardIconButton(
         Box(
             modifier = Modifier
                 .size(YardDimensions.iconButton)
-                .clip(YardShapes.control)
+                .clip(CircleShape)
                 .background(YardColors.Surface)
-                .border(1.dp, YardColors.FieldBorder, YardShapes.control),
+                .border(YardDimensions.hairlineBorder, YardColors.FieldBorder, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             WoodYardIcon(
@@ -141,12 +146,13 @@ fun YardActionTile(
 ) {
     Card(
         modifier = modifier
+            .yardCardShadow()
             .heightIn(min = YardDimensions.actionTileMinHeight)
             .clip(YardShapes.card)
             .clickable(onClick = onClick),
         shape = YardShapes.card,
         colors = CardDefaults.cardColors(containerColor = YardColors.Surface),
-        border = BorderStroke(1.dp, YardColors.CardBorder),
+        border = BorderStroke(YardDimensions.hairlineBorder, YardColors.CardBorder),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Column(
@@ -184,12 +190,13 @@ fun YardEntryOptionCard(
 ) {
     Card(
         modifier = modifier
+            .yardCardShadow()
             .heightIn(min = YardDimensions.entryOptionMinHeight)
             .clip(YardShapes.card)
             .clickable(onClick = onClick),
         shape = YardShapes.card,
         colors = CardDefaults.cardColors(containerColor = containerColor),
-        border = BorderStroke(1.dp, YardColors.CardBorder),
+        border = BorderStroke(YardDimensions.hairlineBorder, YardColors.CardBorder),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Column(
@@ -256,7 +263,7 @@ fun YardSettingsRow(
             .clickable(onClick = onClick)
             .padding(vertical = YardSpacing.xs),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(YardSpacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(YardSpacing.xs),
     ) {
         YardIconBadge(
             icon = icon,
@@ -313,6 +320,8 @@ fun YardEmptyState(
 fun YardBottomNavigation(
     selectedTab: YardTab,
     onHomeSelected: () -> Unit,
+    onStockSelected: () -> Unit,
+    onLedgerSelected: () -> Unit,
     onMoreSelected: () -> Unit,
     onAddSelected: () -> Unit,
     modifier: Modifier = Modifier,
@@ -322,50 +331,55 @@ fun YardBottomNavigation(
             .fillMaxWidth()
             .background(YardColors.Surface),
     ) {
-        HorizontalDivider(color = YardColors.CardBorder)
+        HorizontalDivider(color = YardColors.CardBorder, thickness = YardDimensions.hairlineBorder)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(YardDimensions.bottomTabContentHeight)
-                .padding(horizontal = YardSpacing.xs),
+                .height(YardDimensions.bottomTabContentHeight),
+            horizontalArrangement = Arrangement.SpaceAround,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             BottomTabItem(
                 label = "Home",
                 icon = YardIcon.HOME,
                 selected = selectedTab == YardTab.HOME,
-                enabled = true,
                 onClick = onHomeSelected,
             )
             BottomTabItem(
                 label = "Stock",
                 icon = YardIcon.LAYERS,
-                selected = false,
-                enabled = false,
-                onClick = {},
+                selected = selectedTab == YardTab.STOCK,
+                onClick = onStockSelected,
             )
             Box(
-                modifier = Modifier
-                    .width(YardDimensions.bottomNavActionSlot)
-                    .fillMaxHeight(),
+                modifier = Modifier.size(YardDimensions.bottomNavActionSlot),
                 contentAlignment = Alignment.Center,
             ) {
                 FloatingActionButton(
                     onClick = onAddSelected,
                     modifier = Modifier
-                        .offset(y = (-8).dp)
-                        .size(YardDimensions.button)
-                        .border(4.dp, YardColors.Surface, CircleShape),
+                        .offset(y = -YardDimensions.bottomNavFabLift)
+                        .size(YardDimensions.bottomNavFab)
+                        .dropShadow(
+                            shape = CircleShape,
+                            shadow = Shadow(
+                                radius = YardShadows.raisedActionBlurRadius,
+                                color = YardShadows.raisedActionColor,
+                                offset = DpOffset(
+                                    YardShadows.raisedActionOffsetX,
+                                    YardShadows.raisedActionOffsetY,
+                                ),
+                            ),
+                        )
+                        .border(YardDimensions.bottomNavFabBorder, YardColors.Surface, CircleShape),
                     shape = CircleShape,
                     containerColor = YardColors.Primary,
                     contentColor = YardColors.Surface,
-                    elevation = FloatingActionButtonDefaults.elevation(
-                        defaultElevation = YardShadows.raisedActionElevation,
-                    ),
+                    elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 0.dp),
                 ) {
                     WoodYardIcon(
                         icon = YardIcon.PLUS,
-                        contentDescription = "Add new entry",
+                        contentDescription = "Add",
                         tint = YardColors.Surface,
                         size = YardIconSize.FLOATING_ACTION,
                     )
@@ -374,15 +388,13 @@ fun YardBottomNavigation(
             BottomTabItem(
                 label = "Ledger",
                 icon = YardIcon.BOOK,
-                selected = false,
-                enabled = false,
-                onClick = {},
+                selected = selectedTab == YardTab.LEDGER,
+                onClick = onLedgerSelected,
             )
             BottomTabItem(
                 label = "More",
                 icon = YardIcon.GRID,
                 selected = selectedTab == YardTab.MORE,
-                enabled = true,
                 onClick = onMoreSelected,
             )
         }
@@ -395,36 +407,39 @@ private fun RowScope.BottomTabItem(
     label: String,
     icon: YardIcon,
     selected: Boolean,
-    enabled: Boolean,
     onClick: () -> Unit,
 ) {
-    val tint = when {
-        !enabled -> YardColors.Muted.copy(alpha = 0.55f)
-        selected -> YardColors.Primary
-        else -> YardColors.Muted
-    }
-
     Column(
         modifier = Modifier
-            .weight(1f)
-            .fillMaxHeight()
-            .clickable(enabled = enabled, onClick = onClick)
-            .semantics {
-                if (!enabled) stateDescription = "Coming soon"
-            },
+            .width(YardDimensions.bottomNavItemWidth)
+            .height(YardDimensions.bottomNavItemHeight)
+            .clickable(onClick = onClick)
+            .semantics { this.selected = selected },
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+        verticalArrangement = Arrangement.spacedBy(
+            YardDimensions.bottomNavItemGap,
+            Alignment.CenterVertically,
+        ),
     ) {
         WoodYardIcon(
             icon = icon,
-            contentDescription = if (enabled) label else "$label, coming soon",
-            tint = tint,
+            contentDescription = label,
+            tint = if (selected) YardColors.Primary else YardColors.Muted,
             size = YardIconSize.STANDARD,
         )
         Text(
             text = label,
-            style = YardTypeScale.labelRegular,
-            color = tint,
+            style = if (selected) YardTypeScale.navigationSelected else YardTypeScale.navigation,
+            color = if (selected) YardColors.Primary else YardColors.Muted,
         )
     }
 }
+
+private fun Modifier.yardCardShadow(): Modifier = dropShadow(
+    shape = YardShapes.card,
+    shadow = Shadow(
+        radius = YardShadows.cardBlurRadius,
+        color = YardShadows.cardColor,
+        offset = DpOffset(YardShadows.cardOffsetX, YardShadows.cardOffsetY),
+    ),
+)

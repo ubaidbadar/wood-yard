@@ -1,28 +1,49 @@
 # Wood Yard
 
-Clean Kotlin / Jetpack Compose foundation for building a new app with the existing Lakri design system.
+A clean Kotlin / Jetpack Compose foundation for building a brand-new app with the supplied Lakri design system.
 
-## Retained foundation
+## Current state
 
-- The December 14 design system: all 41 vector icons, launcher artwork, bundled Inter, exact color and typography tokens, spacing, shapes, dimensions and shadows.
-- Existing reusable UI components and bottom navigation; no change to their visual implementation.
-- Shared display formatters for money, weight, date and time, and their regression tests.
-- Android application shell, Gradle configuration, manifest, release tooling and Kotlin Android excellence skill.
+The app intentionally opens a design-system gallery, not a product screen. The gallery previews the reusable controls and 41 vector icons. The bottom navigation is pinned to the bottom and only changes its selected visual state. No business records, backend, authentication, modal workflows or persistence are connected.
 
-There are no product screens, feature routes, dialogs, modal sheets, business state, authentication, APIs or persistence. The app opens one temporary, non-product design-system gallery so the shared components can be inspected. Its controls do not execute workflows.
+## Preserved foundation
+
+- Original Lakri color palette, Inter typography, spacing, dimensions, radii and shadow specifications.
+- All 41 native VectorDrawable icons and launcher artwork.
+- Existing reusable cards, metric cards, action tiles, entry option cards, settings rows, empty states and bottom navigation.
+- Reusable primary/secondary buttons, labeled fields, large-number fields, table-cell fields, chips, segmented controls, status tags, warning notices, avatars, page headers and bottom action bar.
+- Shared money, weight, date and time display formatters with regression tests.
+- Bundled Inter variable font and its license.
+- Gradle configuration, Android manifest, Kotlin Android excellence skill, project instructions and CI/CD definitions.
 
 ## Source layout
 
-- `MainActivity.kt`: minimal application shell and preview navigation.
-- `ui/theme`: visual tokens, Inter typography and Compose theme.
-- `ui/icons`: typed vector icon registry.
-- `ui/components/YardComponents.kt`: existing reusable components and bottom navigation.
-- `ui/preview/DesignSystemPreview.kt`: temporary neutral component and icon gallery; not a product screen.
+- `MainActivity.kt`: minimal app shell, gallery and bottom navigation.
+- `ui/theme`: canonical colors, typography, dimensions, spacing, shapes and shadow tokens.
+- `ui/icons`: typed registry for the supplied vector icons.
+- `ui/components/YardComponents.kt`: cards, icon controls, reusable tiles, settings/empty states and bottom navigation.
+- `ui/components/YardFormComponents.kt`: buttons, fields, chips, segmented control, tags, notices, avatars, page header and sticky action footer.
+- `ui/preview/DesignSystemPreview.kt`: temporary component gallery only.
 - `domain/formatting/YardFormatters.kt`: shared display formatting only.
-- `app/src/test`: design-system and formatter regression tests.
-- `docs/design-system.md`: design system contract.
+- `docs/design-system.md`: reference contract.
 - `.agent/skills/kotlin-android-excellence/SKILL.md`: engineering standards.
 
-Build locally when required with `./gradlew :app:assembleDebug`. Existing CI/CD workflows are preserved. This cleanup deliberately skips CI/CD and does not publish to Play.
+## Design rules
 
-Add new features only from the new app's requirements. Reuse the existing foundation; do not restore previous screens, speculative modals or legacy product logic.
+- Use the shared tokens and components; do not hard-code colors, radii, routine spacing or type styles in new screens.
+- Reuse existing components before adding variants.
+- Apply card, raised-action and selected-segment shadows through `Modifier.dropShadow` using the exact `YardShadows` radius, offset and color tokens.
+- Do not restore old product screens, feature routes, modal sheets or business logic.
+- Keep the UI state in the component/screen that owns it; do not introduce fake persistence.
+- Use the supplied Inter family. The bundled TTF has an extra optical-size axis fixed at optical-size axis value 14 to match the reference web font's default optical sizing.
+- The Android shadow renderer uses native elevation with the exact reference colors and elevation levels. CSS blur and offset values remain centralized as reference metadata; Android's platform shadow shape is not pixel-identical to browser CSS.
+
+## Local verification
+
+```bash
+./gradlew :app:assembleDebug
+./gradlew :app:testDebugUnitTest
+./gradlew :app:lintDebug
+```
+
+CI/CD was not run as part of the design-system correction.
