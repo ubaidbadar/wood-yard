@@ -538,7 +538,7 @@ fun YardSwitch(
                 role = Role.Switch,
                 onValueChange = onCheckedChange,
             )
-            .semantics { this.contentDescription = listOf(contentDescription) },
+            .semantics { this.contentDescription = contentDescription },
     ) {
         Box(
             modifier = Modifier
