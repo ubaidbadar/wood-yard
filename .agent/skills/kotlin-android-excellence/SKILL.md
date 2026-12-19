@@ -164,7 +164,7 @@ The **route** owns the ViewModel and lifecycle collection; the **screen** is eas
 - Use pagination for potentially large datasets. Filter, sort, and aggregate where they are most efficient and consistent (often the DB/server), not by downloading everything unnecessarily.
 - Add cache expiration, invalidation, and conflict rules **only** as needed. Never assume cached data is fresh forever.
 - Use Room for structured persisted data when warranted; use DataStore for small preferences/configuration; avoid blocking storage operations on UI. Inspect Room indices, query plans, transactions, and migrations when relevant.
-- In an **offline-first** app, the local database often acts as the UI-facing source of truth; synchronize through the repository with explicit conflict handling. Do not add a durable outbox or pretend writes succeeded unless product requirements support offline writes.
+- In an **offline-first** app, the local store is the UI-facing source of truth; synchronize through the repository with explicit conflict handling. Never present a write as server-confirmed unless it is. When the data layer queues writes itself (for example Firestore's persistent cache), await the commit for a short bounded time, then treat the write as **queued**, expose a visible pending-sync state, and report a late failure through the shared feedback channel (section 25). Do not build a second outbox on top of one that already exists, and do not pretend a write succeeded when the product has no offline-write support.
 - Handle retries carefully: exponential backoff for transient failures, don't blindly retry non-idempotent writes, and use server-defined idempotency keys when necessary.
 - Validate and sanitize untrusted inputs at boundaries. Never log access tokens, passwords, user secrets, payment data, or complete sensitive API bodies. Store credentials through existing secure mechanisms.
 - Never weaken TLS, expose credentials in source/build logs, or change auth/permissions/manifest capabilities for convenience.
@@ -184,9 +184,9 @@ The **route** owns the ViewModel and lifecycle collection; the **screen** is eas
 
 - Respect the **existing design system**, type scale, spacing, colors, typography, shapes, component variants, and app navigation. Do not mix visual styles or invent random colors.
 - Design for small phones, large screens, landscape, display cutouts, system bars, keyboard/IME, gesture navigation, and varying font/display scaling.
-- Use `MaterialTheme`/established tokens rather than hard-coded colors; support dark mode if the project requires it, without assuming a new theme is wanted.
+- Use the project's established design tokens (in this repository the `Yard*` tokens, never default Material styling) rather than hard-coded colors; support dark mode only if the project requires it, without assuming a new theme is wanted.
 - Honor system insets and keyboard behavior. Avoid clipped buttons, overlapping FABs, inaccessible bottom actions, and controls disappearing behind the keyboard.
-- Target at least **48dp** touch regions for interactive elements, accessible semantics/content descriptions, clear focus, good contrast, and readable error text.
+- Give every interactive element a touch region of at least **48dp**; a smaller visual (for example a 44dp icon button) must extend its clickable area rather than shrink the target. Provide accessible semantics/content descriptions, clear focus, good contrast, and readable error text.
 - Use responsive loading indicators/skeletons consistent with the product, disable only the relevant action while saving, guard against accidental double-submit, and show meaningful error/retry states.
 - Test text expansion, translations, RTL, TalkBack, dynamic type, empty/long labels, slow internet, and offline/error scenarios where relevant.
 - Don't change visual design outside the user's request. If implementing a new screen, prefer coherent reuse of existing components over a new parallel design system.
@@ -246,7 +246,7 @@ When the task is to optimize existing code:
 
 ### Before completion, ask yourself
 
-Apply the mandatory reusability and duplication audit in section 22 to all relevant changes.
+Apply the mandatory reusability and duplication audit in section 22 to all relevant changes, and sections 23–26 (ledger integrity, localization, Firebase and secrets, reporting without a build) wherever the change touches them.
 
 - Is this the simplest correct implementation compatible with the repo?
 - Have I preserved existing functionality and user data?
@@ -392,6 +392,47 @@ Before completion, review changed files and their relevant call sites for these 
 - **Verification:** run relevant build, unit tests, lint and UI/device checks under section 10. Add regression tests for shared infrastructure and the changed feature integration. Explicitly report what was reused/centralized, any justified exceptions, and tests passed/failed/not run. Do not claim that all checks passed when evidence is missing.
 
 
+## 23. Ledger integrity: money, weight, time and history
+
+*Applies to any app that records quantities and money, such as this one.*
+
+- Store money as a whole number of the smallest unit (`Long` paisa) and weight as a whole number of the smallest unit (`Long` kg). Never use `Float`/`Double` for money or quantity. Wrap them in small value types so a rupee amount cannot be added to a weight by mistake. Round in one place only (half up) and document it.
+- Convert between display units (rupees, munn) and stored units only at the edges: parsing user input and formatting for display. Whole-number parsing rejects letters and decimals and says why.
+- Business dates are calendar days (`epochDay`) in the user's time zone, not instants. Use an injectable clock for "today" so tests and future-date validation are deterministic. A creation timestamp breaks ties between entries of the same day.
+- Records that affect balances are **immutable**. Correct a mistake by voiding the entry (soft delete with a timestamp) and recording a new one; never edit or delete a posted entry. Voided entries stay visible in history but are excluded from every balance, stock and report calculation through one shared filter.
+- Derive balances, stock, cost and profit by replaying the ledger in pure Kotlin functions. Do not store derived totals that can drift. Compute them once per ledger change off the main thread and share the result between screens.
+- Define each rule in one place and test it: weighted-average cost per location, profit uses the cost of what was **sold** (never the sum of purchases), how receipts are allocated to invoices, and what happens when a payment exceeds the amount due.
+- Block impossible actions at entry time (for example taking out more stock than a warehouse holds) with a clear message that names the missing amount, instead of allowing negative stock.
+- Every number shown on two screens must come from the same calculation. If a design shows two figures that disagree, fix the design rather than copying both.
+
+## 24. Localization, right-to-left and numerals
+
+- Every user-visible string lives in `strings.xml`, with an identical key set in every language file. Never build sentences by concatenating fragments; use positional placeholders (`%1$s`, `%2$d`) because word order differs between languages.
+- Keep the key sets in sync with a script or lint check in CI, and add every new key to all languages in the same change.
+- Apply the in-app language through the configuration of the Activity context and recreate the Activity when it changes. For right-to-left languages declare `android:supportsRtl="true"`, use `start`/`end` instead of `left`/`right`, mirror directional icons (`autoMirrored`), and never hard-code text alignment.
+- Pick one numeral system for figures and use it everywhere. Money, weights and dates in this app always use Western digits so a number reads the same in every language and in exported files and PDFs.
+- Names of languages are shown in their own language so a user who cannot read the current one can still find theirs.
+- Generated files (PDF, CSV, shared text) follow the same rules: use the app language for labels, shape text for right-to-left, and neutralize spreadsheet formulas in exported cells.
+
+## 25. Firebase, secrets and per-user data
+
+- Never commit `google-services.json`, API keys, service accounts or keystores. Inject configuration at build time from environment variables or untracked Gradle properties into `BuildConfig` fields, and show a clear "not configured" screen when they are blank instead of crashing.
+- Create the SDK clients lazily so process start stays fast, and keep all Firebase types behind repository interfaces so screens and domain code never import them.
+- Scope all data by the signed-in user's id and enforce it with security rules, not only in the app. Public data (such as an invoice that anyone may verify) lives in a separate collection that allows reading one known document but never listing.
+- Tie everything per-user to a session object: repositories, shared calculation state and the screens' `ViewModelStore`. Close it on sign-out so the next account can never see the previous account's state. Keep it alive across rotation and language changes.
+- Atomic multi-document writes use a batch or transaction; ids are generated on the device so they work offline and a retry cannot create a duplicate.
+- Photos stored in the database are compressed to a hard size limit before upload and are loaded only when opened.
+- Account deletion is a product requirement, not a nice-to-have: re-authenticate, erase the data, then delete the account, and handle the "needs a connection" failure clearly.
+
+## 26. Reporting when the environment cannot build
+
+Sometimes code is written where the Android SDK, Gradle or the network is unavailable. In that case:
+
+- Say so first and plainly: the code is **not compiled, linted or tested**. Never imply otherwise.
+- Run every check that is possible without the toolchain (resource key parity, import and unused-code scripts, unit-test arithmetic worked by hand) and report them as such, not as a build.
+- Keep the change reviewable by the CI that will run it: small commits by area, tests that encode each business rule, and a list of the assumptions most likely to need a fix (library versions, generated classes such as `BuildConfig`, API signatures).
+- Do not try to bypass blocked network access or downloaded tools to obtain a build; ask for a different route instead.
+
 ## Official references (consult when the relevant feature changes)
 
 - Android architecture: https://developer.android.com/topic/architecture/recommendations
@@ -403,6 +444,9 @@ Before completion, review changed files and their relevant call sites for these 
 - Android coroutines: https://developer.android.com/kotlin/coroutines/coroutines-best-practices
 - Saving UI state: https://developer.android.com/develop/ui/compose/state-saving
 - Offline-first design: https://developer.android.com/topic/architecture/data-layer/offline-first
+- Firestore offline data: https://firebase.google.com/docs/firestore/manage-data/enable-offline
+- Firestore security rules: https://firebase.google.com/docs/firestore/security/get-started
+- Supporting RTL layouts: https://developer.android.com/training/basics/supporting-devices/languages
 - WorkManager: https://developer.android.com/develop/background-work/background-tasks/persistent
 - Macrobenchmark: https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview
 - Baseline Profiles: https://developer.android.com/topic/performance/baselineprofiles/create-baselineprofile

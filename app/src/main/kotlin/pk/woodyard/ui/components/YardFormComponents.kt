@@ -5,7 +5,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,11 +19,13 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -35,19 +36,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
@@ -230,6 +232,7 @@ fun YardTextField(
     trailingContent: (@Composable RowScope.() -> Unit)? = null,
     isError: Boolean = false,
     errorMessage: String? = null,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
 ) {
     YardLabeledField(
         label = label,
@@ -245,6 +248,7 @@ fun YardTextField(
         trailingContent = trailingContent,
         isError = isError || errorMessage != null,
         errorMessage = errorMessage,
+        visualTransformation = visualTransformation,
     )
 }
 
@@ -260,6 +264,7 @@ fun YardLargeNumberField(
     trailingContent: (@Composable RowScope.() -> Unit)? = null,
     isError: Boolean = false,
     errorMessage: String? = null,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
 ) {
     YardLabeledField(
         label = label,
@@ -275,6 +280,7 @@ fun YardLargeNumberField(
         trailingContent = trailingContent,
         isError = isError || errorMessage != null,
         errorMessage = errorMessage,
+        visualTransformation = visualTransformation,
     )
 }
 
@@ -289,6 +295,7 @@ fun YardTableCellField(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     isError: Boolean = false,
     errorMessage: String? = null,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
 ) {
     YardLabeledField(
         label = label,
@@ -304,6 +311,7 @@ fun YardTableCellField(
         trailingContent = null,
         isError = isError || errorMessage != null,
         errorMessage = errorMessage,
+        visualTransformation = visualTransformation,
     )
 }
 
@@ -322,6 +330,7 @@ private fun YardLabeledField(
     trailingContent: (@Composable RowScope.() -> Unit)?,
     isError: Boolean,
     errorMessage: String?,
+    visualTransformation: VisualTransformation,
 ) {
     var isFocused by remember { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester() }
@@ -383,6 +392,7 @@ private fun YardLabeledField(
                         color = if (enabled) YardColors.Ink else YardColors.Muted,
                     ),
                     keyboardOptions = keyboardOptions,
+                    visualTransformation = visualTransformation,
                     cursorBrush = SolidColor(YardColors.Primary),
                     decorationBox = { innerTextField ->
                         Box {
@@ -656,7 +666,7 @@ fun YardBottomActionBar(
                 else Modifier,
             ),
     ) {
-        androidx.compose.material3.HorizontalDivider(color = YardColors.CardBorder, thickness = YardDimensions.hairlineBorder)
+        HorizontalDivider(color = YardColors.CardBorder, thickness = YardDimensions.hairlineBorder)
         Column(
             modifier = Modifier
                 .fillMaxWidth()

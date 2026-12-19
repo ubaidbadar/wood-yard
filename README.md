@@ -1,44 +1,39 @@
-# Wood Yard
+# Wood Yard (Bura)
 
-A clean Kotlin / Jetpack Compose foundation for building a brand-new app with the supplied Lakri design system.
+Bura is an Android app for a sawdust business. It records buying from arris, collecting by laborers, stock in several warehouses, deliveries to receivers with invoices, payments, expenses, and shows what you are owed, what you owe and your real profit. It works in English and Urdu and keeps working without internet.
 
-## Current state
+Built with Kotlin and Jetpack Compose on the Lakri design system, with Firebase Auth and Firestore.
 
-The app intentionally opens a design-system gallery, not a product screen. The gallery previews the reusable controls and 41 vector icons. The bottom navigation is pinned to the bottom and only changes its selected visual state. No business records, backend, authentication, modal workflows or persistence are connected.
+## Run it
 
-## Preserved foundation
+1. Create a Firebase project and put its three keys in the build, see [`docs/firebase-setup.md`](docs/firebase-setup.md). Without them the app shows a "not connected" screen.
+2. Deploy [`firebase/firestore.rules`](firebase/firestore.rules).
+3. `./gradlew :app:assembleDebug`
 
-- Original Lakri color palette, Inter typography, spacing, dimensions, radii and shadow specifications.
-- All 41 native VectorDrawable icons and launcher artwork.
-- Existing reusable cards, metric cards, action tiles, entry option cards, settings rows, empty states and bottom navigation.
-- Reusable primary/secondary buttons with pressed/disabled states; labeled fields with focus/error/disabled states; large-number and table-cell fields; chips, segmented controls, switches, icon buttons, floating action buttons, status tags, warning notices, avatars, page headers and bottom action bar.
-- Shared money, weight, date and time display formatters with regression tests.
-- Bundled Inter variable font and its license.
-- Gradle configuration, Android manifest, Kotlin Android excellence skill, project instructions and CI/CD definitions.
+## Screens
+
+- **Account:** welcome, sign in, create account, forgot password, first-time business setup, account and delete account.
+- **Home:** money summary, quick actions, recent history.
+- **Stock:** all warehouses with cost, warehouse detail, add or edit, move stock, stock adjustment.
+- **People:** laborers, receivers, arris, profiles with balances, statements, reminders.
+- **New entry:** buy, collect, deliver (many trucks, many warehouses), move stock, give advance, pay laborer, receive payment, expense.
+- **Records:** history with filters, entry detail with void, slip viewer, invoice with PDF, WhatsApp and text sharing, public invoice verification.
+- **Insights:** reports with correct profit, dues, CSV export.
+- **Settings:** business profile, data and sync, language, account.
+
+The product rules, including the bugs found in the original design and how they were resolved, are in [`docs/product-spec.md`](docs/product-spec.md).
 
 ## Source layout
 
-- `MainActivity.kt`: minimal app shell, gallery and bottom navigation.
-- `ui/theme`: canonical colors, typography, dimensions, spacing, shapes and shadow tokens.
-- `ui/icons`: typed registry for the supplied vector icons.
-- `ui/components/YardComponents.kt`: cards, icon controls, standalone floating action button, reusable tiles, settings/empty states and bottom navigation.
-- `ui/components/YardFormComponents.kt`: buttons, fields, chips, segmented control, tags, notices, avatars, page header and sticky action footer.
-- `ui/preview/DesignSystemPreview.kt`: temporary component gallery only.
-- `domain/formatting/YardFormatters.kt`: shared display formatting only.
-- `docs/design-system.md`: reference contract.
-- `.agent/skills/kotlin-android-excellence/SKILL.md`: engineering standards.
+See `AGENTS.md` for the full map. In short: `domain/` is pure Kotlin business rules, `core/` is shared infrastructure, `data/` holds the repository interfaces and the Firebase implementation, and `ui/` holds the design system and one folder per feature.
 
 ## Design rules
 
-- Use the shared tokens and components; do not hard-code colors, radii, routine spacing or type styles in new screens.
-- Reuse existing components before adding variants.
-- Apply card, raised-action and selected-segment shadows through `Modifier.dropShadow` using the exact `YardShadows` radius, offset and color tokens.
-- Do not restore old product screens, feature routes, modal sheets or business logic.
-- Keep the UI state in the component/screen that owns it; do not introduce fake persistence.
-- Use the supplied Inter family. The bundled TTF has an extra optical-size axis fixed at optical-size axis value 14 to match the reference web font's default optical sizing.
-- Cards, raised actions and selected segmented items use `Modifier.dropShadow` with the reference blur radii, offsets and colors. Browser and Android rasterizers may still differ slightly at blur edges.
+- Use the shared tokens and components; do not hard-code colors, radii, routine spacing or type styles in screens.
+- Reuse existing components before adding variants; forms use `FormController`, writes use `ActionExecutor`, reads use `QueryContent`.
+- Use the supplied Inter family. Cards, raised actions and selected segments use `Modifier.dropShadow` with the shared `YardShadows`.
 
-## Local verification
+## Verification
 
 ```bash
 ./gradlew :app:assembleDebug
@@ -46,7 +41,7 @@ The app intentionally opens a design-system gallery, not a product screen. The g
 ./gradlew :app:lintDebug
 ```
 
-CI/CD was not run as part of the design-system correction.
+The domain rules (stock cost, receipt allocation, profit, statements, invoice codes) are covered by JVM unit tests in `app/src/test`.
 
 ## Open source
 

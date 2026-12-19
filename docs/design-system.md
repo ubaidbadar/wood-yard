@@ -183,5 +183,4 @@ The shared component library contains:
 - `ui/icons/WoodYardIcons.kt`: typed vector icon registry and Compose wrapper.
 - `ui/components/YardComponents.kt`: cards, icon buttons, floating action button, tiles, settings/empty states and bottom navigation.
 - `ui/components/YardFormComponents.kt`: fields, buttons, chips, segmented control, tags, notices, avatars and footer.
-- `ui/preview/DesignSystemPreview.kt`: temporary component gallery only.
 - `domain/formatting/YardFormatters.kt`: shared money, weight, date and time display formatting.

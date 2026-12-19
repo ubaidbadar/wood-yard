@@ -10,6 +10,10 @@ fun resolveEnv(envKey: String, gradlePropName: String? = null): String? =
         ?: gradlePropName?.let { providers.gradleProperty(it).orNull }
         ?: providers.gradleProperty(envKey).orNull
 
+/** Wraps a value as a Java string literal for BuildConfig; empty when the value is not set. */
+fun String?.asBuildConfigString(): String =
+    "\"" + (this ?: "").replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+
 android {
     namespace = "pk.woodyard"
     compileSdk {
@@ -40,6 +44,13 @@ android {
             .get()
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Firebase is configured at build time so no project identifiers are committed.
+        // Provide FIREBASE_API_KEY, FIREBASE_APP_ID and FIREBASE_PROJECT_ID as environment variables or
+        // Gradle properties; see docs/firebase-setup.md. Without them the app shows a setup screen.
+        buildConfigField("String", "FIREBASE_API_KEY", resolveEnv("FIREBASE_API_KEY").asBuildConfigString())
+        buildConfigField("String", "FIREBASE_APP_ID", resolveEnv("FIREBASE_APP_ID").asBuildConfigString())
+        buildConfigField("String", "FIREBASE_PROJECT_ID", resolveEnv("FIREBASE_PROJECT_ID").asBuildConfigString())
     }
 
     signingConfigs {
@@ -82,6 +93,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     compileOptions {
@@ -108,7 +120,17 @@ dependencies {
     implementation(libs.compose.material.icons.extended)
     implementation(libs.compose.ui)
     implementation(libs.compose.ui.tooling.preview)
+    implementation(libs.lifecycle.runtime.compose)
+    implementation(libs.lifecycle.viewmodel.compose)
+    implementation(libs.lifecycle.viewmodel.savedstate)
+    implementation(libs.navigation.compose)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.coroutines.play.services)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
 
     debugImplementation(libs.compose.ui.tooling)
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
 }

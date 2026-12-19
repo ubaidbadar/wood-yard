@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -19,8 +20,8 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -34,13 +35,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import pk.woodyard.R
 import pk.woodyard.ui.icons.WoodYardIcon
 import pk.woodyard.ui.icons.YardIcon
 import pk.woodyard.ui.icons.YardIconSize
@@ -54,15 +58,15 @@ import pk.woodyard.ui.theme.YardTypeScale
 enum class YardTab {
     HOME,
     STOCK,
-    LEDGER,
+    PEOPLE,
     MORE,
 }
 
 @Composable
 fun YardSurfaceCard(
     modifier: Modifier = Modifier,
-    contentPadding: androidx.compose.foundation.layout.PaddingValues =
-        androidx.compose.foundation.layout.PaddingValues(YardSpacing.md),
+    contentPadding: PaddingValues =
+        PaddingValues(YardSpacing.md),
     contentGap: Dp = YardSpacing.sm,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -84,8 +88,8 @@ fun YardSurfaceCard(
 @Composable
 fun YardIconBadge(
     icon: YardIcon,
-    containerColor: androidx.compose.ui.graphics.Color,
-    contentColor: androidx.compose.ui.graphics.Color,
+    containerColor: Color,
+    contentColor: Color,
     modifier: Modifier = Modifier,
     size: Dp = YardDimensions.listIconCircle,
 ) {
@@ -180,8 +184,8 @@ fun YardFloatingActionButton(
 fun YardActionTile(
     title: String,
     icon: YardIcon,
-    iconBackground: androidx.compose.ui.graphics.Color,
-    iconTint: androidx.compose.ui.graphics.Color,
+    iconBackground: Color,
+    iconTint: Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -224,8 +228,8 @@ fun YardEntryOptionCard(
     title: String,
     description: String,
     icon: YardIcon,
-    containerColor: androidx.compose.ui.graphics.Color,
-    iconTint: androidx.compose.ui.graphics.Color,
+    containerColor: Color,
+    iconTint: Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -275,7 +279,7 @@ fun YardMetricCard(
 ) {
     YardSurfaceCard(
         modifier = modifier,
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(YardSpacing.sm),
+        contentPadding = PaddingValues(YardSpacing.sm),
         contentGap = YardSpacing.xxs,
     ) {
         Text(text = label, style = YardTypeScale.small, color = YardColors.Muted)
@@ -362,7 +366,7 @@ fun YardBottomNavigation(
     selectedTab: YardTab,
     onHomeSelected: () -> Unit,
     onStockSelected: () -> Unit,
-    onLedgerSelected: () -> Unit,
+    onPeopleSelected: () -> Unit,
     onMoreSelected: () -> Unit,
     onAddSelected: () -> Unit,
     modifier: Modifier = Modifier,
@@ -381,13 +385,13 @@ fun YardBottomNavigation(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             BottomTabItem(
-                label = "Home",
+                label = stringResource(R.string.nav_home),
                 icon = YardIcon.HOME,
                 selected = selectedTab == YardTab.HOME,
                 onClick = onHomeSelected,
             )
             BottomTabItem(
-                label = "Stock",
+                label = stringResource(R.string.nav_stock),
                 icon = YardIcon.LAYERS,
                 selected = selectedTab == YardTab.STOCK,
                 onClick = onStockSelected,
@@ -398,18 +402,18 @@ fun YardBottomNavigation(
             ) {
                 YardFloatingActionButton(
                     onClick = onAddSelected,
-                    contentDescription = "Add",
+                    contentDescription = stringResource(R.string.action_add),
                     modifier = Modifier.offset(y = -YardDimensions.bottomNavFabLift),
                 )
             }
             BottomTabItem(
-                label = "Ledger",
-                icon = YardIcon.BOOK,
-                selected = selectedTab == YardTab.LEDGER,
-                onClick = onLedgerSelected,
+                label = stringResource(R.string.nav_people),
+                icon = YardIcon.USERS,
+                selected = selectedTab == YardTab.PEOPLE,
+                onClick = onPeopleSelected,
             )
             BottomTabItem(
-                label = "More",
+                label = stringResource(R.string.nav_more),
                 icon = YardIcon.GRID,
                 selected = selectedTab == YardTab.MORE,
                 onClick = onMoreSelected,
