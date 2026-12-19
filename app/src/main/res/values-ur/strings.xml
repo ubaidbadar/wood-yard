@@ -287,7 +287,7 @@
     <string name="invoice_send_whatsapp">واٹس ایپ پر بھیجیں</string>
     <string name="invoice_verify_code">تصدیقی کوڈ: %1$s</string>
     <string name="invoice_verify_hint">اس کوڈ سے کوئی بھی ایپ میں انوائس کی تصدیق کر سکتا ہے۔</string>
-    <string name="invoice_message">%1$s انوائس %2$s%n%3$s، کل %4$s، بقایا %5$s۔%nتصدیقی کوڈ: %6$s</string>
+    <string name="invoice_message">%1$s انوائس %2$s\n%3$s، کل %4$s، بقایا %5$s۔\nتصدیقی کوڈ: %6$s</string>
     <string name="verify_title">انوائس کی تصدیق</string>
     <string name="verify_hint">انوائس پر لکھا کوڈ درج کریں تاکہ اس کا اصلی ہونا معلوم ہو۔</string>
     <string name="verify_code_label">تصدیقی کوڈ</string>
