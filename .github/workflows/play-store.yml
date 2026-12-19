@@ -24,6 +24,11 @@ jobs:
     name: Check, build and publish to Google Play
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      # Optional. Without them the build still succeeds and the app shows its "not connected" screen.
+      FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+        FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+        FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
     steps:
       - uses: actions/checkout@v6
         with:
