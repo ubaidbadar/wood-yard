@@ -47,3 +47,7 @@ The app intentionally opens a design-system gallery, not a product screen. The g
 ```
 
 CI/CD was not run as part of the design-system correction.
+
+## Open source
+
+Wood Yard is open source under the [MIT License](LICENSE). Anyone can fork this repository and open pull requests — see [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
