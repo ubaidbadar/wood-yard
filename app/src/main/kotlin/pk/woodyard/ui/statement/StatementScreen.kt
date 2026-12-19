@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -129,6 +130,8 @@ fun StatementScreen(nav: AppNavigator) {
                 return@QueryContent
             }
             StatementTable(statement = statement, formats = formats, onRow = nav::entry)
+            val rightToLeft = LocalConfiguration.current.layoutDirection == View.LAYOUT_DIRECTION_RTL
+            val shareTitle = stringResource(R.string.statement_share)
             YardPrimaryButton(
                 text = stringResource(R.string.statement_share),
                 onClick = {
@@ -137,12 +140,12 @@ fun StatementScreen(nav: AppNavigator) {
                             val file = withContext(Dispatchers.IO) {
                                 val target = Sharing.newSharedFile(context, "statement-${person.name.filter { it.isLetterOrDigit() }.take(24)}.pdf")
                                 target.outputStream().use { out ->
-                                    SimplePdf(rightToLeft = context.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL)
+                                    SimplePdf(rightToLeft = rightToLeft)
                                         .write(statementBlocks(context, ledger, person.name, statement, formats), out)
                                 }
                                 target
                             }
-                            Sharing.shareFile(context, file, "application/pdf", context.getString(R.string.statement_share))
+                            Sharing.shareFile(context, file, "application/pdf", shareTitle)
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (failure: Exception) {

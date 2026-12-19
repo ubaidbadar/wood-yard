@@ -3,6 +3,7 @@ package pk.woodyard.ui.shell
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -71,7 +72,8 @@ fun WoodYardRoot(container: AppContainer) {
         modifier = Modifier.fillMaxSize(),
         snackbarHost = { if (!shellShowsMessages) SnackbarHost(snackbarHost) },
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-    ) { _ ->
+    ) { padding ->
+      Box(modifier = Modifier.fillMaxSize().padding(padding)) {
         val auth = container.auth
         if (auth == null) {
             NotConfiguredScreen()
@@ -88,6 +90,7 @@ fun WoodYardRoot(container: AppContainer) {
                 }
             }
         }
+      }
     }
 
     if (showLanguage) {

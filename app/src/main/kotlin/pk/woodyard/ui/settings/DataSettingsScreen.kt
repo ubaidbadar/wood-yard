@@ -51,15 +51,16 @@ fun DataSettingsScreen(nav: AppNavigator) {
                 Text(text = stringResource(R.string.data_export_title), style = YardTypeScale.bodySemibold, color = YardColors.Ink)
                 Text(text = stringResource(R.string.data_export_hint), style = YardTypeScale.small, color = YardColors.Muted)
             }
+            val exportTitle = stringResource(R.string.data_export_button)
             YardPrimaryButton(
-                text = stringResource(R.string.data_export_button),
+                text = exportTitle,
                 onClick = {
                     scope.launch {
                         val shared = try {
                             val file = withContext(Dispatchers.IO) {
                                 Sharing.newSharedFile(context, "bura-history.csv").also { it.writeText(CsvExporter.entries(summary.ledger)) }
                             }
-                            Sharing.shareFile(context, file, "text/csv", context.getString(R.string.data_export_button))
+                            Sharing.shareFile(context, file, "text/csv", exportTitle)
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (failure: Exception) {

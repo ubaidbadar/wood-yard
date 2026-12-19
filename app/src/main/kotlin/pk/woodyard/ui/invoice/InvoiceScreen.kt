@@ -6,6 +6,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -95,6 +96,9 @@ fun InvoiceScreen(nav: AppNavigator) {
             }
             val receiver = ledger.person(delivery.receiverId)
             val message = shareMessage(context, ledger, delivery, formats)
+            val rightToLeft = LocalConfiguration.current.layoutDirection == View.LAYOUT_DIRECTION_RTL
+            val sharePdfTitle = stringResource(R.string.invoice_share_pdf)
+            val shareTextTitle = stringResource(R.string.invoice_share_text)
 
             YardPrimaryButton(
                 text = stringResource(R.string.invoice_share_pdf),
@@ -105,12 +109,12 @@ fun InvoiceScreen(nav: AppNavigator) {
                             val file = withContext(Dispatchers.IO) {
                                 val target = Sharing.newSharedFile(context, "invoice-${Invoicing.displayNumber(delivery.invoiceNumber)}.pdf")
                                 target.outputStream().use { out ->
-                                    SimplePdf(rightToLeft = context.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL)
+                                    SimplePdf(rightToLeft = rightToLeft)
                                         .write(blocks, out)
                                 }
                                 target
                             }
-                            Sharing.shareFile(context, file, "application/pdf", context.getString(R.string.invoice_share_pdf), message)
+                            Sharing.shareFile(context, file, "application/pdf", sharePdfTitle, message)
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (failure: Exception) {
@@ -132,7 +136,7 @@ fun InvoiceScreen(nav: AppNavigator) {
             YardSecondaryButton(
                 text = stringResource(R.string.invoice_share_text),
                 onClick = {
-                    if (!Sharing.shareText(context, message, context.getString(R.string.invoice_share_text))) {
+                    if (!Sharing.shareText(context, message, shareTextTitle)) {
                         viewModel.showShareFailure()
                     }
                 },
