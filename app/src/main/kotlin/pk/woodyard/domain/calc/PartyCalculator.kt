@@ -5,7 +5,7 @@ import pk.woodyard.domain.model.EntryBody
 import pk.woodyard.domain.model.Money
 import pk.woodyard.domain.model.Weight
 
-/** Advance held by an arri: [given] minus the value of bura bought against it. Negative means overdrawn. */
+/** Advance held by an arri: [given] minus the value of sawdust bought against it. Negative means overdrawn. */
 data class ArriBalance(val given: Money, val purchased: Money) {
     val balance: Money get() = given - purchased
 }

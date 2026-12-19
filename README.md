@@ -1,6 +1,6 @@
-# Wood Yard (Bura)
+# WoodYard
 
-Bura is an Android app for a sawdust business. It records buying from arris, collecting by laborers, stock in several warehouses, deliveries to receivers with invoices, payments, expenses, and shows what you are owed, what you owe and your real profit. It works in English and Urdu and keeps working without internet.
+WoodYard is an Android app for a sawdust business. It records buying from arris, collecting by laborers, stock in several warehouses, deliveries to receivers with invoices, payments, expenses, and shows what you are owed, what you owe and your real profit. It works in English and Urdu and keeps working without internet.
 
 Built with Kotlin and Jetpack Compose on the Lakri design system, with Firebase Auth and Firestore.
 

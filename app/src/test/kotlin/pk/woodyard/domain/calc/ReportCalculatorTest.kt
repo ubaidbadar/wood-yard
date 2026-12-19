@@ -29,7 +29,7 @@ class ReportCalculatorTest {
         )
         val report = ReportCalculator.profit(book, everything)
         assertEquals(rupees(90_000), report.sales)
-        assertEquals(rupees(60_000), report.costOfBura)
+        assertEquals(rupees(60_000), report.costOfSawdust)
         assertEquals(rupees(100_000), report.boughtCost)
         assertEquals(rupees(25_000), report.profit) // 90,000 - 60,000 - 5,000
     }
@@ -61,7 +61,7 @@ class ReportCalculatorTest {
         )
         val report = ReportCalculator.profit(book, everything, warehouseId = "w2")
         assertEquals(rupees(30_000), report.sales) // half of the 60,000 invoice
-        assertEquals(rupees(20_000), report.costOfBura)
+        assertEquals(rupees(20_000), report.costOfSawdust)
         assertEquals(rupees(10_000), report.profit)
     }
 

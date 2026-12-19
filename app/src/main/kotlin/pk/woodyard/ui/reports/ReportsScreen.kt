@@ -116,7 +116,7 @@ fun ReportsScreen() {
 private fun ProfitCard(report: ProfitReport, formats: Formats) {
     YardSurfaceCard {
         Line(stringResource(R.string.reports_sales), formats.money(report.sales))
-        Line(stringResource(R.string.reports_cost_of_bura), formats.money(-report.costOfBura))
+        Line(stringResource(R.string.reports_cost_of_sawdust), formats.money(-report.costOfSawdust))
         Line(stringResource(R.string.reports_laborers), formats.money(-report.laborers))
         Line(stringResource(R.string.reports_expenses), formats.money(-report.expenses))
         if (!report.stockLoss.isZero) {

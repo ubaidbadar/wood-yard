@@ -58,7 +58,7 @@ fun YardMoneyField(
     }
 }
 
-/** Weight typed as whole munn plus loose kg, matching how bura is actually weighed and quoted. */
+/** Weight typed as whole munn plus loose kg, matching how sawdust is actually weighed and quoted. */
 @Composable
 fun YardWeightFields(
     munn: String,

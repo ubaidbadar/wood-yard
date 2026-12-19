@@ -58,7 +58,7 @@ fun DataSettingsScreen(nav: AppNavigator) {
                     scope.launch {
                         val shared = try {
                             val file = withContext(Dispatchers.IO) {
-                                Sharing.newSharedFile(context, "bura-history.csv").also { it.writeText(CsvExporter.entries(summary.ledger)) }
+                                Sharing.newSharedFile(context, "woodyard-history.csv").also { it.writeText(CsvExporter.entries(summary.ledger)) }
                             }
                             Sharing.shareFile(context, file, "text/csv", exportTitle)
                         } catch (cancelled: CancellationException) {

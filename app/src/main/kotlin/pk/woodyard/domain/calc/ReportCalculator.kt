@@ -15,20 +15,20 @@ data class DayRange(val fromEpochDay: Long, val toEpochDay: Long) {
 /**
  * Profit for a period.
  *
- * profit = sales - [costOfBura] (cost of what was sold, not what was bought) - [laborers] - [expenses] - [stockLoss].
+ * profit = sales - [costOfSawdust] (cost of what was sold, not what was bought) - [laborers] - [expenses] - [stockLoss].
  * [boughtWeight] and [boughtCost] are shown for information and are not subtracted again.
  */
 data class ProfitReport(
     val sales: Money,
     val soldWeight: Weight,
-    val costOfBura: Money,
+    val costOfSawdust: Money,
     val laborers: Money,
     val expenses: Money,
     val stockLoss: Money,
     val boughtWeight: Weight,
     val boughtCost: Money,
 ) {
-    val profit: Money get() = sales - costOfBura - laborers - expenses - stockLoss
+    val profit: Money get() = sales - costOfSawdust - laborers - expenses - stockLoss
 }
 
 object ReportCalculator {
@@ -88,7 +88,7 @@ object ReportCalculator {
         return ProfitReport(
             sales = Money(sales),
             soldWeight = Weight(soldKg),
-            costOfBura = Money(cogs),
+            costOfSawdust = Money(cogs),
             laborers = Money(laborers),
             expenses = Money(expenses),
             stockLoss = Money(loss),

@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Bura / Wood Yard security rules. Deploy with `firebase deploy --only firestore:rules`.
+// WoodYard security rules. Deploy with `firebase deploy --only firestore:rules`.
 // Everything a business records lives under users/{uid} and is readable and writable only by that user.
 // Public invoice pages (publicInvoices/{code}) can be read by anyone who knows the code, but never listed.
 service cloud.firestore {

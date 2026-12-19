@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">بورہ</string>
-    <string name="welcome_tagline">آپ کا بورے کا کاروبار ایک جگہ: اسٹاک، لوگ اور حساب کتاب۔</string>
+    <string name="app_name">WoodYard</string>
+    <string name="welcome_tagline">آپ کا لکڑی کا کاروبار ایک جگہ: اسٹاک، لوگ اور حساب کتاب۔</string>
     <string name="nav_home">ہوم</string>
     <string name="nav_stock">اسٹاک</string>
     <string name="nav_people">لوگ</string>
@@ -139,13 +139,13 @@
     <string name="home_missing_slips">%1$d اندراجات کی پرچی نہیں</string>
     <string name="new_entry_title">نیا اندراج</string>
     <string name="entry_buy">خریداری</string>
-    <string name="entry_buy_hint">آڑھتی سے بورہ خریدیں</string>
+    <string name="entry_buy_hint">آڑھتی سے برادہ خریدیں</string>
     <string name="entry_collect">جمع کرنا</string>
-    <string name="entry_collect_hint">مزدور بورہ جمع کرے</string>
+    <string name="entry_collect_hint">مزدور برادہ جمع کرے</string>
     <string name="entry_deliver">ڈلیوری</string>
-    <string name="entry_deliver_hint">وصول کنندہ کو بورہ بھیجیں</string>
+    <string name="entry_deliver_hint">وصول کنندہ کو برادہ بھیجیں</string>
     <string name="entry_transfer">اسٹاک منتقلی</string>
-    <string name="entry_transfer_hint">گوداموں کے درمیان بورہ منتقل کریں</string>
+    <string name="entry_transfer_hint">گوداموں کے درمیان برادہ منتقل کریں</string>
     <string name="entry_advance">ایڈوانس دیں</string>
     <string name="entry_advance_hint">آڑھتی کو پیشگی رقم</string>
     <string name="entry_pay_laborer">مزدور کو ادائیگی</string>
@@ -168,7 +168,7 @@
     <string name="buy_advance_short">یہ خریداری باقی ایڈوانس سے %1$s زیادہ ہے۔</string>
     <string name="collect_save">جمع کرنا محفوظ کریں</string>
     <string name="collect_from">جمع کرنے والا</string>
-    <string name="collect_hint">جمع شدہ بورے کی کوئی خرید قیمت نہیں۔ صرف مزدور کی کمائی شمار ہوتی ہے۔</string>
+    <string name="collect_hint">جمع شدہ برادے کی کوئی خرید قیمت نہیں۔ صرف مزدور کی کمائی شمار ہوتی ہے۔</string>
     <string name="collect_laborer_earns">مزدور کی کمائی %1$s</string>
     <string name="deliver_save">ڈلیوری محفوظ کریں</string>
     <string name="deliver_trucks">ٹرک</string>
@@ -225,7 +225,7 @@
     <string name="warehouse_keeper_line">%1$s · %2$s</string>
     <string name="warehouse_message_keeper">نگران کو پیغام</string>
     <string name="warehouse_opening_title">ابتدائی اسٹاک</string>
-    <string name="warehouse_opening_hint">اس گودام میں پہلے سے موجود بورہ۔ اس کی لاگت لکھیں تاکہ منافع درست آئے۔</string>
+    <string name="warehouse_opening_hint">اس گودام میں پہلے سے موجود برادہ۔ اس کی لاگت لکھیں تاکہ منافع درست آئے۔</string>
     <string name="warehouse_opening_rate">لاگت فی من</string>
     <string name="warehouse_archive">گودام آرکائیو کریں</string>
     <string name="warehouse_archive_message">گودام نئے اندراجات سے چھپ جائے گا۔ ہسٹری رہے گی۔</string>
@@ -323,14 +323,14 @@
     <string name="period_week">اس ہفتے</string>
     <string name="period_month">اس مہینے</string>
     <string name="reports_sales">فروخت</string>
-    <string name="reports_cost_of_bura">فروخت شدہ بورے کی لاگت</string>
+    <string name="reports_cost_of_sawdust">فروخت شدہ برادے کی لاگت</string>
     <string name="reports_laborers">مزدوری</string>
     <string name="reports_expenses">اخراجات</string>
     <string name="reports_stock_loss">اسٹاک کا نقصان</string>
     <string name="reports_profit">منافع</string>
     <string name="reports_sold">فروخت شدہ</string>
     <string name="reports_bought">خریدا</string>
-    <string name="reports_cost_note">منافع میں صرف فروخت شدہ بورے کی لاگت شمار ہوتی ہے، تمام خریداری نہیں، اس لیے گودام میں پڑا اسٹاک خرچ نہیں گنا جاتا۔</string>
+    <string name="reports_cost_note">منافع میں صرف فروخت شدہ برادے کی لاگت شمار ہوتی ہے، تمام خریداری نہیں، اس لیے گودام میں پڑا اسٹاک خرچ نہیں گنا جاتا۔</string>
     <string name="reports_warehouse_note">پورے کاروبار کے اخراجات گوداموں میں تقسیم نہیں کیے جاتے۔</string>
     <string name="dues_title">بقایا جات</string>
     <string name="dues_receivers">آپ کو دینے ہیں</string>

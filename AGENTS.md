@@ -1,11 +1,11 @@
-# Wood Yard (Bura) project instructions
+# WoodYard project instructions
 
 Read the complete `.agent/skills/kotlin-android-excellence/SKILL.md` before Android planning, implementation, review or QA. Follow its requirements and inspect affected code before changing it.
 
 ## Current repository state
 
 - Single-module Kotlin / Jetpack Compose Android app in `:app`. Package `pk.woodyard`.
-- The product is **Bura**, a sawdust (bura) business app: buy from arris, have laborers collect, keep stock in warehouses, deliver to receivers, pay laborers and track money. Product rules are in `docs/product-spec.md`.
+- The product is **WoodYard**, a sawdust business app: buy from arris, have laborers collect, keep stock in warehouses, deliver to receivers, pay laborers and track money. Product rules are in `docs/product-spec.md`.
 - Sign-in, accounts and all business data use Firebase Auth and Firestore, offline-first. Setup is in `docs/firebase-setup.md`; security rules are in `firebase/firestore.rules`.
 - The UI is in English and Urdu (right-to-left). All user-visible text comes from `strings.xml` and `values-ur/strings.xml`.
 - Bottom navigation is Home, Stock, People, More with a raised Add action. Pages reached from More keep the bar.
@@ -50,7 +50,7 @@ The supplied `DS_Type.dc.html` and `DS_Controls.dc.html` are the source of truth
 - Never commit Firebase keys, `google-services.json`, service accounts or keystores. Firebase options come from `FIREBASE_API_KEY`, `FIREBASE_APP_ID` and `FIREBASE_PROJECT_ID` at build time.
 - Do not add fake APIs, sample records or local-only success states. A save is shown as done only after Firestore accepted it locally, and as "waiting to sync" when the server has not confirmed.
 - Ledger entries are immutable. Fix a mistake by voiding the entry and recording a new one; never edit or delete a posted entry.
-- Money is `Long` paisa and weight is `Long` kg. Never use `Float` or `Double` for either. Profit uses the cost of bura **sold**, not purchases.
+- Money is `Long` paisa and weight is `Long` kg. Never use `Float` or `Double` for either. Profit uses the cost of sawdust **sold**, not purchases.
 - Every munn lives in one warehouse, every move should carry a slip or photo, and a purchase reduces the arri's advance (the three rules of the Plan screen).
 - New strings go into both language files in the same change. Figures always use Western digits.
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Bura</string>
+    <string name="app_name">WoodYard</string>
     <string name="welcome_tagline">Your sawdust business, in one place: stock, people, and money.</string>
     <string name="nav_home">Home</string>
     <string name="nav_stock">Stock</string>
@@ -139,13 +139,13 @@
     <string name="home_missing_slips">%1$d entries have no slip</string>
     <string name="new_entry_title">New entry</string>
     <string name="entry_buy">Buy</string>
-    <string name="entry_buy_hint">Buy bura from an arri</string>
+    <string name="entry_buy_hint">Buy sawdust from an arri</string>
     <string name="entry_collect">Collect</string>
-    <string name="entry_collect_hint">A laborer collects bura</string>
+    <string name="entry_collect_hint">A laborer collects sawdust</string>
     <string name="entry_deliver">Deliver</string>
-    <string name="entry_deliver_hint">Send bura to a receiver</string>
+    <string name="entry_deliver_hint">Send sawdust to a receiver</string>
     <string name="entry_transfer">Move stock</string>
-    <string name="entry_transfer_hint">Move bura between warehouses</string>
+    <string name="entry_transfer_hint">Move sawdust between warehouses</string>
     <string name="entry_advance">Give advance</string>
     <string name="entry_advance_hint">Advance money to an arri</string>
     <string name="entry_pay_laborer">Pay laborer</string>
@@ -168,7 +168,7 @@
     <string name="buy_advance_short">This purchase is %1$s more than the advance left.</string>
     <string name="collect_save">Save collection</string>
     <string name="collect_from">Collected by</string>
-    <string name="collect_hint">Collected bura has no material cost. Only the laborer\'s earnings are counted.</string>
+    <string name="collect_hint">Collected sawdust has no material cost. Only the laborer\'s earnings are counted.</string>
     <string name="collect_laborer_earns">Laborer earns %1$s</string>
     <string name="deliver_save">Save delivery</string>
     <string name="deliver_trucks">Trucks</string>
@@ -225,7 +225,7 @@
     <string name="warehouse_keeper_line">%1$s · %2$s</string>
     <string name="warehouse_message_keeper">Message keeper</string>
     <string name="warehouse_opening_title">Opening stock</string>
-    <string name="warehouse_opening_hint">Bura already in this warehouse. Enter what it cost you so profit is correct.</string>
+    <string name="warehouse_opening_hint">Sawdust already in this warehouse. Enter what it cost you so profit is correct.</string>
     <string name="warehouse_opening_rate">Cost per munn</string>
     <string name="warehouse_archive">Archive warehouse</string>
     <string name="warehouse_archive_message">The warehouse is hidden from new entries. Its history stays.</string>
@@ -323,14 +323,14 @@
     <string name="period_week">This week</string>
     <string name="period_month">This month</string>
     <string name="reports_sales">Sales</string>
-    <string name="reports_cost_of_bura">Cost of bura sold</string>
+    <string name="reports_cost_of_sawdust">Cost of sawdust sold</string>
     <string name="reports_laborers">Laborers</string>
     <string name="reports_expenses">Expenses</string>
     <string name="reports_stock_loss">Stock loss</string>
     <string name="reports_profit">Profit</string>
     <string name="reports_sold">Sold</string>
     <string name="reports_bought">Bought</string>
-    <string name="reports_cost_note">Profit uses the cost of the bura you sold, not everything you bought, so stock still in the warehouse is not counted as a cost.</string>
+    <string name="reports_cost_note">Profit uses the cost of the sawdust you sold, not everything you bought, so stock still in the warehouse is not counted as a cost.</string>
     <string name="reports_warehouse_note">Business-wide expenses are not split between warehouses.</string>
     <string name="dues_title">Dues</string>
     <string name="dues_receivers">Owe you</string>

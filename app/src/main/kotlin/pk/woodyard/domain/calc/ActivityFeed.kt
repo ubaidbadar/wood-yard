@@ -31,7 +31,7 @@ data class ActivityItem(
     val type: EntryType,
     /** Main person of the entry (laborer, receiver or arri). */
     val partyName: String?,
-    /** Where the bura came from or went to (arri name, warehouse pair). */
+    /** Where the sawdust came from or went to (arri name, warehouse pair). */
     val counterpartName: String?,
     val warehouseName: String?,
     /** Truck numbers or other short detail. */

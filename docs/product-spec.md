@@ -1,10 +1,10 @@
-# Bura product specification
+# WoodYard product specification
 
-This file records what the app does and why, including every place where the supplied design (`Bura Sawdust Business App.html`, 28 artboards) disagreed with itself or left something out, and what was decided.
+This file records what the app does and why, including every place where the supplied design (28 artboards) disagreed with itself or left something out, and what was decided.
 
 ## The business
 
-A bura (sawdust) trader buys or collects sawdust, keeps it in warehouses and sells it by the truck to receivers (brick kilns, factories). Weight is in **munn**; 1 munn = 40 kg. Money is in rupees and is stored as whole paisa.
+A sawdust trader buys or collects sawdust, keeps it in warehouses and sells it by the truck to receivers (brick kilns, factories). Weight is in **munn**; 1 munn = 40 kg. Money is in rupees and is stored as whole paisa.
 
 Three rules shown on the Plan screen drive the whole app:
 
@@ -14,7 +14,7 @@ Three rules shown on the Plan screen drive the whole app:
 
 ## People
 
-- **Laborer:** carries or collects bura, loads trucks. Earns per munn. A statement shows earned and paid.
+- **Laborer:** carries or collects sawdust, loads trucks. Earns per munn. A statement shows earned and paid.
 - **Receiver:** buys from you. A statement shows invoiced and received.
 - **Arri:** a sawmill or furniture shop you buy from; holds your advance. A statement shows advance given and purchases.
 
@@ -43,7 +43,7 @@ Buy and Collect are two separate flows on purpose: a purchase has a price and re
 ## Calculations
 
 - **Cost of stock:** weighted average per warehouse. Taking out weight takes out its proportional share of cost. Opening stock carries the cost entered when the warehouse is created.
-- **Profit** for a period = sales - cost of the bura **sold** - laborer charges - expenses - stock losses. Bura bought but still in a warehouse is stock, not a cost.
+- **Profit** for a period = sales - cost of the sawdust **sold** - laborer charges - expenses - stock losses. Sawdust bought but still in a warehouse is stock, not a cost.
 - **Receiver allocation:** a receipt is applied to the invoice it names first, then to the oldest unpaid invoice. Anything beyond all invoices stays as credit.
 - **Arri balance** = advance given - purchases. Negative means overdrawn (you owe the arri); the Home total never counts a negative as advance.
 - **Per-warehouse reports** count sales and cost for what left that warehouse, share a delivery's sales by weight, and attribute expenses only to the warehouse they were entered against. Whole-business expenses appear only in the all-warehouses view.
@@ -54,7 +54,7 @@ Each delivery gets an invoice number (`D-0142`) and a verify code (`D0142-7XQ9KM
 
 ## Design problems found and how they were resolved
 
-1. **Reports showed a profit of Rs 214,000 that is wrong.** The figures on the artboard (sales 738,000, purchases 695,000, laborers 96,000, expenses 71,000) give -124,000 if purchases are subtracted, so the number matches no formula. Profit now uses cost of bura sold (weighted average), as above, and the report states this in a note.
+1. **Reports showed a profit of Rs 214,000 that is wrong.** The figures on the artboard (sales 738,000, purchases 695,000, laborers 96,000, expenses 71,000) give -124,000 if purchases are subtracted, so the number matches no formula. Profit now uses cost of sawdust sold (weighted average), as above, and the report states this in a note.
 2. **Home said 1,240 munn in all warehouses while the Warehouses screen totalled 2,030.** Both now read the same calculation.
 3. **Deliver said "owes Rs 31,200" while Rs 20,000 is paid now.** The remaining due is total minus paid now and is shown as such.
 4. **The bottom bar in the repository was Home, Stock, Ledger, More; the design is Home, Stock, People, More.** The design wins; the history ("ledger") moved to More and People became a tab.

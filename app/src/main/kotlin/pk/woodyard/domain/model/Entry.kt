@@ -15,7 +15,7 @@ data class Entry(
     val isVoided: Boolean get() = voidedAt != null
 }
 
-/** A laborer's charge for carrying or loading bura, valued at [cost]. */
+/** A laborer's charge for carrying or loading sawdust, valued at [cost]. */
 data class LaborCharge(
     val laborerId: String,
     val ratePerMunn: Money,
@@ -61,7 +61,7 @@ sealed interface EntryBody {
         override val type: EntryType get() = EntryType.ADVANCE
     }
 
-    /** Bura bought from an arri or furniture shop. Stock in, cost recorded, advance reduced. */
+    /** Sawdust bought from an arri or furniture shop. Stock in, cost recorded, advance reduced. */
     data class Purchase(
         val warehouseId: String,
         val arriId: String,
@@ -73,7 +73,7 @@ sealed interface EntryBody {
         override val type: EntryType get() = EntryType.PURCHASE
     }
 
-    /** Bura collected by a freelance laborer. Stock in with no material cost; the laborer earns [charge]. */
+    /** Sawdust collected by a freelance laborer. Stock in with no material cost; the laborer earns [charge]. */
     data class Collection(
         val warehouseId: String,
         val sourceId: String,
@@ -83,7 +83,7 @@ sealed interface EntryBody {
         override val type: EntryType get() = EntryType.COLLECTION
     }
 
-    /** Bura sold to a receiver on one or more trucks. */
+    /** Sawdust sold to a receiver on one or more trucks. */
     data class Delivery(
         val receiverId: String,
         val trucks: List<TruckLoad>,

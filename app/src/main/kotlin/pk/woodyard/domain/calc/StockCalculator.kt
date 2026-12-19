@@ -16,7 +16,7 @@ data class StockPosition(val weight: Weight, val cost: Money) {
 /**
  * Result of replaying the ledger.
  *
- * [cogsByDelivery] maps a delivery entry id to the cost of the bura it carried, keyed by source warehouse.
+ * [cogsByDelivery] maps a delivery entry id to the cost of the sawdust it carried, keyed by source warehouse.
  * [lossByAdjustment] maps an adjustment entry id to the cost written off (zero for gains).
  */
 data class StockSnapshot(
